@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12回 第1回分科会</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#1B2430;
+    --sub:#5A6675;
+    --orange:#1f6feb;      /* 塗り・線・ドット用 */
+    --orange-t:#1a5fd0;    /* 文字用（クリーム地でコントラスト比4.0確保） */
+    --gold:#9cc7ff;
+    --green:#2A9D8F;
+    --red:#C0392B;
+    --line:#DCE4EE;
+    --dark:#0f3a7a;
+    --cream:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:#0b1830;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif;
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- Stage: fixed 16:9 ---- */
+  #stage{
+    position:absolute; top:50%; left:50%;
+    width:1280px; height:720px;
+    transform:translate(-50%,-50%) scale(var(--scale,1));
+    transform-origin:center center;
+  }
+  .slide{
+    position:absolute; inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:flex-start;      /* ★本文は全枚上揃え固定 */
+    padding:54px 80px 0;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:28px;
+  }
+  .slide.active{display:flex;}
+  .slide.dark{background:var(--dark);color:var(--cream);}
+  .slide.dark .sub{color:#c9dcf5;}
+  .slide.dark .kicker{color:var(--gold);}
+  .center{align-items:center;text-align:center;justify-content:center;padding-top:0;}
+
+  /* ---- Common type ---- */
+  .kicker{
+    font-size:.94em; letter-spacing:.16em; font-weight:800;
+    color:var(--orange-t); margin-bottom:10px; white-space:nowrap;
+  }
+  h1{font-size:2.0em; line-height:1.36; letter-spacing:.01em;}
+  h2{font-size:1.45em; line-height:1.4; margin-bottom:16px; letter-spacing:.01em;}
+  h2 .hl{color:var(--orange-t);}
+  .slide.dark h2 .hl{color:var(--gold);}
+  p{font-size:1.14em; line-height:1.6;}
+  .slide.dark p{color:#e6eefb;}
+  .sub{font-size:.98em; color:var(--sub); line-height:1.55;}
+  .slide.dark .card p,.slide.dark .card .bd{color:var(--ink);}
+  .nowrap{white-space:nowrap;}
+  .big{font-size:1.5em; font-weight:800; line-height:1.45;}
+  .huge{font-size:2.1em; font-weight:900; line-height:1.3;}
+  .orange{color:var(--orange-t);} .gold{color:var(--gold);} .green{color:var(--green);}
+  strong{color:var(--orange-t);} .slide.dark strong{color:var(--gold);}
+  .bar{width:60px;height:7px;border-radius:4px;background:var(--orange);margin:0 0 16px;}
+
+  ul.clean{list-style:none;margin-top:4px;}
+  ul.clean li{
+    font-size:1.16em; line-height:1.5; margin:13px 0; padding-left:34px; position:relative;
+  }
+  ul.clean li::before{
+    content:"";position:absolute;left:0;top:.5em;width:15px;height:15px;border-radius:50%;
+    background:var(--orange);
+  }
+  .slide.dark ul.clean li::before{background:var(--gold);}
+  ul.clean.tight li{margin:9px 0;font-size:1.08em;}
+
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-size:.9em;font-weight:800;
+       padding:6px 18px;border-radius:22px;letter-spacing:.08em;margin-bottom:16px;white-space:nowrap;}
+  .slide.dark .tag{background:var(--gold);color:#0f3a7a;}
+
+  /* number blocks */
+  .three{display:flex;gap:22px;margin-top:14px;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .three .item{flex:1;background:#EEF4FF;border:3px solid var(--orange);border-radius:16px;
+    padding:20px 16px;text-align:center;}
+  .three .item.mute{background:#F2F5F9;border-color:var(--line);}
+  .three .n{font-size:2.2em;font-weight:900;color:var(--orange-t);line-height:1;white-space:nowrap;}
+  .three .item.mute .n{color:#6b7685;}
+  .three .n small{font-size:.45em;font-weight:800;margin-left:4px;}
+  .three .lab{margin-top:10px;font-size:1.0em;font-weight:800;line-height:1.4;color:var(--ink);}
+  .three .memo{margin-top:6px;font-size:.8em;line-height:1.45;color:var(--sub);}
+
+  /* key-value rows */
+  .kv{margin-top:10px;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;
+      border-top:2px solid var(--line);}
+  .kv .row{display:flex;align-items:center;gap:20px;border-bottom:2px solid var(--line);padding:13px 6px;}
+  .kv.compact .row{padding:8px 6px;}
+  .kv.dates .k{flex:0 0 344px;}
+  .kv .k{flex:0 0 246px;font-size:1.0em;font-weight:800;color:var(--orange-t);white-space:nowrap;}
+  .kv .v{flex:1;font-size:1.08em;line-height:1.5;font-weight:700;}
+  .kv .v small{display:block;font-size:.72em;font-weight:600;color:var(--sub);margin-top:4px;line-height:1.45;}
+
+  /* two cards */
+  .ba{display:flex;gap:24px;margin-top:12px;align-items:stretch;
+      width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .card{flex:1;border-radius:16px;padding:18px 22px;line-height:1.5;}
+  .card .lab{font-size:.88em;font-weight:900;letter-spacing:.08em;margin-bottom:10px;white-space:nowrap;}
+  .card.before{background:#F2F5F9;border:2px solid var(--line);}
+  .card.before .lab{color:#6b7685;}
+  .card.after{background:#EEF4FF;border:3px solid var(--orange);}
+  .card.after .lab{color:var(--orange-t);}
+  .card.ng{background:#F8E4E1;border:3px solid var(--red);}
+  .card.ng .lab{color:var(--red);}
+  .card.ok{background:#E7F3F1;border:3px solid var(--green);}
+  .card.ok .lab{color:#1f8377;}
+  .card p{font-size:1.0em;color:var(--ink);}
+  .card ul{list-style:none;margin-top:2px;}
+  .card li{font-size:.95em;line-height:1.5;margin:7px 0;padding-left:20px;position:relative;color:var(--ink);}
+  .card li::before{content:"・";position:absolute;left:0;color:var(--sub);font-weight:900;}
+
+  /* point box (結論) */
+  .point{margin-top:12px;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;
+    background:#EEF4FF;border:3px solid var(--orange);border-radius:16px;padding:14px 24px;}
+  .point .pt{font-size:1.2em;font-weight:900;line-height:1.5;color:var(--ink);}
+  .slide.dark .point{background:rgba(156,199,255,.14);border-color:var(--gold);}
+  .slide.dark .point .pt{color:var(--cream);}
+
+  /* NG list */
+  .nolist{list-style:none;margin-top:8px;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .nolist li{font-size:.96em;line-height:1.4;margin:6px 0;padding:7px 16px 7px 46px;position:relative;
+    background:#F8E4E1;border-left:7px solid var(--red);border-radius:8px;font-weight:700;}
+  .nolist li::before{content:"×";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+    color:var(--red);font-weight:900;font-size:1.2em;}
+  .nolist li small{display:block;font-size:.74em;font-weight:600;color:var(--sub);margin-top:1px;line-height:1.4;}
+
+  /* flow steps */
+  .flow{display:flex;gap:14px;margin-top:16px;align-items:stretch;
+        width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .flow .st{flex:1;background:#EEF4FF;border:2px solid var(--orange);border-radius:14px;
+    padding:16px 12px;text-align:center;}
+  .flow .st .sn{font-size:.78em;font-weight:900;color:#fff;background:var(--orange);
+    border-radius:20px;padding:3px 13px;display:inline-block;letter-spacing:.06em;white-space:nowrap;}
+  .flow .st .sd{margin-top:10px;font-size:.98em;font-weight:800;line-height:1.45;color:var(--ink);}
+  .flow .arw{display:flex;align-items:center;font-size:1.5em;font-weight:900;color:var(--orange-t);}
+
+  .foot{
+    position:absolute;bottom:20px;left:80px;right:80px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.72em;color:var(--sub);letter-spacing:.05em;
+  }
+  .slide.dark .foot{color:#a9c3e8;}
+  .progress{position:absolute;bottom:0;left:0;height:6px;background:var(--orange);transition:width .25s;}
+
+  /* 順次表示は使わない＝全要素を最初から表示（資料だけで完結させるため） */
+  .fragment{opacity:1;transform:none;}
+
+  #hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+    color:#8a8175;font-size:12px;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:20px;
+    z-index:50;transition:opacity .4s;}
+  #counter{position:fixed;top:14px;right:18px;color:#9a8f7e;font-size:13px;z-index:50;letter-spacing:.05em;}
+
+  @media print{
+    @page{size:1280px 720px;margin:0;}
+    body{background:#fff;overflow:visible;}
+    #stage{position:static;transform:none;width:1280px;height:auto;}
+    .slide{display:flex!important;position:relative;page-break-after:always;height:720px;}
+    #hint,#counter,.progress{display:none!important;}
+  }
+.kv.dates .k{flex:0 0 330px;}
+.slide.dense{font-size:23px;padding-top:44px;}
+.slide.dense .kv.compact .row{padding:6px 6px;}
+
+/* 待機スライド */
+.slide.waiting{padding-top:40px;}
+.please{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:1060px;align-self:center;margin-top:14px;text-align:left;}
+.please .p{background:rgba(255,255,255,.07);border:2px solid #3d6aa8;border-radius:14px;padding:12px 18px;font-size:.8em;font-weight:800;line-height:1.4;color:#fff;}
+.please .p b{color:var(--gold);margin-right:8px;}
+.please .p span{display:block;font-size:.76em;font-weight:600;color:#c9dcf5;margin-top:4px;line-height:1.5;}
+.please .pnote{grid-column:1 / -1;text-align:center;font-size:.82em;font-weight:800;color:var(--gold);margin-top:2px;}
+.bgmbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:16px;background:rgba(255,255,255,.07);border:2px solid #3d6aa8;border-radius:18px;padding:10px 22px;align-self:center;max-width:1040px;font-size:28px;}
+.bgmbtn{display:inline-flex;align-items:center;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:.66em;padding:8px 22px;border-radius:999px;font-family:inherit;}
+.bgmbtn.on{background:var(--gold);color:#0f3a7a;}
+.bgmbar label{font-size:.58em;font-weight:800;color:#c9dcf5;}
+.bgmbar select{font:inherit;font-size:.58em;font-weight:700;color:#1B2430;background:#fff;border:2px solid var(--gold);border-radius:8px;padding:4px 8px;cursor:pointer;}
+.bgmbar input[type=range]{width:150px;accent-color:#9cc7ff;cursor:pointer;}
+.bgmbar .vb{font:inherit;font-size:.6em;font-weight:900;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;}
+.bgmbar .volnum{font-size:.58em;font-weight:900;color:var(--gold);width:3em;text-align:right;}
+.bgmbar .hint{flex-basis:100%;text-align:center;font-size:.5em;color:#c9dcf5;font-weight:600;}
+.credit{position:absolute;left:80px;bottom:44px;font-size:.5em;color:#a9c3e8;}
+@media print{.slide.waiting{display:none!important;}}
+
+.qr{width:150px;height:150px;border-radius:8px;flex:0 0 auto;}
+.qrcard{display:flex;gap:18px;align-items:center;flex:1 1 0;min-width:0;}
+.qrcard .sub{font-size:.8em;line-height:1.5;margin-top:4px;}
+.qrcard .url{font-size:.62em;color:var(--sub);margin-top:6px;overflow-wrap:anywhere;}
+.qrcard > div{flex:1;min-width:0;}
+.point:has(.qrside){display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 20px;}
+.qrside{width:110px;height:110px;}
+</style>
+</head>
+<body>
+<div id="counter"></div>
+<div id="hint">← → / Space でページ送り ・ F で全画面 ・ P で印刷（PDF）</div>
+
+<div id="stage">
+
+<!-- 1 表紙 -->
+<section class="slide dark center">
+  <div class="kicker">第12回 全国出版オーディション ・ 第1回分科会</div>
+  <h1>予選と本選のしくみ、<br>そして<span class="gold">2月20日までの80日</span></h1>
+  <p class="sub" style="margin-top:22px;font-size:1.15em;">2026年12月1日（火）20:00〜</p>
+  <div class="foot"><span>全国出版オーディション</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 2 今日の流れ -->
+<section class="slide dense">
+  <div class="kicker">今日の流れ</div>
+  <div class="bar"></div>
+  <h2>今日は、この<span class="hl">6つ</span>をお話しします</h2>
+  <div class="kv compact">
+    <div class="row"><div class="k">1．情報の受け取り方</div><div class="v">連絡が届く3つの場所と、いちばん大事な資料</div></div>
+    <div class="row"><div class="k">2．スケジュール</div><div class="v">エントリーから本選までの全日程</div></div>
+    <div class="row"><div class="k">3．予選と本選のしくみ</div><div class="v">本選に進む3つのルートと、投票・YouTubeのルール</div></div>
+    <div class="row"><div class="k">4．予選でやること</div><div class="v">本選に進むために、今から何を準備するか</div></div>
+    <div class="row"><div class="k">5．企画書づくりセミナー</div><div class="v">富田編集長から直接学べる3回のセミナー</div></div>
+    <div class="row"><div class="k">6．ご案内</div><div class="v">企画書を磨き続けられる「出版企画書勉強会」</div></div>
+  </div>
+  <p class="sub" style="margin-top:14px;">最後に質疑応答の時間をとります。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 3 章扉 -->
+<section class="slide dark center">
+  <div class="tag">1</div>
+  <h1>情報の<span class="gold">受け取り方</span></h1>
+  <p class="sub" style="margin-top:20px;font-size:1.15em;">締切や変更を見落とさないために。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 4 3つの場所 -->
+<section class="slide">
+  <div class="kicker">情報の受け取り方</div>
+  <div class="bar"></div>
+  <h2>連絡が届く場所は<span class="hl">3つ</span>です</h2>
+  <div class="three">
+    <div class="item">
+      <div class="n" style="font-size:1.5em;">メール</div>
+      <div class="lab">大事な連絡はここ</div>
+      <div class="memo" style="text-align:left;">・セミナー・分科会のリマインド（前日・当日）<br>・締切の案内<br>・<b>迷惑メールフォルダも確認</b><br>・差出人 info@okazaki-media.com は送信専用（返信しても届きません）</div>
+    </div>
+    <div class="item">
+      <div class="n" style="font-size:1.5em;">Facebook<br>グループ</div>
+      <div class="lab">アーカイブはここ</div>
+      <div class="memo" style="text-align:left;">・各種の案内・注意事項<br>・<b>企画書セミナーと分科会の録画</b><br>・過去回と合同のグループ</div>
+    </div>
+    <div class="item">
+      <div class="n" style="font-size:1.5em;">オープン<br>チャット</div>
+      <div class="lab">交流と質問はここ</div>
+      <div class="memo" style="text-align:left;">・エントリー者どうしの交流<br>・ちょっとした質問<br>・<b>国内の方は必ずご参加を</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 5 参加方法 -->
+<section class="slide">
+  <div class="kicker">情報の受け取り方</div>
+  <div class="bar"></div>
+  <h2>まだの方は、<span class="hl">今日のうちに</span>参加してください</h2>
+  <div class="ba">
+    <div class="card after qrcard">
+      <img class="qr" src="qr/fb.png" alt="FacebookグループのQRコード">
+      <div><div class="lab">Facebookグループ</div>
+      <p class="sub">申請のときは<b>「お申込名」</b>を必ず書いてください。72時間たっても承認されないときは、もう一度申請するか事務局へメールを。</p>
+      <p class="url">facebook.com/groups/1852432358271761/</p></div>
+    </div>
+    <div class="card after qrcard">
+      <img class="qr" src="qr/openchat.png" alt="オープンチャットのQRコード">
+      <div><div class="lab">オープンチャット</div>
+      <p class="sub">「【エントリー者用】第12回全国出版オーディション」<br>国内の方は必ずご参加ください。</p>
+      <p class="url">line.me/ti/g2/JZfE2Uqa…</p></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:14px;">お問い合わせ：happylife.japan2021@gmail.com（平日10〜18時に順次ご返信）</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 6 開催概要 -->
+<section class="slide dense">
+  <div class="kicker">情報の受け取り方</div>
+  <div class="bar"></div>
+  <h2>いちばん大事なのは<span class="hl">「開催概要」</span>です</h2>
+  <div class="ba">
+    <div class="card after">
+      <div class="lab">ここに全部まとまっています</div>
+      <ul>
+        <li>日程・締切</li>
+        <li>予選のルール（投票・YouTube）</li>
+        <li>企画書の提出方法とフォーム</li>
+        <li>Zoomの入り方</li>
+        <li>ご対応できないこと</li>
+      </ul>
+    </div>
+    <div class="card after">
+      <div class="lab">特に読んでおいてほしいところ</div>
+      <ul>
+        <li>(1) オーディションスケジュール</li>
+        <li>(3) 予選の投票について</li>
+        <li>(9) 企画書フォーマットと提出</li>
+        <li>(10) YouTube再生部門</li>
+        <li>(13) ご対応できないこと</li>
+      </ul>
+    </div>
+  </div>
+  <div class="point">
+    <div class="pt" style="font-size:1.05em;">迷ったら、まず開催概要。ブックマークしておいてください。<br><span class="sub" style="font-weight:700;">スマホでも全ページ読めます（右のQRコードから）</span></div><img class="qr qrside" src="qr/gaiyou.png" alt="開催概要のQRコード">
+  </div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 7 章扉 -->
+<section class="slide dark center">
+  <div class="tag">2</div>
+  <h1>第12回の<span class="gold">スケジュール</span></h1>
+  <p class="sub" style="margin-top:20px;font-size:1.15em;">エントリーから本選まで。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 8 全日程 -->
+<section class="slide dense">
+  <div class="kicker">スケジュール</div>
+  <div class="bar"></div>
+  <h2>エントリーから本選までの<span class="hl">全日程</span></h2>
+  <div class="kv compact dates">
+    <div class="row"><div class="k">12月〜2月</div><div class="v">企画書セミナー（12/14・1/14・2/10）で企画書を作る</div></div>
+    <div class="row"><div class="k">2月20日（土）24時</div><div class="v"><strong>企画書の提出締切</strong>（提出がないと予選に参加できません）</div></div>
+    <div class="row"><div class="k">3月1日（月）〜4月30日（金）</div><div class="v">予選（Web投票＋YouTube再生数）</div></div>
+    <div class="row"><div class="k">5月4日（火・祝）9時</div><div class="v">予選結果発表（分科会）</div></div>
+    <div class="row"><div class="k">5月22日（土）9〜13時</div><div class="v">敗者復活戦（Zoom）</div></div>
+    <div class="row"><div class="k">5月13日・27日・6月15日</div><div class="v">ファイナリスト向け企画書セミナー</div></div>
+    <div class="row"><div class="k">7月24日（土）12〜18時</div><div class="v"><strong>本選</strong>（Zoom）</div></div>
+  </div>
+  <div class="point"><div class="pt" style="font-size:1.05em;">今日から2月20日までの約80日が、勝負のほとんどを決めます。</div></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 9 章扉 -->
+<section class="slide dark center">
+  <div class="tag">3</div>
+  <h1>予選と本選の<span class="gold">しくみ</span></h1>
+  <p class="sub" style="margin-top:20px;font-size:1.15em;">本選に進む道は、ひとつではありません。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 10 12名 -->
+<section class="slide">
+  <div class="kicker">本選に進めるのは</div>
+  <div class="bar"></div>
+  <h2>予選から本選に進めるのは、全部で<span class="hl">12名</span></h2>
+  <div class="three">
+    <div class="item"><div class="n">7<small>名</small></div><div class="lab">Web投票の上位</div><div class="memo">応援してくれる人に<br>投票してもらって競う</div></div>
+    <div class="item"><div class="n">3<small>名</small></div><div class="lab">YouTube再生数の上位</div><div class="memo">事務局が公開した動画の<br>再生数の合計で競う</div></div>
+    <div class="item"><div class="n">2<small>名</small></div><div class="lab">敗者復活戦の上位</div><div class="memo">Web投票8〜17位の希望者が<br>Zoomでプレゼン→会場投票</div></div>
+  </div>
+  <ul class="clean tight" style="margin-top:16px;">
+    <li>Web投票とYouTubeは<strong>両方同時に参加できます</strong>（重なったら繰り上げ）</li>
+    <li>YouTube部門には敗者復活戦はありません</li>
+  </ul>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 11 Web投票 -->
+<section class="slide">
+  <div class="kicker">Web投票部門</div>
+  <div class="bar"></div>
+  <h2>Web投票は、<span class="hl">誤解が多いところ</span>だけ押さえてください</h2>
+  <ul class="clean tight">
+    <li>投票には<strong>公式LINEの友だち登録</strong>が必要（未登録だとログインできません）</li>
+    <li><strong>無料投票は全体で1人1票</strong>。誰か1人に入れたら、ほかの人には入れられません</li>
+    <li>無料投票の<strong>取り消し・変更はできません</strong>＝早く動いた人ほど有利です</li>
+    <li>有料投票は1票1,100円。同じ人から同じ候補者へは1票までが有効</li>
+    <li>画面に出る票数は無料投票だけ。有料投票の票数は毎日1回メールで届きます</li>
+    <li>投票してくれた人のリストはお出しできません（個人情報のため）</li>
+    <li>LINEを使っていない方・海外にお住まいの方は投票できません</li>
+  </ul>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 12 YouTube -->
+<section class="slide dense">
+  <div class="kicker">YouTube再生部門</div>
+  <div class="bar"></div>
+  <h2>YouTubeは<span class="hl">4回</span>出せます</h2>
+  <div class="kv compact">
+    <div class="row"><div class="k">公開日</div><div class="v">3月1日・3月15日・3月29日・4月12日（いずれも月曜の朝9時）<small>1回につき1本、全部で最大4本</small></div></div>
+    <div class="row"><div class="k">提出締切</div><div class="v">各公開日の4日前の木曜17時<small>最初の締切は2月25日（木）17時</small></div></div>
+    <div class="row"><div class="k">長さ・内容</div><div class="v">3分以上10分以内／本の企画に関係する内容</div></div>
+    <div class="row"><div class="k">提出方法</div><div class="v">Googleドライブに置いて、URLをフォームで送る<small>★「リンクを知っている全員が閲覧可能」にし忘れるのが、毎年いちばん多いミスです</small></div></div>
+    <div class="row"><div class="k">集計</div><div class="v">4月30日24時までの再生回数の合計</div></div>
+  </div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 13 本選 -->
+<section class="slide">
+  <div class="kicker">本選</div>
+  <div class="bar"></div>
+  <h2>本選は、<span class="hl">1人8分</span>のプレゼンです</h2>
+  <div class="kv">
+    <div class="row"><div class="k">日時</div><div class="v">2027年7月24日（土）12〜18時（Zoom）</div></div>
+    <div class="row"><div class="k">持ち時間</div><div class="v">1人8分で、自分の企画をプレゼン</div></div>
+    <div class="row"><div class="k">優勝の決まり方</div><div class="v">審査員（編集者）の順位＋会場投票＋事前投票の合計</div></div>
+    <div class="row"><div class="k">スピーチ順</div><div class="v">予選・敗者復活戦の順位が高い人から選べます</div></div>
+  </div>
+  <div class="point"><div class="pt" style="font-size:1.05em;">予選の順位は、本選の話す順番にもつながります。</div></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 14 章扉 -->
+<section class="slide dark center">
+  <div class="tag">4</div>
+  <h1>本選に進むために、<br>予選で<span class="gold">何をするか</span></h1>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 15 企画書 -->
+<section class="slide">
+  <div class="kicker">予選でやること ①</div>
+  <div class="bar"></div>
+  <h2>まず<span class="hl">企画書</span>。すべての土台です</h2>
+  <ul class="nolist">
+    <li>企画書を出さないと、予選に参加できません<small>締切は2月20日（土）24時</small></li>
+    <li>提出した企画書は、そのまま投票サイトに載ります<small>投票する人が読むのは、あなたの企画書です</small></li>
+    <li>事務局は、内容に一切手を入れられません<small>公平を期すためです</small></li>
+    <li>提出後の修正・再提出はできません<small>誤字も年齢の書き間違いも、予選ではそのまま載ります（本選では修正できます）</small></li>
+  </ul>
+  <div class="point"><div class="pt" style="font-size:1.05em;">予選の票は、企画書の出来に左右されます。</div></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 16 応援者 -->
+<section class="slide dense">
+  <div class="kicker">予選でやること ②</div>
+  <div class="bar"></div>
+  <h2>応援してくれる人を、<span class="hl">今から</span>集め始める</h2>
+  <ul class="clean tight">
+    <li>1人1票・取り消しなし。3月1日より前に「入れるよ」と言ってくれる人を決めておく</li>
+    <li>投票には公式LINEの友だち登録がいる。応援してくれる人に早めに伝えておく</li>
+  </ul>
+  <div class="ba">
+    <div class="card ok"><div class="lab">お礼のプレゼント ○</div><p>自分のサービスの割引・サービス券</p><p class="sub" style="margin-top:6px;">この挑戦を、自分の仕事が広がるきっかけに。</p></div>
+    <div class="card ng"><div class="lab">お礼のプレゼント ×</div><p>Amazonギフト券などの金券</p><p class="sub" style="margin-top:6px;">不正とみられる票は無効。悪質な場合は失格です。</p></div>
+  </div>
+  <div class="point"><div class="pt" style="font-size:1.0em;">これは、本を出したときの「予約キャンペーン」と同じ動きです。</div></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 17 動画 + 3か月 -->
+<section class="slide">
+  <div class="kicker">予選でやること ③</div>
+  <div class="bar"></div>
+  <h2>12月〜2月の<span class="hl">動き方</span></h2>
+  <div class="kv">
+    <div class="row"><div class="k">12月</div><div class="v">12/14のセミナーに出る→企画書の1稿目を書く<small>応援してくれそうな人を書き出す</small></div></div>
+    <div class="row"><div class="k">1月</div><div class="v">1/14のセミナーで2回目→企画書を直す<small>お礼のプレゼントを決める</small></div></div>
+    <div class="row"><div class="k">2月</div><div class="v">2/10のセミナーで仕上げ→<strong>2月20日までに提出</strong><small>YouTubeに出るなら、1本目の締切は2月25日（木）17時。企画書で固めた中身を、そのまま動画で話せばOK</small></div></div>
+  </div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 18 章扉 -->
+<section class="slide dark center">
+  <div class="tag">5</div>
+  <h1>いちばん大事なこと</h1>
+  <p class="sub" style="margin-top:20px;font-size:1.15em;">企画書は、どうやって作るのか。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 19 セミナー -->
+<section class="slide dense">
+  <div class="kicker">企画書づくりセミナー</div>
+  <div class="bar"></div>
+  <h2>現役編集長から、<span class="hl">企画書の作り方</span>を直接学べます</h2>
+  <div class="kv compact">
+    <div class="row"><div class="k">講師</div><div class="v">KKロングセラーズ　富田志乃 編集長<small>ふだん企画書を受け取って「本にするかどうか」を決めている人です</small></div></div>
+    <div class="row"><div class="k">日程（各3時間）</div><div class="v"><strong>12/14（月）</strong>・1/14（木）・2/10（水）　各19〜22時</div></div>
+    <div class="row"><div class="k">参加のしかた</div><div class="v">内容は3回同じ。でも質疑とワークが毎回ちがうので、何度出てもOK<small>出られない回は、Facebookグループの録画を必ず一度見てください</small></div></div>
+    <div class="row"><div class="k">Zoom</div><div class="v">ミーティングID 857 3491 1661　パスコード 148508<small>分科会と同じ部屋です</small></div></div>
+  </div>
+  <div class="point"><div class="pt" style="font-size:1.05em;">予選の票も、本選の審査も、出版社の判断も、企画書で決まります。<br>12月14日は、予定を空けてください。</div></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 20 章扉 -->
+<section class="slide dark center">
+  <div class="tag">6</div>
+  <h1>ご案内</h1>
+  <p class="sub" style="margin-top:20px;font-size:1.15em;">セミナーのあいだも、そのあとも。</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 21 勉強会 -->
+<section class="slide dense">
+  <div class="kicker">出版企画書勉強会</div>
+  <div class="bar"></div>
+  <h2>企画書を、<span class="hl">毎月</span>磨き続けられる場所</h2>
+  <div class="ba">
+    <div class="card after">
+      <div class="lab">毎月できること</div>
+      <ul>
+        <li>毎月ちがう出版社の編集者が登壇するZoomライブ（本になった企画書を本人が解説）</li>
+        <li>会員の企画書を、編集者＋岡崎がその場で公開添削（抽選）</li>
+        <li>過去のライブは録画で見放題／企画書フォーマットを配布</li>
+        <li>セールス勉強会（月2回）・グループコンサル（月1回）も会費の中に</li>
+      </ul>
+    </div>
+    <div class="card after" style="flex:0 0 300px;">
+      <div class="lab">料金</div>
+      <p style="font-weight:900;font-size:1.15em;">入会後3か月無料</p>
+      <p class="sub" style="margin-top:6px;">以降 月3,850円<br>（税込）<br>いつでも解約OK</p>
+    </div>
+  </div>
+  <div class="point"><div class="pt" style="font-size:1.0em;">今入ると、無料の3か月が企画書の締切（2月20日）までとちょうど重なります。<br><span class="sub" style="font-weight:700;">くわしくは右のQRコードから（zaki-katsuhiro.github.io/kikakusho/）</span></div><img class="qr qrside" src="qr/benkyokai.png" alt="出版企画書勉強会のQRコード"></div>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 22 次回 -->
+<section class="slide">
+  <div class="kicker">次回の分科会</div>
+  <div class="bar"></div>
+  <h2>次回は<span class="hl">1月7日（木）20時</span>です</h2>
+  <div class="kv">
+    <div class="row"><div class="k">1月7日（木）20時</div><div class="v">企画書づくりの質問を中心に</div></div>
+    <div class="row"><div class="k">2月14日（日）9〜11時</div><div class="v">投票の練習（2時間）</div></div>
+    <div class="row"><div class="k">3月7日・4月3日</div><div class="v">予選中の分科会（朝9時）</div></div>
+    <div class="row"><div class="k">5月4日（火・祝）9時</div><div class="v">予選結果発表</div></div>
+  </div>
+  <p class="sub" style="margin-top:14px;">Zoomはいつも同じ：ミーティングID 857 3491 1661／パスコード 148508</p>
+  <div class="foot"><span>第12回 第1回分科会</span><span>岡崎かつひろ</span></div>
+</section>
+
+<!-- 23 締め -->
+<section class="slide dark center">
+  <div class="kicker">第12回 全国出版オーディション</div>
+  <h1>まずは<span class="gold">12月14日</span>、<br>セミナーでお会いしましょう。</h1>
+  <p class="sub" style="margin-top:24px;font-size:1.1em;">企画書の提出締切：2月20日（土）24時</p>
+  <div class="foot"><span>全国出版オーディション</span><span>岡崎かつひろ</span></div>
+</section>
+
+</div>
+
+<div class="progress" id="prog"></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter=document.getElementById('counter');
+  var prog=document.getElementById('prog');
+  var hint=document.getElementById('hint');
+  var si=0;
+
+
+  function render(){
+    slides.forEach(function(s,i){s.classList.toggle('active', i===si);});
+    counter.textContent=(si+1)+' / '+slides.length;
+    prog.style.width=((si)/(slides.length-1)*100)+'%';
+  }
+  function next(){ if(si<slides.length-1){si++;render();} }
+  function prev(){ if(si>0){si--;render();} }
+  function fit(){
+    var sx=window.innerWidth/1280, sy=window.innerHeight/720;
+    stage.style.setProperty('--scale', Math.min(sx,sy));
+  }
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){si=0;render();}
+    else if(e.key==='End'){si=slides.length-1;render();}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key==='p'||e.key==='P'){window.print();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('.noadvance')) return;
+    if(e.clientX < window.innerWidth*0.25) prev(); else next();
+  });
+  setTimeout(function(){hint.style.opacity='0';},5000);
+  fit();render();
+})();
+</script>
+</body>
+</html>
