@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>集客商品と収益商品</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f2933;
+    --sub: #6b7280;
+    --accent: #1f6feb;
+    --accent-soft: #e8f0fe;
+    --line: #e5e7eb;
+    --orange: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #2b2f36; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  /* 1600×900 の画面を、ウィンドウの大きさに合わせて拡大縮小する */
+  .stage {
+    position: absolute; top: 50%; left: 50%;
+    width: 1600px; height: 900px;
+    transform-origin: center center;
+  }
+  .slide {
+    display: none;
+    width: 1600px; height: 900px;
+    background: var(--bg);
+    padding: 72px 120px 60px;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  /* 上の青い帯 */
+  .slide::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 12px;
+    background: linear-gradient(90deg, var(--accent) 0%, #6ea8ff 100%);
+  }
+  .slide::after {
+    content: attr(data-no);
+    position: absolute; right: 48px; bottom: 30px;
+    font-size: 20px; color: var(--sub);
+  }
+
+  .kicker {
+    font-size: 28px; font-weight: 800; color: var(--accent);
+    letter-spacing: .12em; white-space: nowrap;
+  }
+  h2 { font-size: 56px; line-height: 1.35; font-weight: 800; margin: 8px 0 0; white-space: nowrap; }
+  .accent { color: var(--accent); }
+
+  /* ── 1枚目：会社と経歴 ── */
+  .who { display: flex; align-items: baseline; gap: 40px; margin-top: 10px; }
+  .who .name { font-size: 104px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .who .co {
+    font-size: 36px; font-weight: 700; white-space: nowrap;
+    padding: 10px 28px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 64px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 6px;
+    background: var(--line); border-radius: 3px;
+  }
+  .step { position: relative; text-align: center; }
+  .step .yr {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 150px; height: 74px; padding: 0 22px; border-radius: 999px;
+    background: #fff; border: 5px solid var(--accent);
+    font-size: 32px; font-weight: 800; color: var(--accent); white-space: nowrap;
+  }
+  .step .ttl { font-size: 34px; font-weight: 800; line-height: 1.4; margin-top: 28px; white-space: nowrap; }
+  .step .dsc { font-size: 27px; color: var(--sub); line-height: 1.55; margin-top: 12px; white-space: nowrap; }
+  .step.now .yr { background: var(--accent); color: #fff; }
+  .step.now .ttl { color: var(--accent); }
+  .works { display: flex; align-items: center; gap: 22px; margin-top: 70px; padding-top: 40px; border-top: 3px solid var(--accent-soft); }
+  .works .lbl { font-size: 30px; font-weight: 800; color: var(--sub); white-space: nowrap; margin-right: 10px; }
+  .works .chip {
+    font-size: 34px; font-weight: 800; white-space: nowrap;
+    padding: 14px 32px; border-radius: 16px; border: 4px solid var(--accent); color: var(--accent); background: #fff;
+  }
+
+  /* ── 2枚目：著書 ── */
+  .shelf { display: flex; flex-direction: column; align-items: center; gap: 26px; margin-top: 40px; }
+  .shelf .row { display: flex; gap: 26px; }
+  .shelf img {
+    height: 218px; width: 148px; object-fit: cover; display: block;
+    box-shadow: 0 8px 20px rgba(0,0,0,.20); border-radius: 2px;
+  }
+  .total {
+    align-self: center; margin-top: 38px;
+    display: flex; align-items: baseline; gap: 28px;
+    background: var(--accent); color: #fff; border-radius: 24px;
+    padding: 14px 64px 18px; box-shadow: 0 12px 30px rgba(31,111,235,.30);
+  }
+  .total .lbl { font-size: 38px; font-weight: 700; white-space: nowrap; }
+  .total .num { font-size: 92px; font-weight: 800; line-height: 1; white-space: nowrap; }
+  .total .num small { font-size: 48px; margin-left: 4px; }
+
+  /* ── 3枚目：オーディションと勉強会 ── */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+  .card {
+    border: 4px solid var(--line); border-radius: 24px; padding: 40px 42px 30px;
+    background: #fff;
+  }
+  .card .tag {
+    display: inline-block; font-size: 28px; font-weight: 800; color: #fff; background: var(--accent);
+    padding: 6px 20px; border-radius: 999px; white-space: nowrap;
+  }
+  .card .ttl { font-size: 50px; font-weight: 800; line-height: 1.3; margin-top: 16px; white-space: nowrap; }
+  .card ul { list-style: none; margin-top: 22px; border-top: 3px solid var(--accent-soft); padding-top: 10px; }
+  .card li {
+    font-size: 34px; line-height: 1.45; padding: 24px 0 24px 52px; position: relative; white-space: nowrap;
+  }
+  .card li::before {
+    content: "✓"; position: absolute; left: 0; top: 24px;
+    width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-size: 24px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+    margin-top: 5px;
+  }
+  .card li b { color: var(--accent); }
+
+  .hint { position: fixed; left: 16px; bottom: 12px; font-size: 13px; color: #9aa3ae; }
+
+  
+  .slide.center { justify-content:center; align-items:center; text-align:center; }
+  .big { font-size:84px; font-weight:800; line-height:1.4; white-space:nowrap; }
+  .mid { font-size:40px; font-weight:800; color:var(--accent); margin-bottom:22px; white-space:nowrap; }
+  .mid2 { font-size:38px; font-weight:600; color:var(--sub); line-height:1.6; margin-top:36px; white-space:nowrap; }
+  .q-tag { font-size:32px; font-weight:800; color:var(--accent); letter-spacing:.1em; margin-bottom:26px; }
+  .slide.blue { background:var(--accent); color:#fff; }
+  .slide.blue::before { display:none; }
+  .slide.blue::after { color:#dbe7ff; }
+  .slide.blue .mid { color:#fff; opacity:.95; }
+  .slide.blue .mid2 { color:#fff; }
+
+  .waiting { padding:50px 110px 40px; background:linear-gradient(160deg,#f5f9ff 0%,#fff 60%); }
+  .w-lead { font-size:28px; color:var(--accent); font-weight:700; letter-spacing:.1em; }
+  .waiting h2 { font-size:52px; margin:4px 0 24px; }
+  .asks { display:grid; grid-template-columns:1fr 1fr; gap:20px 30px; }
+  .ask { display:flex; align-items:center; gap:22px; background:#fff; border:3px solid var(--line); border-radius:20px; padding:20px 24px; height:158px; }
+  .ask .ico { flex:none; width:84px; height:84px; border-radius:50%; background:var(--accent-soft); font-size:44px; display:flex; align-items:center; justify-content:center; }
+  .ask .t { font-size:30px; font-weight:800; line-height:1.35; }
+  .ask .d { font-size:20px; white-space:nowrap; color:var(--sub); margin-top:6px; line-height:1.4; }
+  .w-close { font-size:30px; font-weight:800; color:var(--accent); text-align:center; margin-top:22px; }
+  .bgm { margin-top:20px; align-self:center; display:flex; align-items:center; gap:14px; background:#fff; border:2px solid var(--line); border-radius:999px; padding:10px 24px; box-shadow:0 6px 20px rgba(31,111,235,.10); }
+  .bgm button { font:inherit; font-size:22px; cursor:pointer; border:2px solid var(--line); background:#fff; color:var(--text); border-radius:999px; padding:6px 18px; }
+  .bgm-label { font-size:22px; font-weight:800; color:var(--accent); margin-right:4px; }
+  .bgm .trk.on { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700; }
+  .bgm .play { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; min-width:130px; }
+  .bgm .vol { display:flex; align-items:center; gap:8px; margin-left:10px; }
+  .bgm .vol button { width:44px; padding:4px 0; }
+  .bgm input[type=range] { width:240px; accent-color:var(--accent); }
+  #volNum { font-size:22px; width:60px; text-align:right; font-variant-numeric:tabular-nums; }
+  .bgm-credit { position:absolute; left:110px; bottom:26px; font-size:18px; color:var(--sub); }
+
+  .cover { flex-direction:row; align-items:center; padding:60px 60px 60px 110px; gap:30px; }
+  .cover-text { flex:none; width:640px; }
+  .cover-kicker { font-size:36px; font-weight:800; color:var(--accent); white-space:nowrap; }
+  .cover h1 { font-size:104px; line-height:1.25; font-weight:800; margin-top:14px; white-space:nowrap; }
+  .cover h1::after { content:""; display:block; width:120px; height:8px; background:var(--accent); margin-top:30px; border-radius:4px; }
+  .cover-name { font-size:42px; font-weight:700; margin-top:44px; }
+  .cover img { flex:1; min-width:0; max-height:760px; object-fit:contain; }
+
+  .pic { flex-direction:row; align-items:flex-start; gap:50px; padding:72px 70px 60px 110px; }
+  .pic .tx { flex:none; width:640px; }
+  .pic h2 { white-space:nowrap; line-height:1.4; font-size:58px; margin-top:14px; }
+  .pic h2.sm { font-size:44px; margin-top:32px; }
+  .pic .im { flex:1; min-width:0; height:740px; display:flex; align-items:center; justify-content:center; }
+  .pic .im img { max-width:100%; max-height:100%; object-fit:contain; border-radius:14px; }
+  .lead { font-size:38px; font-weight:600; line-height:1.55; color:#374151; margin-top:30px; white-space:nowrap; }
+  .say { font-size:42px; font-weight:800; line-height:1.5; color:var(--accent); background:var(--accent-soft); border-radius:18px; padding:22px 28px; margin-top:32px; display:inline-block; white-space:nowrap; }
+  .credit { position:absolute; left:110px; bottom:26px; font-size:17px; color:var(--sub); }
+  .yen { font-size:100px; font-weight:800; color:var(--accent); line-height:1.15; margin-top:40px; white-space:nowrap; }
+  .yen small { font-size:48px; margin-left:6px; }
+
+  .ba { display:flex; align-items:stretch; justify-content:center; gap:30px; margin-top:64px; }
+  .ba .card { flex:1; border-radius:24px; padding:44px 36px; text-align:center; border:4px solid var(--line); display:flex; flex-direction:column; justify-content:center; min-height:500px; }
+  .ba .arw { flex:none; align-self:center; font-size:72px; font-weight:800; color:var(--accent); min-width:40px; text-align:center; }
+  .ba .lb { font-size:30px; font-weight:800; color:var(--sub); white-space:nowrap; }
+  .ba .m { font-size:56px; font-weight:800; line-height:1.4; margin-top:22px; white-space:nowrap; }
+  .ba .d { font-size:31px; line-height:1.55; color:#374151; margin-top:22px; white-space:nowrap; }
+  .ba .d b { color:var(--accent); }
+  .ba .off { background:#f4f5f7; } .ba .off .m { color:#4b5563; }
+  .ba .on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .ba .on .lb, .ba .on .d { color:#fff; }
+  .ba .on2 { border-color:var(--accent); background:#fff; }
+  .ba .on2 .lb { color:var(--accent); }
+
+  .rows { margin-top:50px; display:flex; flex-direction:column; gap:26px; }
+  .r { display:flex; align-items:center; gap:34px; font-size:50px; font-weight:700; background:#f5f9ff; border-radius:20px; padding:32px 44px; white-space:nowrap; }
+  .r b { color:var(--accent); }
+  .r .n { flex:none; width:84px; height:84px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:800; }
+
+  .stepmap { display:flex; align-items:stretch; gap:30px; margin-top:64px; }
+  .stepmap > div:not(.arw) { flex:1; border-radius:24px; padding:44px 40px; text-align:center; min-height:500px; display:flex; flex-direction:column; justify-content:center; }
+  .stepmap .arw { align-self:center; font-size:72px; font-weight:800; color:var(--accent); }
+  .stepmap .lb { font-size:32px; font-weight:800; }
+  .stepmap .m { font-size:52px; font-weight:800; margin-top:18px; white-space:nowrap; }
+  .stepmap .d { font-size:32px; margin-top:18px; }
+  .today { background:var(--accent); color:#fff; }
+  .next { border:4px solid var(--accent); } .next .lb { color:var(--accent); }
+  .chips { display:flex; justify-content:center; gap:12px; margin-top:26px; }
+  .chips span { font-size:27px; font-weight:700; background:var(--accent-soft); color:var(--accent); padding:10px 18px; border-radius:999px; white-space:nowrap; }
+
+  .sec { padding:0; justify-content:center; }
+  .sec::before { display:none; }
+  .sec .bgimg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .sec .sec-in { position:relative; z-index:2; padding:0 110px; color:#fff; }
+  .sec::after { color:#fff; z-index:3; }
+  .sec .grad { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(18,74,170,.96) 0%,rgba(31,111,235,.88) 55%,rgba(31,111,235,.45) 100%); }
+  .sec .no { font-size:38px; font-weight:800; letter-spacing:.14em; }
+  .sec .ttl { font-size:84px; font-weight:800; margin-top:14px; white-space:nowrap; }
+
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:60px; }
+  .three .it { background:#f5f9ff; border-radius:24px; padding:44px 20px; text-align:center; }
+  .three .ic { font-size:84px; }
+  .three .m { font-size:42px; font-weight:800; line-height:1.4; margin-top:18px; white-space:nowrap; }
+  .three .d { font-size:31px; color:var(--accent); font-weight:700; margin-top:22px; white-space:nowrap; }
+
+  .then-now { margin-top:90px; display:flex; flex-direction:column; gap:90px; }
+  .tn { display:flex; align-items:center; gap:36px; }
+  .tn .lbl { flex:none; width:120px; height:120px; border-radius:50%; background:#6b7280; color:#fff; font-size:50px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .tn .lbl.now { background:var(--accent); }
+  .chain { display:flex; align-items:center; gap:14px; }
+  .chain span { font-size:40px; font-weight:800; padding:26px 28px; border:3px solid var(--line); border-radius:16px; background:#fff; white-space:nowrap; }
+  .chain i { font-style:normal; font-size:42px; color:var(--accent); font-weight:800; }
+  .chain .buy { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  .stairs { display:flex; align-items:flex-end; gap:16px; margin-top:30px; height:490px; }
+  .st { flex:1; background:var(--accent-soft); border-radius:16px 16px 0 0; padding:18px 6px; text-align:center; }
+  .st b { display:block; font-size:50px; color:var(--accent); }
+  .st span { display:block; font-size:27px; font-weight:800; line-height:1.4; margin-top:8px; white-space:nowrap; }
+  .st:last-child { background:var(--accent); color:#fff; } .st:last-child b { color:#fff; }
+
+  .funnel { display:flex; align-items:center; gap:50px; margin-top:6px; }
+  .fn { flex:none; width:800px; height:600px; }
+  .f1 { font-size:46px; font-weight:800; text-anchor:middle; fill:#1f2933; font-family:inherit; }
+  .f1.w { fill:#fff; }
+  .fn-side { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .note { font-size:28px; line-height:1.5; background:#f5f9ff; border-radius:16px; padding:18px 24px; white-space:nowrap; }
+  .note b { display:block; font-size:36px; color:var(--accent); }
+  .note.strong { background:var(--accent); color:#fff; } .note.strong b { color:#fff; }
+  .down { text-align:center; font-size:30px; color:var(--accent); font-weight:800; }
+
+  .ffmb { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; align-items:end; height:560px; margin-top:0; }
+  .col { display:flex; flex-direction:column; justify-content:flex-end; height:100%; }
+  .col .ex { font-size:26px; font-weight:700; color:#374151; text-align:center; line-height:1.4; margin-bottom:10px; white-space:nowrap; }
+  .bk { height:var(--h); border-radius:16px 16px 0 0; text-align:center; padding-top:26px; }
+  .bk b { display:block; font-size:50px; font-weight:800; }
+  .bk span { display:block; font-size:30px; font-weight:800; margin-top:8px; white-space:nowrap; }
+  .c1 { background:#cfe0fc; } .c2 { background:#8fb8f7; } .c3 { background:#2f7bee; color:#fff; } .c4 { background:#144ea8; color:#fff; }
+  .ffmb-foot { display:flex; justify-content:space-between; font-size:26px; font-weight:800; color:var(--accent); margin-top:14px; white-space:nowrap; }
+
+  .parts { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:80px; }
+  .parts span { font-size:34px; font-weight:800; line-height:1.35; width:236px; height:170px; border:4px solid var(--accent); border-radius:18px; display:flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap; }
+  .parts span.hl { background:var(--accent); color:#fff; }
+  .parts i { font-style:normal; font-size:42px; font-weight:800; color:var(--accent); }
+
+  .point { margin-top:64px; font-size:38px; font-weight:800; background:var(--accent-soft); border-radius:18px; padding:26px 32px; display:flex; align-items:center; gap:24px; white-space:nowrap; }
+  .tag { flex:none; font-size:28px; color:#fff; background:var(--accent); padding:6px 20px; border-radius:999px; }
+
+  .journey { display:flex; align-items:center; justify-content:center; gap:20px; margin-top:64px; }
+  .journey i { font-style:normal; font-size:60px; font-weight:800; color:var(--accent); }
+  .j { width:380px; border:4px solid var(--line); border-radius:22px; padding:34px 10px; text-align:center; }
+  .j .c { font-size:32px; font-weight:800; color:var(--sub); }
+  .j .w { font-size:50px; font-weight:800; margin-top:10px; white-space:nowrap; }
+  .j .res { font-size:38px; font-weight:800; margin-top:20px; }
+  .j .res.no { color:#6b7280; }
+  .j.yes { background:var(--accent); border-color:var(--accent); color:#fff; } .j.yes .c { color:#fff; }
+
+  .tl { display:flex; height:220px; margin-top:80px; border-radius:18px; overflow:hidden; }
+  .seg { display:flex; flex-direction:column; justify-content:center; text-align:center; padding:10px; }
+  .seg b { font-size:40px; font-weight:800; white-space:nowrap; }
+  .seg span { font-size:28px; font-weight:700; margin-top:8px; white-space:nowrap; }
+  .prep { width:58%; background:var(--accent); color:#fff; }
+  .tlshelf { width:27%; background:#f59e0b; color:#1f2933; }
+  .gone { width:15%; background:#d1d5db; color:#1f2933; }
+  .tl-m { position:relative; height:50px; margin-top:12px; }
+  .tl-m span { position:absolute; font-size:30px; font-weight:800; white-space:nowrap; }
+  .slide .tl-m + .point { margin-top:40px; }
+
+  .calc { margin-top:50px; display:flex; justify-content:center; }
+  .cl { width:100%; background:#f5f9ff; border-radius:24px; padding:40px; text-align:center; }
+  .cl .lb { font-size:32px; font-weight:800; color:var(--sub); }
+  .cl .m { font-size:66px; font-weight:800; margin-top:12px; color:var(--accent); white-space:nowrap; }
+  .cl .d { font-size:38px; font-weight:700; line-height:1.5; margin-top:18px; white-space:nowrap; }
+  .after { font-size:44px; font-weight:800; text-align:center; margin-top:50px; white-space:nowrap; }
+
+  .whole { margin-top:80px; }
+  .w1 { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .w1 span { font-size:44px; font-weight:800; text-align:center; padding:50px 8px; background:var(--accent-soft); border-radius:18px; white-space:nowrap; }
+  .w1 span.hl { background:var(--accent); color:#fff; }
+  .brace { height:50px; border:5px solid var(--accent); border-top:none; border-radius:0 0 24px 24px; margin:22px 10px 0; }
+  .w2 { font-size:46px; font-weight:800; color:var(--accent); text-align:center; margin-top:30px; white-space:nowrap; }
+
+  .works { gap:14px; }
+  .works .chip { font-size:31px; padding:14px 24px; }
+  .boost { display:flex; align-items:stretch; gap:44px; margin-top:44px; }
+  .boost .core { width:300px; border-radius:24px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .boost .core .m { font-size:120px; font-weight:800; }
+  .boost .lines { flex:1; display:flex; flex-direction:column; gap:20px; }
+  .boost .ln { display:flex; align-items:center; gap:32px; }
+  .boost .ln i { font-style:normal; font-size:72px; font-weight:800; color:var(--accent); line-height:1; }
+  .boost .box { flex:1; display:flex; align-items:center; gap:48px; background:var(--accent-soft); border-radius:18px; padding:26px 44px; }
+  .boost .box b { width:170px; font-size:48px; font-weight:800; }
+  .boost .box span { font-size:42px; font-weight:700; white-space:nowrap; }
+  .slide .boost + .point { margin-top:36px; }
+  .rows.aud { margin-top:30px; gap:18px; }
+  .rows.aud .r { padding-top:16px; padding-bottom:16px; }
+  .slide .rows.aud + .point { margin-top:26px; }
+  .cta12 { display:flex; align-items:center; gap:44px; margin-top:40px; }
+  .cta12 .hd { width:440px; height:440px; border-radius:18px; flex:none; display:block; }
+  .cta12 .info { flex:1; min-width:0; }
+  .cta12 .nm { font-size:38px; font-weight:800; line-height:1.4; }
+  .cta12 .meta { font-size:28px; font-weight:700; color:var(--accent); margin-top:18px; }
+  .cta12 .sub { font-size:24px; font-weight:700; margin-top:14px; }
+  .cta12 .qr { width:400px; flex:none; text-align:center; }
+  .cta12 .qr img { width:340px; height:340px; display:block; margin:0 auto; }
+  .cta12 .qr p { font-size:26px; font-weight:800; margin-top:12px; }
+  .cta12 .qr .url { font-size:20px; font-weight:700; color:var(--accent); margin-top:6px; white-space:nowrap; }
+
+
+  .cover-sub { font-size:40px; font-weight:800; color:var(--sub); margin-top:22px; white-space:nowrap; }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:56px; }
+  .four .it { background:#f5f9ff; border-radius:24px; padding:44px 14px; text-align:center; }
+  .four .ic { font-size:96px; }
+  .four .m { font-size:34px; font-weight:800; line-height:1.45; margin-top:22px; white-space:nowrap; }
+  .four .d { font-size:28px; color:var(--accent); font-weight:800; margin-top:14px; white-space:nowrap; }
+  .rows.sm { margin-top:36px; gap:16px; }
+  .rows.sm .r { font-size:40px; padding:18px 36px; gap:28px; }
+  .rows.sm .r .n { width:66px; height:66px; font-size:34px; }
+  .rows.xs { margin-top:28px; gap:12px; }
+  .rows.xs .r { font-size:38px; padding:12px 34px; }
+  .rows.xs .r .n { width:58px; height:58px; font-size:30px; }
+  .rows.sm .r small { font-size:30px; color:var(--sub); font-weight:600; margin-left:10px; }
+  table.cmp { width:100%; border-collapse:separate; border-spacing:0 12px; margin-top:22px; }
+  table.cmp th { font-size:38px; font-weight:800; padding:14px 20px; text-align:center; }
+  table.cmp th.a { color:var(--accent); background:var(--accent-soft); border-radius:16px 16px 0 0; }
+  table.cmp th.b { color:#fff; background:var(--accent); border-radius:16px 16px 0 0; }
+  table.cmp td { font-size:34px; font-weight:700; padding:16px 22px; background:#f5f9ff; text-align:center; white-space:nowrap; }
+  table.cmp td.h { font-size:30px; color:var(--sub); background:#fff; text-align:left; width:250px; }
+  table.cmp td.b { background:#e3edfd; }
+  .body { margin-top:34px; }
+  .body p { font-size:38px; font-weight:700; line-height:1.6; white-space:nowrap; }
+  .body p.s { font-size:32px; font-weight:600; color:#374151; }
+  .body p.hl { color:var(--accent); font-weight:800; }
+  .exbox { margin-top:40px; background:var(--accent-soft); border-left:12px solid var(--accent); border-radius:14px; padding:24px 34px; }
+  .exbox .t { font-size:28px; font-weight:800; color:var(--accent); }
+  .exbox p { font-size:34px; font-weight:700; line-height:1.55; margin-top:6px; white-space:nowrap; }
+  .matrix { display:flex; gap:26px; justify-content:flex-start; margin-top:20px; align-items:stretch; }
+  .mx-axis-y { writing-mode:vertical-rl; font-size:34px; font-weight:800; color:var(--accent); text-align:center; letter-spacing:.2em; }
+  .mx-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:268px 268px; gap:12px; width:1100px; }
+  .mx { border-radius:18px; padding:26px 30px; background:#f5f9ff; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+  .mx .m { font-size:42px; font-weight:800; white-space:nowrap; }
+  .mx .d { font-size:28px; font-weight:600; color:#4b5563; margin-top:12px; line-height:1.5; white-space:nowrap; }
+  .mx .e { font-size:24px; color:var(--sub); margin-top:12px; white-space:nowrap; }
+  .mx.best { background:var(--accent); color:#fff; } .mx.best .d, .mx.best .e { color:#fff; }
+  .mx.none { background:#f4f5f7; color:#9ca3af; } .mx.none .d, .mx.none .e { color:#9ca3af; }
+  .mx.hot .d b { color:var(--accent); }
+  .mx-x { display:flex; width:1100px; margin-left:216px; margin-top:10px; font-size:30px; font-weight:800; color:var(--sub); }
+  .mx-x span { flex:1; text-align:center; }
+  .mx-x b { color:var(--accent); }
+  .mx-y { width:190px; justify-items:end; display:grid; grid-template-rows:268px 268px; gap:12px; font-size:30px; font-weight:800; color:var(--sub); }
+  .mx-y span { display:flex; align-items:center; white-space:nowrap; }
+  .mx-y b { color:var(--accent); }
+  .flow5 { display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+  .flow5 .f { display:flex; align-items:center; gap:28px; background:#f5f9ff; border-radius:18px; padding:10px 32px; }
+  .flow5 .n { flex:none; width:70px; height:70px; border-radius:50%; background:var(--accent); color:#fff; font-size:38px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .flow5 .t { font-size:42px; font-weight:800; white-space:nowrap; width:520px; }
+  .flow5 .s { font-size:30px; font-weight:600; color:#4b5563; white-space:nowrap; }
+  .flow5 .f.last { background:var(--accent); } .flow5 .f.last .n { background:#fff; color:var(--accent); } .flow5 .f.last .t, .flow5 .f.last .s { color:#fff; }
+  .exw { display:flex; gap:44px; margin-top:26px; align-items:stretch; }
+  .exw img { flex:none; width:520px; height:620px; object-fit:cover; border-radius:18px; }
+  .exw .rs { flex:1; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .exw .x { display:flex; align-items:center; gap:20px; }
+  .exw .x .l { flex:none; width:190px; text-align:center; font-size:26px; font-weight:800; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:8px 0; white-space:nowrap; }
+  .exw .x .v { font-size:30px; font-weight:700; line-height:1.45; white-space:nowrap; }
+  .exw .x.k .l { background:var(--accent); color:#fff; }
+  .exw .x.k .v { color:var(--accent); font-weight:800; }
+  .chk { display:grid; grid-template-columns:1fr 1fr; gap:16px 30px; margin-top:34px; }
+  .chk.one { grid-template-columns:1fr; gap:16px; }
+  .chk.one .q { font-size:34px; }
+  .chk .q { display:flex; align-items:center; gap:18px; background:#f5f9ff; border-radius:16px; padding:18px 22px; font-size:30px; font-weight:800; white-space:nowrap; }
+  .chk .q i { font-style:normal; flex:none; width:52px; height:52px; border:5px solid var(--accent); border-radius:10px; }
+  .work { margin-top:40px; display:flex; flex-direction:column; gap:26px; }
+  .work .line { font-size:44px; font-weight:800; background:var(--accent-soft); border-radius:18px; padding:28px 36px; white-space:nowrap; }
+  .work .line b { color:var(--accent); }
+  .timer { display:inline-block; margin-top:30px; font-size:32px; font-weight:800; color:#fff; background:var(--accent); padding:10px 30px; border-radius:999px; }
+  .fail { display:flex; flex-direction:column; gap:22px; margin-top:40px; }
+  .fail .r2 { display:flex; align-items:center; gap:30px; background:#f5f9ff; border-radius:20px; padding:24px 36px; }
+  .fail .n { flex:none; width:96px; height:96px; border-radius:50%; background:#fff; border:5px solid var(--accent); color:var(--accent); font-size:28px; font-weight:800; display:flex; align-items:center; justify-content:center; line-height:1.1; text-align:center; }
+  .fail .t { font-size:44px; font-weight:800; white-space:nowrap; }
+  .fail .s { font-size:32px; font-weight:600; color:#4b5563; margin-top:6px; white-space:nowrap; }
+  .chips.left { justify-content:flex-start; margin-top:34px; }
+  .chips.big span { font-size:36px; padding:14px 28px; }
+
+  .matrix.sm .mx-grid { grid-template-rows:205px 205px; width:980px; }
+  .matrix.sm .mx-y { grid-template-rows:205px 205px; }
+  .matrix.sm .mx .m { font-size:36px; }
+  .matrix.sm .mx .d { font-size:24px; }
+  .mx-x.sm { width:980px; }
+  .ask-note { font-size:32px; font-weight:800; color:var(--accent); margin-top:14px; margin-left:216px; white-space:nowrap; }
+  .mini2 { display:flex; justify-content:center; align-items:center; gap:36px; margin-top:40px; }
+  .mini2 .arw { font-size:80px; font-weight:800; color:var(--accent); }
+  .mini { text-align:center; }
+  .mini .cap { font-size:36px; font-weight:800; margin-bottom:18px; white-space:nowrap; }
+  .mini .g { display:grid; grid-template-columns:215px 215px; grid-template-rows:165px 165px; gap:10px; position:relative; }
+  .mini .g div { background:#f5f9ff; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; color:#9ca3af; white-space:nowrap; }
+  .mini .g div.on { background:var(--accent); color:#fff; font-size:30px; font-weight:800; box-shadow:0 10px 26px rgba(31,111,235,.35); }
+  .mini .ax { display:flex; justify-content:space-between; font-size:22px; font-weight:800; color:var(--sub); margin-top:10px; }
+  .mini.cust .cap { color:var(--accent); }
+  .mini .wrap { display:flex; gap:12px; }
+  .mini .yl { display:grid; grid-template-rows:165px 165px; gap:10px; width:156px; }
+  .mini .yl span { display:flex; align-items:center; justify-content:flex-end; font-size:24px; font-weight:800; color:var(--sub); white-space:nowrap; }
+  .mini .yl span.t, .mini .ax .t { color:var(--accent); }
+  .mini .ax { margin-left:168px; }
+  .slide .mini2 + .point { margin-top:30px; }
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    .stage { position: static; transform: none !important; }
+    .slide { display: flex !important; page-break-after: always; }
+    .slide.waiting { display: none !important; }
+    .slide::after, .hint { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+
+  <!-- 表紙 -->
+  <section class="slide cover">
+    <div class="cover-text">
+      <p class="cover-kicker">マーケティング部 第2回</p>
+      <h1>集客商品と<br>収益商品</h1>
+      <p class="cover-sub">その違いを理解する</p>
+      <p class="cover-name">岡崎かつひろ</p>
+    </div>
+    <img src="img/cover.jpg" alt="">
+  </section>
+
+  <!-- 振り返り -->
+  <section class="slide">
+    <div class="kicker">前回の振り返り</div>
+    <h2>覚えていますか？</h2>
+    <div class="four">
+      <div class="it"><div class="ic">🧴</div><div class="m">化粧品の<br>無料お試し</div><div class="d">1つに3万円かける</div></div>
+      <div class="it"><div class="ic">🥚</div><div class="m">スーパーの<br>特売の卵</div><div class="d">ついでに買う</div></div>
+      <div class="it"><div class="ic">🍖</div><div class="m">原価8割の<br>ハンバーグ</div><div class="d">お客さんを呼ぶ</div></div>
+      <div class="it"><div class="ic">🍢</div><div class="m">すぐ出る<br>洋風おでん</div><div class="d">利益はこっち</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">前回いちばん大事だったこと</p>
+    <p class="big">1つ1つで黒字にしない<br>全体で黒字にする</p>
+  </section>
+
+  <section class="slide impact center">
+    <p class="q-tag">前回の宿題</p>
+    <p class="big">あなたの集客商品は？<br>収益商品は？</p>
+    <p class="mid2">すぐに答えられる方は、チャットに「○」を</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">今日の話</div>
+    <h2>今日、考えること</h2>
+    <div class="rows sm xs">
+      <div class="r"><span class="n">1</span><span>2つは<b>目的</b>がちがう</span></div>
+      <div class="r"><span class="n">2</span><span>世の中の<b>事例</b>で見る</span></div>
+      <div class="r"><span class="n">3</span><span>2つに共通する<b>物差し</b></span></div>
+      <div class="r"><span class="n">4</span><span><b>集客商品</b>の作り方</span></div>
+      <div class="r"><span class="n">5</span><span><b>収益商品</b>の作り方</span></div>
+      <div class="r"><span class="n">6</span><span>よくある失敗と、<b>本</b>で考える</span></div>
+    </div>
+  </section>
+
+  <!-- PART 1 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/coins.png" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 1</p><p class="ttl">2つは、目的がちがう</p></div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="mid">集客商品の仕事は</p>
+    <p class="big">人を<span class="accent">連れてくる</span>こと</p>
+    <p class="mid2">これ1つだけ</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">収益商品の仕事は</p>
+    <p class="big">利益を残すこと</p>
+    <p class="mid2">これ1つだけ</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">今日の土台</div>
+    <h2>並べてみると、こんなにちがう</h2>
+    <table class="cmp">
+      <tr><th></th><th class="a">集客商品</th><th class="b">収益商品</th></tr>
+      <tr><td class="h">目的</td><td>人を集める</td><td class="b">利益を残す</td></tr>
+      <tr><td class="h">利益</td><td>0でも、赤字でもいい</td><td class="b">しっかり出す</td></tr>
+      <tr><td class="h">値段</td><td>「安すぎる」くらい</td><td class="b">価値に見合う値段</td></tr>
+      <tr><td class="h">うまくいった？</td><td>何人来たか・次に進んだか</td><td class="b">利益・続いた期間・紹介</td></tr>
+      <tr><td class="h">ねらう気持ち</td><td>「え、いいの？」</td><td class="b">「これならお願いしたい」</td></tr>
+    </table>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">集客商品の赤字は<br>「損」じゃない</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">その赤字は</p>
+    <p class="big">広告費です</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">計算はかんたん</div>
+    <h2>1人集めるのに、いくら使える？</h2>
+    <div class="calc"><div class="cl">
+      <div class="lb">こう考えます</div>
+      <div class="m">収益商品の利益 × 買う人の割合</div>
+      <div class="d">＝ 1人集めるのに使える上限</div>
+    </div></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">たとえば</div>
+    <h2>説明会から講座を売るなら</h2>
+    <div class="ba">
+      <div class="card off"><div class="lb">講座の利益</div><div class="m">20万円</div></div>
+      <div class="arw">×</div>
+      <div class="card off"><div class="lb">申し込む割合</div><div class="m">10人に1人</div></div>
+      <div class="arw">＝</div>
+      <div class="card on"><div class="lb">説明会に1人</div><div class="m">2万円まで</div><div class="d">使ってもいい</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="mid">ポイント</p>
+    <p class="big">収益商品が決まらないと<br>集客にいくら使えるか<br>決められない</p>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/warehouse.jpg" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 2</p><p class="ttl">世の中は、こうなっている</p></div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="q-tag">クイズです</p>
+    <p class="big">集客商品と収益商品は<br>なに？</p>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例1</div><h2>プリンター</h2><p class="lead">集客商品と収益商品は<br>なに？</p></div>
+    <div class="im"><img src="img/printer.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">事例1　プリンター</div>
+    <h2>本体で集めて、インクで稼ぐ</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">集客商品</div><div class="m">本体</div><div class="d">買いやすい値段</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">収益商品</div><div class="m">インク</div><div class="d">ずっと買い足す</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例2</div><h2>ジレット<br><span class="accent">（ひげそり）</span></h2><p class="lead">集客商品と収益商品は<br>なに？</p></div>
+    <div class="im"><img src="img/razor.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">事例2　ジレット（ひげそり）</div>
+    <h2>本体で集めて、替刃で稼ぐ</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">集客商品</div><div class="m">本体</div><div class="d">おまけのような値段</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">収益商品</div><div class="m">替刃</div><div class="d">ずっと買い足す</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例3</div><h2>コストコ</h2><p class="lead">集客商品と収益商品は<br>なに？</p></div>
+    <div class="im"><img src="img/warehouse.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">事例3　コストコ</div>
+    <h2>売り場そのものが、集客商品</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">集客商品</div><div class="m">安い商品</div><div class="d">利益はうすく</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">収益商品</div><div class="m">年会費</div><div class="d">利益の柱と言われる</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例4</div><h2>スポーツジム</h2><p class="lead">集客商品と収益商品は<br>なに？</p></div>
+    <div class="im"><img src="img/gym.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">事例4　スポーツジム</div>
+    <h2>無料で始めて、続けてもらう</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">集客商品</div><div class="m">初月無料</div><div class="d">入会金0円</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">収益商品</div><div class="m">月会費</div><div class="d">続くほど利益になる</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例5</div><h2>美容室</h2><p class="lead">集客商品と収益商品は<br>なに？</p></div>
+    <div class="im"><img src="img/salon.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">事例5　美容室</div>
+    <h2>初回で出会って、2回目から稼ぐ</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">集客商品</div><div class="m">初回クーポン</div><div class="d">お試しの値段</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">収益商品</div><div class="m">指名・次回予約</div><div class="d">シャンプーなどの店販も</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">事例6　僕のいた業界</div><h2>本体0円の<br>携帯電話</h2><p class="lead">本体で集めて<br>毎月の料金で回収する</p></div>
+    <div class="im"><img src="img/smartphone.jpg" alt=""></div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">並べてみると、全部同じ形</p>
+    <p class="big">入口で損をして<br>続きで回収する</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">ブレイクアウト①</div>
+    <h2>話してみましょう</h2>
+    <div class="work">
+      <div class="line">最近あなたが<b>「つい」</b>買った・行った集客商品は？</div>
+      <div class="line">そのあと、<b>何を買いましたか？</b></div>
+    </div>
+    <div><span class="timer">5分</span></div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/compare.png" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 3</p><p class="ttl">役に立つ × 面白い</p></div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">集客商品にも、収益商品にも<br>同じ物差しがある</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">2つに共通する物差し</div>
+    <h2>役に立つ × 面白い</h2>
+    <div class="matrix">
+      <div class="mx-y"><span><b>役に立つ</b></span><span>役に立たない</span></div>
+      <div class="mx-grid">
+        <div class="mx"><div class="m">正しいけど、届かない</div><div class="d">最後まで読まれない<br>人に話したくならない</div><div class="e">例）分厚い説明書</div></div>
+        <div class="mx best"><div class="m">選ばれて、広がる</div><div class="d">思わず人に話す<br>続けたくなる・次に進みたくなる</div><div class="e">ここを目指す</div></div>
+        <div class="mx none"><div class="m">選ばれない</div><div class="e">例）どこかで見たような情報</div></div>
+        <div class="mx"><div class="m">盛り上がるけど、残らない</div><div class="d">その場は楽しい<br>でも、次に進む理由がない</div><div class="e">例）一発ネタ</div></div>
+      </div>
+    </div>
+    <div class="mx-x"><span>面白くない</span><span><b>面白い</b></span></div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">左上</div><h2>役に立つだけ</h2><p class="lead">中身は正しいのに<br>最後まで読まれない<br>人に話したくならない</p><p class="say">右上へ行く道具は<br>このあとPART 4・5で</p></div>
+    <div class="im"><img src="img/manual.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">右下</div>
+    <h2>面白いだけ</h2>
+    <div class="ba">
+      <div class="card off"><div class="lb">中途半端に面白い</div><div class="m">その場で終わる</div><div class="d">次に進む理由がない</div></div>
+      <div class="arw">→</div>
+      <div class="card on2"><div class="lb">集客商品に使うなら</div><div class="m">右上へ寄せる</div><div class="d">痛みにつなぐ<br>持ち帰れる1つ<br>次の一歩を示す</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">ところが</p>
+    <p class="big">意外とここが<br>高額で売れる</p>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">たとえば</div><h2>旅行</h2><p class="lead">「役に立つ？」と聞かれると<br>答えにくい<br>それでも何十万円でも払う</p></div>
+    <div class="im"><img src="img/travel.jpg" alt=""></div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">ライブ・テーマパーク・趣味も</div><h2>人は<br><span class="accent">「強烈な興味」</span><br>には高額を払う</h2></div>
+    <div class="im"><img src="img/concert.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">お金を払う理由は、2つ</div>
+    <h2>痛みか、強烈な興味か</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">役に立つ側</div><div class="m">痛みを<br>消したい</div><div class="d">PART 5で詳しく</div></div>
+      <div class="arw">／</div>
+      <div class="card on"><div class="lb">面白い側</div><div class="m">強烈な興味を<br>満たしたい</div><div class="d">どうしても体験したい</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="mid">どちらも、中途半端はだめ</p>
+    <p class="big">突き抜けたものに<br>人はお金を払う</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">問いかけ</div>
+    <h2>あなたの商品は、<span class="accent">いま、どこにいますか？</span></h2>
+    <div class="matrix sm">
+      <div class="mx-y"><span><b>役に立つ</b></span><span>役に立たない</span></div>
+      <div class="mx-grid">
+        <div class="mx"><div class="m">左上</div><div class="d">正しいけど、届かない</div></div>
+        <div class="mx best"><div class="m">右上</div><div class="d">選ばれて、広がる</div></div>
+        <div class="mx none"><div class="m">左下</div><div class="d">選ばれない</div></div>
+        <div class="mx"><div class="m">右下</div><div class="d">盛り上がるけど、残らない</div></div>
+      </div>
+    </div>
+    <div class="mx-x sm"><span>面白くない</span><span><b>面白い</b></span></div>
+    <p class="ask-note">チャットに「左上」「右下」などで</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">ただし</p>
+    <p class="big">どこにいるかを<br>決めるのは、あなたではない</p>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">あなたにとっていいものが<br>お客さまにとっていいもの<br>とは限らない</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">むしろ</p>
+    <p class="big">お客さまにとって、が<br>100％正解</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">確かめ方は、お客さまの反応だけ</div>
+    <h2>見るのは、この3つ</h2>
+    <div class="rows sm">
+      <div class="r"><span class="n">1</span><span><b>人に話してくれたか</b><small>口コミ・紹介</small></span></div>
+      <div class="r"><span class="n">2</span><span><b>次に進んでくれたか</b></span></div>
+      <div class="r"><span class="n">3</span><span><b>どんな言葉で</b>感想を言ったか</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">よくあること</div>
+    <h2>自分では右上。<span class="accent">お客さまから見ると左上</span></h2>
+    <div class="mini2">
+      <div class="mini">
+        <p class="cap">自分の見え方</p>
+        <div class="wrap"><div class="yl"><span class="t">役に立つ</span><span>役に立たない</span></div><div class="g"><div>&nbsp;</div><div class="on">ここにいる！</div><div>&nbsp;</div><div>&nbsp;</div></div></div>
+        <div class="ax"><span>面白くない</span><span class="t">面白い</span></div>
+      </div>
+      <div class="arw">→</div>
+      <div class="mini cust">
+        <p class="cap">お客さまの見え方</p>
+        <div class="wrap"><div class="yl"><span class="t">役に立つ</span><span>役に立たない</span></div><div class="g"><div class="on">ここにいる</div><div>&nbsp;</div><div>&nbsp;</div><div>&nbsp;</div></div></div>
+        <div class="ax"><span>面白くない</span><span class="t">面白い</span></div>
+      </div>
+    </div>
+    <div class="point"><span class="tag">だから</span>決めるのは、お客さまの反応</div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/sns.png" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 4</p><p class="ttl">集客商品を作る</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">集客商品の作り方</div>
+    <h2>5つの手順</h2>
+    <div class="rows sm">
+      <div class="r"><span class="n">1</span><span><b>収益商品から</b>逆にたどる</span></div>
+      <div class="r"><span class="n">2</span><span><b>気が狂ったポイント</b>を1つだけ</span></div>
+      <div class="r"><span class="n">3</span><span>体験すると<b>違いが分かる</b></span></div>
+      <div class="r"><span class="n">4</span><span><b>次の一歩</b>を1つだけ</span></div>
+      <div class="r"><span class="n">5</span><span>いくらまで損していいか<b>先に決める</b></span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">手順1</div>
+    <h2>収益商品から、<span class="accent">逆にたどる</span></h2>
+    <div class="body">
+      <p>収益商品を買う人が、その手前で欲しがるものは？</p>
+      <p class="s">集客商品だけ先に考えると、別の人が集まってしまう</p>
+    </div>
+    <div class="exbox"><div class="t">たとえば</div>
+      <p>経理の顧問をしたい税理士が、「無料の占い」で人を集めても</p>
+      <p>顧問は売れない。集まった人と、売りたい相手がちがうから</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">手順2</div>
+    <h2><span class="accent">気が狂ったポイント</span>を1つだけ</h2>
+    <div class="body">
+      <p>業界の「ふつう」を、1か所だけ大きく壊す</p>
+      <p class="s">全部をサービスしない。1つに絞るから、強烈に残る</p>
+    </div>
+    <div class="exbox"><div class="t">たとえば</div>
+      <p>整体＝初回60分しっかり＋自宅でできる体操の動画つき</p>
+      <p>料理教室＝体験でも、1品まるごと作って持ち帰れる</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">手順3</div>
+    <h2>体験すると、<span class="accent">違いが分かる</span></h2>
+    <div class="body">
+      <p>説明より体験。「わかった」より「できた」「変わった」</p>
+      <p class="hl">体験の中で、痛み・行きたい未来・本当の原因に気づいてもらう</p>
+    </div>
+    <div class="exbox"><div class="t">たとえば</div>
+      <p>コーチの無料30分＝話を聞くだけで終わらせない</p>
+      <p>終わったとき、紙に「来月やること3つ」が残っている</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">手順4</div>
+    <h2><span class="accent">次の一歩</span>を、1つだけ</h2>
+    <div class="body">
+      <p>満足して終わり、にしない</p>
+      <p>「続きはこちら」が、自然に出てくる形にする</p>
+      <p class="s">売り込みではなく、案内。選択肢は1つに絞る</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">手順5</div>
+    <h2>いくらまで損していいか、<span class="accent">先に決める</span></h2>
+    <div class="calc"><div class="cl">
+      <div class="lb">PART 1の計算</div>
+      <div class="m">収益商品の利益 × 買う人の割合</div>
+      <div class="d">ここまでなら、集客商品で損をしていい</div>
+    </div></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">集客商品チェック</div>
+    <h2>5つの質問</h2>
+    <div class="chk one">
+      <div class="q"><i></i>収益商品を買う人と、同じ人が集まる？</div>
+      <div class="q"><i></i>気が狂ったポイントは、何？</div>
+      <div class="q"><i></i>体験で違いが分かり、痛みと未来に気づける？</div>
+      <div class="q"><i></i>次の一歩は、1つに絞れている？</div>
+      <div class="q"><i></i>損していい上限は、決まっている？</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">ブレイクアウト②</div>
+    <h2>話してみましょう</h2>
+    <div class="work">
+      <div class="line">自分の集客商品を、<b>5つの質問</b>でチェックし合う</div>
+      <div class="line">まだない方は、<b>収益商品から逆にたどって</b>考える</div>
+    </div>
+    <div><span class="timer">5分</span></div>
+  </section>
+
+  <!-- PART 5 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/bridge.jpg" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 5</p><p class="ttl">収益商品を作る</p></div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">収益商品を作るとは</p>
+    <p class="big">「どうしても、お金を出して<br>買いたい理由」を作ること</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">売り方は、3つ</div>
+    <h2>どれで売りますか？</h2>
+    <div class="three">
+      <div class="it"><div class="ic">📩</div><div class="m">ステップ配信</div><div class="d">メール・LINEで売る</div></div>
+      <div class="it"><div class="ic">🎤</div><div class="m">セミナー</div><div class="d">話して売る</div></div>
+      <div class="it"><div class="ic">🤝</div><div class="m">個別</div><div class="d">1対1で売る</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">どれで売っても<br>必要なものは同じ</p>
+    <p class="mid2">そして、セールスの場に入ってから<br>その理由を作るのは難しい</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="big">理由は、集客商品の<br>段階から育てておく</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">今日いちばん大事な図</div>
+    <h2>「どうしても買いたい」までの、6つの流れ</h2>
+    <div class="flow5">
+      <div class="f"><span class="n">1</span><span class="t">痛み</span><span class="s">どうしても解決したい</span></div>
+      <div class="f"><span class="n">2</span><span class="t">明るい未来</span><span class="s">どうしても手に入れたい</span></div>
+      <div class="f"><span class="n">3</span><span class="t">本当の原因</span><span class="s">意外性のある答え＝常識の破壊</span></div>
+      <div class="f"><span class="n">4</span><span class="t">あなたは悪くない</span><span class="s">その原因を持ってしまうのは＝共通の敵</span></div>
+      <div class="f"><span class="n">5</span><span class="t">解決策の提案</span><span class="s">3つの段階で見せる</span></div>
+      <div class="f last"><span class="n">6</span><span class="t">ひとりでは難しい</span><span class="s">だから、一緒に解決しましょう</span></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="q-tag">① 痛み</p>
+    <p class="big">今のままだと<br>何が困るのか</p>
+    <p class="mid2">「なんとなく困っている」では買わない<br>お客さま自身の言葉で言える状態</p>
+  </section>
+
+  <section class="slide impact center">
+    <p class="q-tag">② 明るい未来</p>
+    <p class="big">手に入ったときの<br>場面が目に浮かぶ</p>
+    <p class="mid2">「よくなりたい」では買わない</p>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">痛みと、喜びの高低差</div><h2>この<span class="accent">ギャップ</span>を<br>買う</h2><p class="lead">痛みは、下にめり込んでいる<br>喜びは、上にある</p><p class="say">ギャップが大きいほど<br>お金を払う</p></div>
+    <div class="im"><svg viewBox="0 0 800 720" width="800" height="720" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, sans-serif">
+  <defs><marker id="gA" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" refX="17" refY="17" orient="auto-start-reverse"><path d="M0,0 L34,17 L0,34 z" fill="#1f6feb"/></marker></defs>
+  <!-- 喜び（上） -->
+  <rect x="420" y="70" width="320" height="300" rx="18" fill="#1f6feb"/>
+  <text x="580" y="150" text-anchor="middle" font-size="64">😄</text>
+  <text x="580" y="225" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">喜び</text>
+  <text x="580" y="275" text-anchor="middle" font-size="28" font-weight="700" fill="#dbe7ff">明るい未来は</text>
+  <text x="580" y="315" text-anchor="middle" font-size="28" font-weight="700" fill="#dbe7ff">上にある</text>
+  <!-- 地面（ふつう） -->
+  <rect x="20" y="370" width="760" height="330" fill="#eef1f5"/>
+  <line x1="20" y1="370" x2="780" y2="370" stroke="#6b7280" stroke-width="5"/>
+  <text x="30" y="355" font-size="26" font-weight="800" fill="#6b7280">ふつう</text>
+  <!-- 痛み（下にめり込む穴） -->
+  <path d="M80,370 L80,640 Q80,670 110,670 L330,670 Q360,670 360,640 L360,370 Z" fill="#4b5563"/>
+  <text x="220" y="500" text-anchor="middle" font-size="64">😣</text>
+  <text x="220" y="575" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">痛み</text>
+  <text x="220" y="625" text-anchor="middle" font-size="26" font-weight="700" fill="#e5e7eb">下にめり込んでいる</text>
+  <!-- ギャップの矢印 -->
+  <line x1="392" y1="650" x2="392" y2="90" stroke="#1f6feb" stroke-width="8" marker-end="url(#gA)" marker-start="url(#gA)"/>
+  <rect x="300" y="395" width="184" height="56" rx="28" fill="#fff" stroke="#1f6feb" stroke-width="4"/>
+  <text x="392" y="433" text-anchor="middle" font-size="30" font-weight="800" fill="#1f6feb">ギャップ</text>
+</svg></div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">③ 本当の原因</p>
+    <p class="big">常識の破壊</p>
+    <p class="mid2">「ふつうはこう思われているけど、実はちがう」</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">③ なぜ、意外性が要るのか</div>
+    <h2>思っていたとおりの原因では、動かない</h2>
+    <div class="ba">
+      <div class="card off"><div class="lb">思っていたとおりの原因</div><div class="m">「知ってる」<br>「もうやった」</div><div class="d">そこで終わる</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">意外な、本当の原因</div><div class="m">「えっ、<br>そこだったの？」</div><div class="d">もう一度、希望が持てる<br>「この人は分かっている」</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">③の具体例</div><h2>ライザップ</h2><p class="lead">「やせないのは<br>やり方を知らないから」<br>「正しい方法さえ分かれば」</p><p class="say">…と、思っていませんか？</p></div>
+    <div class="im"><img src="img/diet.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">③の具体例　ライザップ</div>
+    <h2>本当の原因は、<span class="accent">続かない</span>こと</h2>
+    <div class="ba">
+      <div class="card off"><div class="lb">思っていた原因</div><div class="m">やり方を<br>知らない</div><div class="d">だから本や動画を探す</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">本当の原因（常識の破壊）</div><div class="m">意志が弱い<br>だから続かない</div><div class="d">でも、意志はだれでも弱い</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="mid">④ その原因を持ってしまうのは</p>
+    <p class="big">あなたが<br>悪いわけではない</p>
+    <p class="mid2">仕組み・思い込み・教わる機会がなかったせい</p>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">ここで決まるのが</div><h2><span class="accent">共通の敵</span></h2><p class="lead">向かい合うと「売り込み」<br>同じ方向を向くと</p><p class="say">「一緒に<br>解決しましょう」</p></div>
+    <div class="im"><img src="img/together.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">共通の敵</div>
+    <h2>敵は「人」にしない。<span class="accent">原因</span>を敵にする</h2>
+    <div class="three">
+      <div class="it"><div class="ic">💭</div><div class="m">思い込み</div><div class="d">「〇〇しなければ」</div></div>
+      <div class="it"><div class="ic">🏚️</div><div class="m">古いやり方</div><div class="d">昔からの仕組み</div></div>
+      <div class="it"><div class="ic">🌀</div><div class="m">情報が多すぎる</div><div class="d">何が正しいか分からない</div></div>
+    </div>
+    <div class="point"><span class="tag">ポイント</span>お客さまを責めない。同業者を悪く言わない</div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">⑤</p>
+    <p class="big">解決策の提案</p>
+    <p class="mid2">解決策を、3つの段階で見せる</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">⑤ 解決策の提案</div>
+    <h2>2つは自分でできる。<span class="accent">3つ目が、ひとりではできない</span></h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">解決策1</div><div class="m">できる</div><div class="d">やってみると<br>変化が出る</div></div>
+      <div class="arw">→</div>
+      <div class="card on2"><div class="lb">解決策2</div><div class="m">できる</div><div class="d">「この人は本物」<br>信頼が生まれる</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">解決策3</div><div class="m">できない</div><div class="d">ここから先は<br>ひとりでは難しい</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">⑤の具体例　ライザップ</div>
+    <h2>できる → できる → <span class="accent">できない</span></h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">解決策1　できる</div><div class="m">糖質を<br>減らす</div><div class="d">今日からできる</div></div>
+      <div class="arw">→</div>
+      <div class="card on2"><div class="lb">解決策2　できる</div><div class="m">正しい<br>筋トレ</div><div class="d">知ればできる</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">解決策3　できない</div><div class="m">毎日<br>続ける</div><div class="d">トレーナーがついて<br>結果にコミット</div></div>
+    </div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">「できる」で信じてもらい<br>「できない」で頼ってもらう</p>
+    <p class="mid2">最初から「できない」だけだと、あきらめられてしまう</p>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="mid">⑥ でも</p>
+    <p class="big">ひとりで解決するのは<br>難しい</p>
+    <p class="mid2">3つ目の「できない」から、一緒に解決しましょう</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">⑥ ひとりでは難しい</div>
+    <h2>だから、中身は<span class="accent">出し惜しみしなくていい</span></h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">見せていい（集客商品で）</div><div class="m">本当の原因<br>「できる」解決策</div><div class="d">ここで信頼が生まれる</div></div>
+      <div class="arw">→</div>
+      <div class="card on"><div class="lb">お金を払うところ（収益商品）</div><div class="m">ひとりでは<br>続かない・届かない</div><div class="d">伴走・仲間・添削・人脈<br>時間の短縮</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">6つの流れで見る　世の中の例</div>
+    <h2>ダイソン</h2>
+    <div class="exw">
+      <img src="img/vacuum.jpg" alt="">
+      <div class="rs">
+        <div class="x"><span class="l">痛み</span><span class="v">使っているうちに、吸わなくなる</span></div>
+        <div class="x k"><span class="l">本当の原因</span><span class="v">古いからではなく<br>紙パックが目詰まりする作り</span></div>
+        <div class="x"><span class="l">悪くない</span><span class="v">使い方ではなく、作りの問題</span></div>
+        <div class="x"><span class="l">その結果</span><span class="v">「吸引力の変わらない<br>ただひとつの掃除機」で選ばれた</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">例1の前に</div>
+    <h2>オイシックスって、<span class="accent">どんな会社？</span></h2>
+    <div class="rows sm xs">
+      <div class="r"><span class="n">1</span><span>野菜などの食材を、<b>ネットで家に届ける</b>会社</span></div>
+      <div class="r"><span class="n">2</span><span>2013年に<b>「Kit Oisix」</b>を発売<small>食材とレシピがセット</small></span></div>
+      <div class="r"><span class="n">3</span><span><b>主菜と副菜の2品が、20分</b>で作れる</span></div>
+      <div class="r"><span class="n">4</span><span>2021年に<b>累計1億食</b>を突破</span></div>
+    </div>
+    <div class="point"><span class="tag">ポイント</span>「料理を手抜きしている」という罪悪感に寄りそって広がった</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">6つの流れで見る　例1</div>
+    <h2>オイシックス<span class="accent">（ミールキット）</span></h2>
+    <div class="exw">
+      <img src="img/dinner.jpg" alt="">
+      <div class="rs">
+        <div class="x"><span class="l">痛み</span><span class="v">毎日の献立で30分悩む</span></div>
+        <div class="x"><span class="l">明るい未来</span><span class="v">20分で、主菜と副菜がそろう</span></div>
+        <div class="x k"><span class="l">本当の原因</span><span class="v">料理の腕ではなく<br>献立を毎日ゼロから考えていること</span></div>
+        <div class="x"><span class="l">悪くない</span><span class="v">献立の回し方は<br>だれも教えてくれなかった</span></div>
+        <div class="x"><span class="l">解決策</span><span class="v">①週1回まとめて決める　②型で回す<br>③献立と食材が届く（Kit Oisix）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">6つの流れで見る　例2（僕の例）</div>
+    <h2>出版企画書勉強会</h2>
+    <div class="exw">
+      <img src="img/bookstore1.png" alt="">
+      <div class="rs">
+        <div class="x"><span class="l">痛み</span><span class="v">本を出したいのに、出せない</span></div>
+        <div class="x"><span class="l">明るい未来</span><span class="v">本が書店に並び、仕事が来る</span></div>
+        <div class="x k"><span class="l">本当の原因</span><span class="v">文章力ではなく<br>企画書で決まると知らないこと</span></div>
+        <div class="x"><span class="l">悪くない</span><span class="v">「本は文章がうまい人が出すもの」<br>と、みんなが思っている</span></div>
+        <div class="x"><span class="l">解決策</span><span class="v">①企画書が大事と知る　②型で書く<br>③編集者に見てもらう<br>→ 毎月、現役編集者が来る</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">6つの流れは</div>
+    <h2>そのまま、<span class="accent">売り方の台本</span>になる</h2>
+    <div class="three">
+      <div class="it"><div class="ic">📩</div><div class="m">ステップ配信</div><div class="d">1通ずつ、この順に</div></div>
+      <div class="it"><div class="ic">🎤</div><div class="m">セミナー</div><div class="d">話す順番に</div></div>
+      <div class="it"><div class="ic">🤝</div><div class="m">個別</div><div class="d">聞いていく順番に</div></div>
+    </div>
+    <div class="point"><span class="tag">ポイント</span>集客商品で⑤の「できる」まで届いていれば、セールスは⑥だけ</div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">痛みと原因の見つけ方</div><h2>自分で考えるより<br><span class="accent">お客さまに聞く</span></h2><p class="lead">体験・チャット・アンケート<br>個別の会話で出た言葉を<br>そのまま使う</p></div>
+    <div class="im"><img src="img/notebook.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">理由ができてから</div>
+    <h2>形を決める</h2>
+    <div class="rows sm">
+      <div class="r"><span class="n">1</span><span>値段は<b>「手に入る未来」</b>で決める<small>かかる時間ではなく</small></span></div>
+      <div class="r"><span class="n">2</span><span><b>続く形</b>か、<b>大きな1回</b>か<small>月額・回数券など</small></span></div>
+      <div class="r"><span class="n">3</span><span><b>1人増えても</b>手間が増えにくい形<small>グループ・録画</small></span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">収益商品チェック</div>
+    <h2>8つの質問</h2>
+    <div class="chk">
+      <div class="q"><i></i>痛みを、お客さまの言葉で言える？</div>
+      <div class="q"><i></i>明るい未来の場面が浮かぶ？</div>
+      <div class="q"><i></i>本当の原因は、常識を壊している？</div>
+      <div class="q"><i></i>「あなたは悪くない」と言える？</div>
+      <div class="q"><i></i>解決策は、できる→できる→できない？</div>
+      <div class="q"><i></i>ひとりでは難しい理由は？</div>
+      <div class="q"><i></i>セールスの前から届いている？</div>
+      <div class="q"><i></i>全体で黒字になっている？</div>
+    </div>
+  </section>
+
+  <!-- PART 6 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/manual.jpg" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 6</p><p class="ttl">よくある失敗</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">よくある失敗　1〜3</div>
+    <h2>こうなっていませんか？</h2>
+    <div class="fail">
+      <div class="r2"><span class="n">失敗<br>1</span><div><div class="t">集客商品で稼ごうとする</div><div class="s">中途半端になって、評判を落とす</div></div></div>
+      <div class="r2"><span class="n">失敗<br>2</span><div><div class="t">収益商品がない</div><div class="s">無料で集め続けて、ボランティアで終わる</div></div></div>
+      <div class="r2"><span class="n">失敗<br>3</span><div><div class="t">つながっていない</div><div class="s">集まった人と、売りたい相手がちがう</div></div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">よくある失敗　4〜6</div>
+    <h2>こうなっていませんか？</h2>
+    <div class="fail">
+      <div class="r2"><span class="n">失敗<br>4</span><div><div class="t">段差が大きすぎる</div><div class="s">0円の次がいきなり50万円。間に「ミドル」を置く</div></div></div>
+      <div class="r2"><span class="n">失敗<br>5</span><div><div class="t">出し惜しみする</div><div class="s">集客商品が薄いと、次に進もうと思われない</div></div></div>
+      <div class="r2"><span class="n">失敗<br>6</span><div><div class="t">買う理由がないまま売る</div><div class="s">痛みも未来もぼんやり。話し方を磨いても売れない</div></div></div>
+    </div>
+  </section>
+
+  <!-- PART 7 -->
+  <section class="slide sec">
+    <img class="bgimg" src="img/bookstore2.png" alt=""><div class="grad"></div>
+    <div class="sec-in"><p class="no">PART 7</p><p class="ttl">本は、どっち？</p></div>
+  </section>
+
+  <section class="slide impact center">
+    <p class="big">本は、両方になれる</p>
+    <p class="mid2">前回の「2本のファネル」を、今日は設計に落とします</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">本の使い方</div>
+    <h2>集客商品として、売りたいものとして</h2>
+    <div class="ba">
+      <div class="card on2"><div class="lb">本を集客商品に</div><div class="m">中身は全部書く</div><div class="d">巻末に「続き」の入口を1つ<br>読者限定の特典・セミナー</div></div>
+      <div class="card on"><div class="lb">本を売りたいとき</div><div class="m">手前に集客商品</div><div class="d">無料の音声・SNS・説明会で<br>何度も目に触れる</div></div>
+    </div>
+  </section>
+
+  <section class="slide pic">
+    <div class="tx"><div class="kicker">僕の例</div><h2>13冊目の<br>予約特典</h2><p class="lead">予約した人に<br>読者限定セミナー<br>→ そのあと実践セミナーへ</p></div>
+    <div class="im"><img src="img/book13.jpg" alt=""></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">ブレイクアウト③</div>
+    <h2>2行を書いて、1人ずつ発表</h2>
+    <div class="work">
+      <div class="line">わたしの集客商品は<b>〇〇</b>。気が狂ったポイントは<b>〇〇</b></div>
+      <div class="line">わたしの収益商品は<b>〇〇</b>。痛みの本当の原因は<b>〇〇</b></div>
+    </div>
+    <div><span class="timer">7分</span></div>
+  </section>
+
+  <!-- まとめ -->
+  <section class="slide">
+    <div class="kicker">まとめ</div>
+    <h2>今日のポイント</h2>
+    <div class="rows sm">
+      <div class="r"><span class="n">1</span><span>集客商品は<b>人を連れてくる</b><small>痛みと未来に気づいてもらう</small></span></div>
+      <div class="r"><span class="n">2</span><span>収益商品は<b>どうしても買いたい理由</b></span></div>
+      <div class="r"><span class="n">3</span><span><b>役に立つ×面白い</b>の右上へ<small>決めるのはお客さま</small></span></div>
+      <div class="r"><span class="n">4</span><span><b>同じ人・同じテーマ</b>でつなぎ、全体で黒字</span></div>
+    </div>
+  </section>
+
+  <section class="slide impact center blue">
+    <p class="big">ぜひ引き続き、<br>ご参加ください</p>
+    <p class="mid2">岡崎かつひろ</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">最後にご案内</div>
+    <h2>まずは<span class="accent">無料説明会</span>へ</h2>
+    <div class="cta12">
+      <img class="hd" src="img/audition12_header.jpg" alt="">
+      <div class="info">
+        <p class="nm">第12回<br>全国出版オーディション<br>無料オンライン説明会</p>
+        <p class="meta">Zoom・約60分／参加無料</p>
+        <p class="sub">はじめての出版挑戦を応援しています。</p>
+      </div>
+      <div class="qr">
+        <img src="img/audition12_qr.png" alt="">
+        <p>日程はこちらから選べます</p>
+        <p class="url">okazaki-media.com/lp/VMD41EEV</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div class="hint">→ / クリック：次へ　← ：戻る　F：全画面　P：印刷</div>
+<script>
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((s, i) => s.dataset.no = (i + 1) + ' / ' + slides.length);
+  let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1);
+  function show(i) {
+    cur = Math.min(Math.max(i, 0), slides.length - 1);
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    history.replaceState(null, '', '#' + (cur + 1));
+    document.querySelector('.hint').style.display = cur === 0 ? '' : 'none';
+  }
+  function next() { show(cur + 1); }
+  function prev() { show(cur - 1); }
+  function fit() {
+    const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'f' || e.key === 'F') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    } else if (e.key === 'p' || e.key === 'P') window.print();
+  });
+  document.addEventListener('click', next);
+  document.addEventListener('contextmenu', e => { e.preventDefault(); prev(); });
+  addEventListener('resize', fit);
+  fit(); show(cur);
+</script>
+</body>
+</html>
