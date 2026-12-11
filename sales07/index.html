@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セールス勉強会 第7回｜岡崎かつひろ</title>
+<style>
+  :root{
+    --bg:#ffffff; --text:#1f2933; --sub:#6b7280;
+    --accent:#1f6feb; --soft:#e8f0fe; --line:#e5e7eb;
+    --warm:#f59e0b; --warmsoft:#fef3c7; --ng:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;background:#2b2f36;}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;}
+
+  #stage{position:absolute;top:50%;left:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center;}
+  .slide{display:none;position:absolute;inset:0;width:1600px;height:900px;background:var(--bg);
+         padding:84px 110px 76px;flex-direction:column;justify-content:flex-start;overflow:hidden;}
+  .slide.active{display:flex;}
+  .slide.center{align-items:center;justify-content:center;text-align:center;}
+  .slide::after{content:attr(data-no);position:absolute;right:44px;bottom:28px;font-size:20px;color:var(--sub);z-index:5;}
+
+  .kicker{font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:14px;white-space:nowrap;}
+  h1{font-size:76px;line-height:1.32;font-weight:800;letter-spacing:.01em;}
+  h2{font-size:50px;line-height:1.36;font-weight:800;margin-bottom:30px;letter-spacing:.01em;white-space:nowrap;}
+  p{font-size:34px;line-height:1.65;}
+  .lead{font-size:34px;color:#45505e;line-height:1.7;}
+  .sub{color:var(--sub);}
+  .ac{color:var(--accent);} .ng{color:var(--ng);}
+  .nw{white-space:nowrap;}
+  strong,b{color:var(--accent);font-weight:800;}
+  .tag{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.12em;background:var(--accent);color:#fff;padding:8px 26px;border-radius:999px;margin-bottom:24px;white-space:nowrap;}
+
+  ul.clean{list-style:none;width:100%;max-width:1300px;align-self:center;}
+  ul.clean li{font-size:34px;line-height:1.5;margin:18px 0;padding-left:46px;position:relative;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.5em;width:18px;height:18px;border-radius:50%;background:var(--accent);}
+  ul.clean li small{display:block;font-size:24px;color:var(--sub);line-height:1.5;margin-top:6px;}
+
+  .mtbl{width:100%;max-width:1360px;align-self:center;border-collapse:collapse;font-size:28px;}
+  .mtbl th,.mtbl td{border:2px solid var(--line);padding:14px 22px;text-align:left;vertical-align:middle;line-height:1.5;}
+  .mtbl thead th{background:var(--soft);color:var(--accent);font-weight:800;}
+  .mtbl th.rowh{background:#f8fafc;font-weight:800;white-space:nowrap;}
+  .mtbl tr.hot td,.mtbl tr.hot th{background:var(--soft);}
+
+  .point{margin-top:30px;width:100%;max-width:1300px;align-self:center;background:var(--soft);
+         border-left:12px solid var(--accent);border-radius:0 16px 16px 0;padding:22px 34px;
+         font-size:36px;font-weight:800;line-height:1.5;}
+  .warn{margin-top:26px;width:100%;max-width:1300px;align-self:center;background:var(--warmsoft);
+        border-left:12px solid var(--warm);border-radius:0 16px 16px 0;padding:20px 34px;}
+  .warn .wh{display:block;font-size:24px;font-weight:800;letter-spacing:.1em;color:#b45309;margin-bottom:6px;}
+  .warn .wb{font-size:30px;line-height:1.55;}
+  .warn .wb b{color:#b45309;}
+  .quote{margin-top:10px;width:100%;max-width:1300px;align-self:center;background:#f8fafc;border:3px solid var(--line);
+         border-radius:18px;padding:24px 38px;font-size:31px;line-height:1.65;}
+
+  .ba{display:flex;gap:30px;margin-top:8px;width:100%;max-width:1360px;align-self:center;}
+  .ba .bx{flex:1;border:3px solid var(--line);border-radius:18px;padding:22px 28px;background:#fff;}
+  .ba .bx .hd{font-size:30px;font-weight:800;margin-bottom:12px;white-space:nowrap;}
+  .ba .bx .bd{font-size:28px;line-height:1.6;color:#45505e;}
+  .ba .bx.ng{border-color:#fecaca;background:#fef2f2;} .ba .bx.ng .hd{color:var(--ng);}
+  .ba .bx.ok{border-color:#bfdbfe;background:#eff6ff;} .ba .bx.ok .hd{color:var(--accent);}
+
+  .three{display:flex;gap:26px;margin-top:8px;width:100%;max-width:1360px;align-self:center;}
+  .three .c{flex:1;border:3px solid var(--line);border-radius:18px;padding:22px 26px;background:#fff;}
+  .three .c .tt{font-size:30px;font-weight:800;color:var(--accent);margin-bottom:10px;white-space:nowrap;}
+  .three .c .dd{font-size:25px;line-height:1.55;color:#45505e;}
+  .three .c.hot{border-color:var(--accent);background:var(--soft);}
+
+  .qlist{width:100%;max-width:1340px;align-self:center;display:flex;flex-direction:column;gap:14px;}
+  .qlist .ql{display:flex;gap:22px;align-items:flex-start;border:3px solid var(--line);border-radius:16px;padding:16px 26px;background:#fff;}
+  .qlist .ql .n{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+                font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .qlist .ql .t{flex:1;font-size:30px;font-weight:700;line-height:1.5;}
+  .qlist .ql .t em{display:block;font-style:normal;font-size:24px;color:var(--sub);margin-top:5px;}
+
+  /* 地図（3段階） */
+  .map{display:flex;gap:26px;width:100%;max-width:1380px;align-self:center;margin-top:6px;}
+  .map .stg{flex:1;border:3px solid #bfdbfe;border-radius:18px;background:#fff;overflow:hidden;}
+  .map .stg .sh{background:var(--accent);color:#fff;font-size:32px;font-weight:800;padding:14px 22px;white-space:nowrap;}
+  .map .stg .sh span{font-size:22px;opacity:.9;margin-right:10px;}
+  .map .stg ul{list-style:none;padding:14px 22px 18px;}
+  .map .stg li{font-size:25px;line-height:1.45;padding:9px 0;border-bottom:2px dashed var(--line);}
+  .map .stg li:last-child{border-bottom:none;}
+  .map .stg li .no{color:var(--accent);font-weight:800;margin-right:6px;}
+  .map .stg li.star{font-weight:800;}
+
+  /* 章扉 */
+  .divider{background:linear-gradient(110deg,#1557c0 0%,#1f6feb 55%,#4f8ff0 100%);color:#fff;}
+  .divider .kicker{color:#fff;opacity:.95;}
+  .divider h1{color:#fff;}
+  .divider .lead{color:#fff;margin-top:24px;}
+  .divider::after{color:#e8f0fe;}
+
+  /* これまでの回 */
+  .series{width:100%;max-width:1300px;align-self:center;display:flex;flex-direction:column;gap:12px;}
+  .series .rw{display:flex;align-items:center;gap:24px;border:3px solid var(--line);border-radius:14px;padding:10px 24px;background:#fff;}
+  .series .rw .no{flex:none;width:190px;font-size:24px;font-weight:800;color:var(--sub);white-space:nowrap;}
+  .series .rw .th{flex:1;font-size:29px;font-weight:700;}
+  .series .rw .tg{flex:none;font-size:22px;color:var(--accent);font-weight:800;white-space:nowrap;}
+  .series .rw.now{border-color:var(--accent);background:var(--soft);}
+  .series .rw.now .no{color:var(--accent);}
+
+  /* 数字の対比 */
+  .nums{display:flex;gap:50px;align-items:center;justify-content:center;margin-top:20px;width:100%;}
+  .nums .nb{text-align:center;}
+  .nums .nb .v{font-size:96px;font-weight:800;line-height:1.05;white-space:nowrap;}
+  .nums .nb .k{font-size:26px;color:var(--sub);margin-top:12px;}
+  .nums .nb.a .v{color:var(--sub);} .nums .nb.b .v{color:var(--accent);}
+  .nums .arw{font-size:64px;color:var(--accent);}
+
+  /* 待機スライド */
+  .waiting{padding:56px 100px 44px;background:linear-gradient(160deg,#f5f9ff 0%,#ffffff 60%);}
+  .waiting .wl{font-size:26px;color:var(--accent);font-weight:800;letter-spacing:.1em;}
+  .waiting h2{font-size:52px;margin:6px 0 28px;}
+  .asks{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;width:100%;}
+  .ask{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 26px;height:150px;}
+  .ask .ico{flex:none;width:80px;height:80px;border-radius:50%;background:var(--soft);font-size:42px;display:flex;align-items:center;justify-content:center;}
+  .ask .t{font-size:30px;font-weight:800;line-height:1.35;}
+  .ask .d{font-size:21px;color:var(--sub);margin-top:6px;line-height:1.45;}
+  .asknote{grid-column:1/-1;text-align:center;font-size:26px;font-weight:800;color:var(--accent);margin-top:2px;}
+  .bgm{margin-top:22px;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);
+       border-radius:999px;padding:10px 22px;box-shadow:0 6px 20px rgba(31,111,235,.10);}
+  .bgm button{font:inherit;font-size:20px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:5px 16px;}
+  .bgm .bgm-label{font-size:20px;font-weight:800;color:var(--accent);margin-right:2px;}
+  .bgm .trk.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .bgm .play{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;min-width:118px;}
+  .bgm .vol{display:flex;align-items:center;gap:7px;margin-left:8px;}
+  .bgm .vol button{width:40px;padding:4px 0;}
+  .bgm input[type=range]{width:200px;accent-color:var(--accent);}
+  .bgm #volNum{font-size:20px;width:56px;text-align:right;}
+  .bgm .hint{flex-basis:100%;text-align:center;font-size:19px;color:var(--sub);margin-top:2px;}
+  .credit{position:absolute;left:44px;bottom:26px;font-size:18px;color:var(--sub);}
+
+  .foot{position:absolute;bottom:28px;left:110px;font-size:20px;color:var(--sub);letter-spacing:.03em;}
+  .progress{position:absolute;bottom:0;left:0;height:6px;background:var(--accent);transition:width .25s;z-index:60;}
+
+  #hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:20px;z-index:80;transition:opacity .5s;}
+  #counter{position:fixed;top:14px;right:18px;color:#94a3b8;font-size:13px;z-index:80;}
+
+  @media print{
+    @page{size:1600px 900px;margin:0;}
+    body{background:#fff;overflow:visible;}
+    #stage{position:static;transform:none;width:1600px;height:auto;}
+    .slide{display:flex!important;position:relative;page-break-after:always;height:900px;}
+    #hint,#counter,.progress,.bgm{display:none!important;}
+    .divider{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+  /* 5つの確信 */
+  .five{display:flex;gap:20px;width:100%;max-width:1380px;align-self:center;margin-top:10px;}
+  .five .fc{flex:1;border:3px solid #bfdbfe;border-radius:18px;background:#fff;padding:24px 14px;text-align:center;}
+  .five .fn{width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .five .ft{font-size:34px;font-weight:800;color:var(--accent);white-space:nowrap;}
+  .five .fd{font-size:24px;color:#45505e;line-height:1.5;margin-top:10px;}
+  .nums .nb .k{display:none;}
+</style>
+<style>#bgm,.bgm,.credit{display:none!important}</style>
+</head>
+<body>
+<div id="counter"></div>
+<div id="hint">← → / Space で進む ・ F で全画面 ・ P で印刷</div>
+
+<div id="stage">
+<div class="progress" id="prog"></div>
+
+
+<!-- 1 待機 -->
+<section class="slide waiting">
+  <div class="wl">まもなく始まります ・ セールス勉強会 第7回</div>
+  <h2>ようこそ。はじめに、<span class="ac">4つのお願い</span></h2>
+  <div class="asks">
+    <div class="ask"><div class="ico">📷</div><div><div class="t">できれば、カメラをONに</div><div class="d">顔が見えると、場があたたまります</div></div></div>
+    <div class="ask"><div class="ico">✏️</div><div><div class="t">表示名を、お名前に変えてください</div><div class="d">参加者一覧 › ご自分の名前 › 詳細 › 名前の変更</div></div></div>
+    <div class="ask"><div class="ico">👂</div><div><div class="t">顔出しが難しい方は、<br>お名前の前に「👂」を</div><div class="d">「聞いています」の合図。聞き役での参加も大歓迎です</div></div></div>
+    <div class="ask"><div class="ico">👏</div><div><div class="t">リアクションは大きめに</div><div class="d">拍手も 👍 も、どんどんお願いします</div></div></div>
+  </div>
+  <div class="bgm" id="bgm">
+    <span class="bgm-label">BGM</span>
+    <button class="trk on" data-src="bgm/acoustic35.mp3">明るい</button>
+    <button class="trk" data-src="bgm/acoustic32.mp3">さわやか</button>
+    <button class="trk" data-src="bgm/acoustic41.mp3">おしゃれ</button>
+    <button class="play" id="bgmPlay">▶ 再生</button>
+    <span class="vol"><button id="volDown">−</button><input type="range" id="vol" min="0" max="100" value="30"><button id="volUp">＋</button><span id="volNum">30%</span></span>
+    <span class="hint">※ZoomでBGMを届けるには、画面共有時「コンピュータの音声を共有」にチェック</span>
+  </div>
+  <div class="credit">BGM：魔王魂</div>
+</section>
+
+<!-- 2 表紙 -->
+<section class="slide center">
+  <div class="kicker">セールス勉強会 第7回 ・ 2026.12.12</div>
+  <h1>売り込むのが<span class="ac">怖い</span><br><span style="font-size:58px;">セールスの心のブレーキの外し方</span></h1>
+  <p class="sub" style="margin-top:40px;font-size:28px;">岡崎かつひろ</p>
+</section>
+
+<!-- 3 つかみ -->
+<section class="slide center">
+  <div class="tag">はじめに</div>
+  <h1 style="font-size:64px;">「売り込むのが、怖い」</h1>
+  <p class="lead" style="margin-top:34px;">そう感じたことはありますか？<br><span class="ac" style="font-weight:800;">チャットに書いてください</span></p>
+</section>
+
+<!-- 4 これまで -->
+<section class="slide">
+  <div class="kicker">これまでの回</div>
+  <h2 style="margin-bottom:16px;">売る技術は、<span class="ac">6回でひととおり</span>やりました</h2>
+  <div class="series" style="gap:8px;">
+    <div class="rw"><div class="no">第1回 9/12</div><div class="th">お客様は4種類しかいない</div><div class="tg">見分ける</div></div>
+    <div class="rw"><div class="no">第2回 9/26</div><div class="th">4つの質問で、ギャップを開く</div><div class="tg">聞く順番</div></div>
+    <div class="rw"><div class="no">第3回 10/17</div><div class="th">小さなイエスを積み重ねる</div><div class="tg">ノーが出ない順番</div></div>
+    <div class="rw"><div class="no">第4回 10/31</div><div class="th">最初の10分（ゲスト 山崎雅行さん）</div><div class="tg">入口</div></div>
+    <div class="rw"><div class="no">第5回 11/14</div><div class="th">値段で断られる前にやるべきこと</div><div class="tg">値段の前</div></div>
+    <div class="rw"><div class="no">第6回 11/28</div><div class="th">「考えます」と言われたあとにやること</div><div class="tg">言われたあと</div></div>
+    <div class="rw now"><div class="no">第7回 今日</div><div class="th">売り込むのが怖い</div><div class="tg">心のブレーキ</div></div>
+  </div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 4.5 問い（なぜ怖くなる） -->
+<section class="slide center">
+  <div class="tag">問い</div>
+  <h1 style="font-size:64px;">なぜ、セールスが<br><span class="ac">怖くなる</span>のか？</h1>
+</section>
+
+<!-- 5 背骨 -->
+<section class="slide">
+  <div class="kicker">今日の背骨</div>
+  <h2>怖いのは、<span class="ac">確信がないから</span></h2>
+  <div class="ba">
+    <div class="bx ng">
+      <div class="hd">✕ 確信がないと</div>
+      <div class="bd">押し売りをしている気がする<br>値段を言うときに声が小さくなる<br>断られると、自分が否定された気がする</div>
+    </div>
+    <div class="bx ok">
+      <div class="hd">◯ 確信があると</div>
+      <div class="bd">喜んでもらえると思って話せる<br>値段を堂々と言える<br>断られても、次のお客様に向かえる</div>
+    </div>
+  </div>
+  <div class="point">自分のセールスに確信を持つ。<br>それが、いちばんのブレーキの外し方。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 6 章扉 0 -->
+<section class="slide center divider">
+  <div class="kicker">まず、ここから</div>
+  <h1>セールスとは何か</h1>
+  <p class="lead">確信を持つために、まず押さえておくこと</p>
+</section>
+
+<!-- 7 問い -->
+<section class="slide center">
+  <div class="tag">問い</div>
+  <h1 style="font-size:64px;">セールスとは、<br><span class="ac">何を売る</span>仕事でしょうか？</h1>
+</section>
+
+<!-- 8 喜びを売る -->
+<section class="slide">
+  <div class="kicker">セールスとは何か</div>
+  <h2>売っているのは、<span class="ac">商品ではない</span></h2>
+  <div class="point" style="margin-top:40px;">セールスとは、お客様の<span class="ac">喜び</span>を売る行為。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 9 売上＝喜び -->
+<section class="slide">
+  <div class="kicker">セールスとは何か</div>
+  <h2>喜びを売っているからこそ、<span class="ac">自信を持てる</span></h2>
+  <div class="nums">
+    <div class="nb a"><div class="v">売上</div><div class="k">＝</div></div>
+    <div class="arw">→</div>
+    <div class="nb b"><div class="v">喜びの量</div></div>
+  </div>
+  <div class="nums" style="margin-top:30px;">
+    <div class="nb a"><div class="v">販売数</div></div>
+    <div class="arw">→</div>
+    <div class="nb b"><div class="v" style="font-size:72px;">喜んでくださった人の数</div></div>
+  </div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 10 5つの確信 -->
+<section class="slide">
+  <div class="kicker">今日の地図</div>
+  <h2>喜びを届けるために持つ、<span class="ac">5つの確信</span></h2>
+  <div class="five">
+    <div class="fc"><div class="fn">1</div><div class="ft">業界</div><div class="fd">どんな業界に<br>いるのか</div></div>
+    <div class="fc"><div class="fn">2</div><div class="ft">会社</div><div class="fd">自社・取引先に<br>誇りを持てるか</div></div>
+    <div class="fc"><div class="fn">3</div><div class="ft">商品</div><div class="fd">良い商品か<br>値段は適切か</div></div>
+    <div class="fc"><div class="fn">4</div><div class="ft">販売の仕組み</div><div class="fd">売り方が<br>合っているか</div></div>
+    <div class="fc"><div class="fn">5</div><div class="ft">自分自身</div><div class="fd">人としての魅力<br>話す技術</div></div>
+  </div>
+  <div class="point" style="margin-top:40px;">5つの確信を持つことで、あなたのセールスに自信を持てる。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 11 業界 -->
+<section class="slide">
+  <div class="kicker">確信 1 ・ 業界</div>
+  <h2>自分が<span class="ac">どんな業界</span>にいるのかを理解する</h2>
+  <div class="ba" style="grid-template-columns:1fr;">
+    <div class="bx">
+      <div class="hd">講師業なら</div>
+      <div class="bd">講師業界って、どんな業界なのか</div>
+    </div>
+  </div>
+  <div class="quote" style="margin-top:30px;"><b>自分に聞いてみる</b><br>この業界は、世の中の誰を、どう喜ばせているか？<br>この業界はいま、どう変わってきているか？</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 12 会社 -->
+<section class="slide">
+  <div class="kicker">確信 2 ・ 会社</div>
+  <h2>自分の会社に、<span class="ac">誇りを持てるか</span></h2>
+  <div class="three">
+    <div class="c"><div class="tt">自社でやっている</div><div class="dd">自社の魅力</div></div>
+    <div class="c"><div class="tt">会社にしていない</div><div class="dd">自分の名前が、ほぼ会社と同じ</div></div>
+    <div class="c"><div class="tt">取引先がある</div><div class="dd">その取引先への確信</div></div>
+  </div>
+  <div class="point">ホームページなどの情報を整えて、<br><span class="ac">誇りを持てる状態</span>をつくる。</div>
+  <div class="quote" style="margin-top:24px;"><b>自分に聞いてみる</b><br>お客様が調べたとき、信頼できる情報がちゃんと出てくるか？</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 13 商品 -->
+<section class="slide">
+  <div class="kicker">確信 3 ・ 商品</div>
+  <h2>人に<span class="ac">自信を持って紹介できる</span>商品か</h2>
+  <div class="qlist">
+    <div class="ql"><div class="n">1</div><div class="t">お客様にとって、<b>なぜそれが良い商品なのか</b></div></div>
+    <div class="ql"><div class="n">2</div><div class="t">それは<b>適切な価格</b>なのか</div></div>
+  </div>
+  <div class="quote" style="margin-top:34px;"><b>自分に聞いてみる</b><br>自分の家族や親友に、この値段で勧められるか？</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 14 商品 ポイント -->
+<section class="slide">
+  <div class="kicker">確信 3 ・ 商品</div>
+  <h2>商品に確信を持てる、<span class="ac">4つのポイント</span></h2>
+  <div class="qlist">
+    <div class="ql"><div class="n">1</div><div class="t">買った人が<b>どう変わったか</b><em>お客様の声・実績</em></div></div>
+    <div class="ql"><div class="n">2</div><div class="t"><b>自分自身</b>が使っている・買っている</div></div>
+    <div class="ql"><div class="n">3</div><div class="t">ほかと比べて、<b>何が違うか</b></div></div>
+    <div class="ql"><div class="n">4</div><div class="t">その値段で、お客様が<b>どれだけ得をするか</b></div></div>
+  </div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 15 仕組み iPad -->
+<section class="slide">
+  <div class="kicker">確信 4 ・ 販売の仕組み</div>
+  <h2>売り方そのものが、<span class="ac">お店に合っているか</span></h2>
+  <div class="quote" style="font-size:34px;text-align:center;">たとえば、飲食店の<b>iPadでの注文</b></div>
+  <div class="ba" style="margin-top:24px;">
+    <div class="bx ok">
+      <div class="hd">合理的に考えれば</div>
+      <div class="bd">それがいい。<br>早くて、間違いも少ない</div>
+    </div>
+    <div class="bx ng">
+      <div class="hd">でも</div>
+      <div class="bd">合理性を売りにしているお店でなければ、<br>その仕組みは合っていないかもしれない</div>
+    </div>
+  </div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 16 仕組み いろいろ -->
+<section class="slide">
+  <div class="kicker">確信 4 ・ 販売の仕組み</div>
+  <h2>売り方には、<span class="ac">いろいろな仕組み</span>がある</h2>
+  <div class="three">
+    <div class="c"><div class="tt">フランチャイズ</div><div class="dd">本部の仕組みで売る</div></div>
+    <div class="c"><div class="tt">協会ビジネス</div><div class="dd">資格や認定の仕組みで広げる</div></div>
+    <div class="c"><div class="tt">フルコミッション</div><div class="dd">売った分だけ報酬になる</div></div>
+  </div>
+  <div class="point">自分が使っている仕組みにも、確信を持つ。</div>
+  <div class="quote" style="margin-top:24px;"><b>自分に聞いてみる</b><br>この売り方は、お客様にとっても気持ちのいい売り方か？</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 17 自分自身 -->
+<section class="slide">
+  <div class="kicker">確信 5 ・ 自分自身</div>
+  <h2>最後に持つべきは、<span class="ac">自分自身</span>への確信</h2>
+  <div class="ba">
+    <div class="bx ok">
+      <div class="hd">人としての魅力</div>
+      <div class="bd">この人から買いたい、と<br>思ってもらえるか</div>
+    </div>
+    <div class="bx ok">
+      <div class="hd">セールススキル・話す技術</div>
+      <div class="bd">一つ一つ、<br>学んで身につけていく</div>
+    </div>
+  </div>
+  <div class="point">見分ける・聞く順番・小さなイエス・値段の前・言われたあと。<br>これまでの6回は、すべてこの確信を支えるもの。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 18 共有 -->
+<section class="slide center">
+  <div class="tag">共有</div>
+  <h1 style="font-size:60px;">5つのうち、いま<br><span class="ac">いちばん確信が弱い</span>のはどれ？</h1>
+  <p class="lead" style="margin-top:34px;">業界 ・ 会社 ・ 商品 ・ 販売の仕組み ・ 自分自身</p>
+</section>
+
+<!-- 19 まとめ -->
+<section class="slide">
+  <div class="kicker">まとめ</div>
+  <h2>売上は、<span class="ac">喜びの量</span></h2>
+  <div class="five">
+    <div class="fc"><div class="fn">1</div><div class="ft">業界</div></div>
+    <div class="fc"><div class="fn">2</div><div class="ft">会社</div></div>
+    <div class="fc"><div class="fn">3</div><div class="ft">商品</div></div>
+    <div class="fc"><div class="fn">4</div><div class="ft">販売の仕組み</div></div>
+    <div class="fc"><div class="fn">5</div><div class="ft">自分自身</div></div>
+  </div>
+  <div class="point" style="margin-top:40px;">5つの確信があれば、<br>自信を持って、喜びを届けられる。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 20 お知らせ -->
+<section class="slide">
+  <div class="kicker">お知らせ</div>
+  <h2>次回の<span class="ac">セールス勉強会</span></h2>
+  <div class="series">
+    <div class="rw now"><div class="no">12/26（土）</div><div class="th">セールス勉強会　朝7:00〜8:00</div><div class="tg">いつものURL</div></div>
+  </div>
+  <div class="point" style="margin-top:30px;">Zoomは同じURLです。</div>
+  <div class="foot">セールス勉強会 第7回</div>
+</section>
+
+<!-- 21 終わり -->
+<section class="slide center">
+  <div class="kicker">セールス勉強会 第7回</div>
+  <h1>ありがとうございました</h1>
+  <p class="sub" style="margin-top:30px;font-size:28px;">岡崎かつひろ</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  slides.forEach(function(s,i){ s.dataset.no=(i+1)+' / '+slides.length; });
+  var counter=document.getElementById('counter');
+  var prog=document.getElementById('prog');
+  var hint=document.getElementById('hint');
+
+  /* BGM（待機スライドだけ） */
+  var audio=new Audio(document.querySelector('.trk.on').dataset.src);
+  audio.loop=true;
+  var vol=document.getElementById('vol'), volNum=document.getElementById('volNum'), playBtn=document.getElementById('bgmPlay');
+  var fadeTimer=null;
+  function setVol(v){ v=Math.min(100,Math.max(0,Math.round(v))); vol.value=v; volNum.textContent=v+'%'; audio.volume=v/100; }
+  function updateBtn(){ playBtn.textContent=audio.paused?'▶ 再生':'❚❚ 停止'; }
+  function play(){ clearInterval(fadeTimer); setVol(vol.value); audio.play().catch(function(){}); updateBtn(); }
+  function stopFade(){ if(audio.paused) return; clearInterval(fadeTimer);
+    fadeTimer=setInterval(function(){ audio.volume=Math.max(0,audio.volume-0.02);
+      if(audio.volume<=0){ clearInterval(fadeTimer); audio.pause(); updateBtn(); } },60); }
+  vol.addEventListener('input',function(){ setVol(vol.value); });
+  document.getElementById('volDown').addEventListener('click',function(){ setVol(+vol.value-5); });
+  document.getElementById('volUp').addEventListener('click',function(){ setVol(+vol.value+5); });
+  playBtn.addEventListener('click',function(){ audio.paused?play():(audio.pause(),updateBtn()); });
+  Array.prototype.forEach.call(document.querySelectorAll('.trk'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.trk'),function(x){ x.classList.toggle('on',x===b); });
+      var playing=!audio.paused; audio.src=b.dataset.src; if(playing) play();
+    });
+  });
+  var panel=document.getElementById('bgm');
+  ['click','keydown'].forEach(function(ev){ panel.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+  panel.addEventListener('click',function(e){ if(e.target.tagName==='BUTTON') e.target.blur(); });
+  vol.addEventListener('change',function(){ vol.blur(); });
+  setVol(vol.value);
+
+  var si=0;
+  function render(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===si); });
+    counter.textContent=(si+1)+' / '+slides.length;
+    prog.style.width=((si)/(slides.length-1)*100)+'%';
+    if(si!==0) stopFade();
+  }
+  function next(){ if(si<slides.length-1){ si++; render(); } }
+  function prev(){ if(si>0){ si--; render(); } }
+  function fit(){ stage.style.setProperty('--scale', Math.min(window.innerWidth/1600, window.innerHeight/900)); }
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ si=0; render(); }
+    else if(e.key==='End'){ si=slides.length-1; render(); }
+    else if(e.key==='f'||e.key==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+    else if(e.key==='p'||e.key==='P'){ window.print(); }
+  });
+  document.addEventListener('click',function(e){ if(e.clientX<window.innerWidth*0.25) prev(); else next(); });
+  setTimeout(function(){ hint.style.opacity='0'; },5000);
+  /* 確認用：#n で n枚目を開く */
+  var m=location.hash.match(/^#(\d+)$/); if(m){ si=Math.min(slides.length-1,Math.max(0,+m[1]-1)); }
+  fit(); render();
+})();
+</script>
+</body>
+</html>
