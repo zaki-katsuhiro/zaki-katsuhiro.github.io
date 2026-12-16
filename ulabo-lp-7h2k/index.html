@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Uラボ｜その不安、3年先のチャンスです。</title>
+<meta name="description" content="「これ、やっていいの？」と手が止まったら。行政書士・服部真和に直接聞ける学び場Uラボ。法律を知って、リスクを避け、3年先のチャンスを先に手に入れる。">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d2a45; --navy-mid:#163d5e; --navy-deep:#071e33;
+    --blue:#1a6ea8; --blue-light:#eaf3fb;
+    --gold:#b8922a; --gold-light:#f5edd8;
+    --orange:#d46a1a; --orange-badge:#e8943a; --orange-light:#fdf0e0;
+    --ink:#1c1c1c; --muted:#5f6670; --border:#ccd4dc; --bg:#f2f4f7; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Noto Serif JP',serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  .bg-soft{background:var(--bg)}
+  .eyebrow{display:block;text-align:center;font-size:12px;letter-spacing:.4em;color:var(--gold);font-weight:700;margin-bottom:10px;text-transform:uppercase}
+  h2{font-family:'Noto Serif JP',serif;font-size:clamp(24px,5.4vw,32px);line-height:1.5;text-align:center;color:var(--navy);margin-bottom:32px;font-weight:700}
+  p+p{margin-top:1.1em}
+  strong{color:var(--navy)}
+  .mark{background:linear-gradient(transparent 62%,var(--gold-light) 62%);font-weight:700}
+
+  /* 限定バナー */
+  .campaign{background:linear-gradient(135deg,#d4843a,#e8943a);color:#fff;text-align:center;padding:10px 16px;font-size:14px;font-weight:700;letter-spacing:.06em}
+
+  /* ファーストビュー */
+  .hero{background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 45%,var(--navy-mid) 100%);color:#fff;text-align:center;padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 82% 18%,rgba(184,146,42,.16) 0%,transparent 55%),radial-gradient(ellipse at 18% 82%,rgba(26,110,168,.18) 0%,transparent 50%);pointer-events:none}
+  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hero .wrap{position:relative}
+  .hero-to{display:inline-block;font-size:14px;letter-spacing:.12em;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 18px;margin-bottom:26px}
+  .hero h1{font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(30px,7.6vw,52px);line-height:1.4;letter-spacing:.04em;margin-bottom:26px}
+  .hero h1 .gold{color:#e9c46a}
+  .hero-sub{font-size:clamp(15px,3.8vw,17px);color:rgba(255,255,255,.85);line-height:2;margin-bottom:34px}
+  .hero-logo{font-family:'Noto Serif JP',serif;font-size:15px;letter-spacing:.3em;color:rgba(255,255,255,.6);margin-bottom:18px}
+
+  /* ボタン */
+  .cta{display:inline-block;background:linear-gradient(135deg,#e8943a,#d46a1a);color:#fff;text-decoration:none;font-weight:700;font-size:clamp(17px,4.4vw,20px);padding:18px 44px;border-radius:999px;box-shadow:0 6px 20px rgba(212,106,26,.35);letter-spacing:.05em;transition:transform .15s,box-shadow .2s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,106,26,.42)}
+  .cta-note{font-size:13px;margin-top:14px;opacity:.85}
+  .cta-block{text-align:center;margin-top:44px}
+  .cta-block .cta-note{color:var(--muted);opacity:1}
+
+  /* 共感チェック */
+  .checks{list-style:none;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 26px}
+  .checks li{position:relative;padding:15px 0 15px 38px;border-bottom:1px dashed var(--border)}
+  .checks li:last-child{border-bottom:none}
+  .checks li::before{content:'';position:absolute;left:2px;top:20px;width:20px;height:20px;border:2px solid var(--orange);border-radius:4px}
+  .checks li::after{content:'';position:absolute;left:8px;top:22px;width:7px;height:12px;border:solid var(--orange);border-width:0 3px 3px 0;transform:rotate(45deg)}
+  .after-check{text-align:center;margin-top:28px;font-weight:700;color:var(--navy);font-size:17px}
+
+  /* 本文ブロック */
+  .prose{font-size:16.5px}
+  .quote-list{margin:26px 0;padding:22px 26px;background:var(--blue-light);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;font-family:'Noto Serif JP',serif;font-size:17px;color:var(--navy);line-height:2.1}
+  .big-line{font-family:'Noto Serif JP',serif;text-align:center;font-size:clamp(20px,4.8vw,25px);color:var(--navy);font-weight:700;line-height:1.7;margin:34px 0 0}
+
+  /* 法規制マーケティング */
+  .dark{background:linear-gradient(160deg,var(--navy-deep),var(--navy));color:#fff}
+  .dark h2{color:#fff}
+  .dark strong{color:#e9c46a}
+  .dark .eyebrow{color:#e9c46a}
+  .two-side{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0}
+  .side{border-radius:12px;padding:22px 18px;text-align:center}
+  .side .lbl{font-size:13px;letter-spacing:.15em;margin-bottom:8px;display:block}
+  .side .val{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:700;line-height:1.6}
+  .side.def{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
+  .side.off{background:rgba(233,196,106,.12);border:1px solid rgba(233,196,106,.55)}
+  .side.off .val{color:#e9c46a}
+  .example{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);border-radius:10px;padding:18px 22px;margin-top:22px;font-size:15px}
+  .example b{color:#e9c46a}
+
+  /* 3年先 タイムライン */
+  .timeline{position:relative;margin:34px 0 10px;padding-left:30px}
+  .timeline::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--gold))}
+  .tl{position:relative;padding:0 0 22px}
+  .tl::before{content:'';position:absolute;left:-27px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+  .tl:last-child::before{border-color:var(--gold);background:var(--gold)}
+  .tl .when{font-weight:700;color:var(--blue);font-size:14px;letter-spacing:.08em}
+  .tl:last-child .when{color:var(--gold)}
+  .tl .what{font-size:16px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .compare div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;font-size:15px}
+  .compare .yes{border:2px solid var(--gold);background:var(--gold-light)}
+  .compare b{display:block;font-size:16px;color:var(--navy);margin-bottom:4px}
+
+  /* 特典 */
+  .benefits{display:grid;gap:16px}
+  .bn{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+  .bn .no{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#e9c46a;font-family:'Noto Serif JP',serif;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .bn.new{border:2px solid var(--orange-badge)}
+  .bn.new .no{background:linear-gradient(135deg,#e8943a,#d46a1a);color:#fff}
+  .bn h3{font-size:18px;color:var(--navy);line-height:1.5;margin-bottom:6px}
+  .bn .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--orange-badge);color:#fff;border-radius:4px;padding:1px 8px;margin-left:8px;vertical-align:2px;letter-spacing:.08em}
+  .bn p{font-size:15px;color:#333}
+
+  /* 相談できること */
+  .qa-cards{display:grid;gap:14px}
+  .qc{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden}
+  .qc .q{background:var(--navy);color:#fff;padding:13px 20px;font-weight:700;font-size:16.5px}
+  .qc .q span{color:#e9c46a;font-family:'Noto Serif JP',serif;margin-right:8px}
+  .qc .a{padding:14px 20px;font-size:15px}
+
+  /* 講師 */
+  .speaker{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px 26px;margin-bottom:18px}
+  .speaker .role{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+  .speaker .name{font-family:'Noto Serif JP',serif;font-size:24px;color:var(--navy);font-weight:700;margin:2px 0 14px}
+  .speaker .name small{display:block;font-size:13px;color:var(--muted);margin-left:0;font-family:'Noto Sans JP',sans-serif;font-weight:400}
+  .speaker p{font-size:15px}
+  .sp-photo{width:110px;height:110px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:radial-gradient(circle,#f5edd8,#e9d9b0);float:right;margin:0 0 10px 16px}
+  .photo-slot{width:96px;height:96px;border-radius:50%;background:var(--bg);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);float:right;margin:0 0 10px 16px;text-align:center;line-height:1.4}
+
+  /* 料金 */
+  .price-card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:34px 24px;text-align:center;max-width:520px;margin:0 auto}
+  .price-card .regular{color:var(--muted);font-size:15px}
+  .price-card .regular s{font-size:18px}
+  .price-card .now{font-family:'Noto Serif JP',serif;font-size:clamp(34px,8vw,44px);font-weight:700;color:var(--navy);line-height:1.3;margin:4px 0}
+  .price-card .now small{font-size:15px;font-family:'Noto Sans JP',sans-serif;color:var(--ink);font-weight:500}
+  .free-badge{display:inline-block;background:linear-gradient(135deg,#e8943a,#d46a1a);color:#fff;font-weight:700;padding:8px 22px;border-radius:999px;margin:10px 0 16px;font-size:17px}
+  .price-card .note{font-size:14px;color:var(--muted);line-height:1.8}
+
+  /* フォーム差し込み枠（先方で組み込み） */
+  .form-slot{max-width:560px;margin:40px auto 0;border:2px dashed var(--orange-badge);background:var(--orange-light);border-radius:14px;padding:30px 24px;text-align:center;color:#8a4a12;font-size:14px}
+  .form-slot b{display:block;font-size:16px;margin-bottom:6px}
+
+  /* FAQ */
+  .faq details{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:700;color:var(--navy);position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:'Q.';color:var(--gold);font-family:'Noto Serif JP',serif;margin-right:8px}
+  .faq summary::after{content:'+';position:absolute;right:20px;top:12px;font-size:22px;color:var(--blue)}
+  .faq details[open] summary::after{content:'−'}
+  .faq .ans{padding:0 20px 18px 20px;font-size:15px}
+
+  /* クロージング */
+  .closing{text-align:center}
+  .closing h2{margin-bottom:26px}
+  .closing .prose{text-align:left;max-width:560px;margin:0 auto}
+
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.6);text-align:center;padding:30px 20px;font-size:13px}
+  footer a{color:rgba(255,255,255,.8);margin:0 6px}
+
+  /* ヒーロー（白地×大きな文字×モノクロ写真カード） */
+  .hero{background:#fff;color:var(--ink);text-align:left;padding:0;overflow:hidden}
+  .hero::before,.hero::after{display:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;max-width:1120px;margin:0 auto;padding:64px 32px 40px;position:relative}
+  .hero-kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--orange);margin-bottom:18px}
+  .hero-copy h1{font-family:'Noto Sans JP',sans-serif;font-weight:900;color:var(--navy);font-size:clamp(34px,5.4vw,66px);line-height:1.28;letter-spacing:.01em;margin-bottom:26px}
+  .hero-copy h1 .nw{white-space:nowrap}
+  .hero-copy h1 .gold{color:var(--orange)}
+  .hero-sub{color:#3a4450;font-size:16px;line-height:2;margin-bottom:30px}
+  .hero .cta-note{color:var(--muted);opacity:1}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .hero-badges span{font-size:12.5px;font-weight:700;color:var(--navy);border:1px solid var(--border);border-radius:999px;padding:3px 12px;background:#f6f7f9}
+  .photo-card{position:relative;margin:0;border-radius:4px;overflow:hidden;box-shadow:0 24px 50px rgba(13,42,69,.22)}
+  .photo-card img{display:block;width:100%;height:auto}
+  .photo-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 22px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .photo-card .pc-name{font-family:'Noto Serif JP',serif;font-size:26px;font-weight:700;letter-spacing:.14em;line-height:1.2}
+  .photo-card .pc-name small{display:block;font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:.06em;font-weight:500;opacity:.85;margin-bottom:6px}
+  .photo-card .pc-en{font-size:10px;letter-spacing:.3em;opacity:.7;white-space:nowrap}
+  .hero-band{white-space:nowrap;font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(54px,10vw,132px);line-height:1;letter-spacing:-.01em;color:var(--orange);opacity:.95;padding:0 0 6px;transform:translateX(-2%)}
+  .hero-band span{color:var(--navy)}
+  .hero-books{background:#f6f7f9;border-top:1px solid var(--border);padding:30px 0 34px}
+  .hero-books .ttl{text-align:center;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--navy);margin-bottom:18px}
+  .hero-books .row{display:flex;justify-content:center;align-items:flex-end;gap:16px;max-width:1000px;margin:0 auto;padding:0 18px}
+  .hero-books img{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 8px 18px rgba(13,42,69,.22)}
+  .hero-books figure{flex:0 1 150px}
+  .hero-books .more{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* 流れる帯（英字＝左へ／書籍＝右へ） */
+  .marquee{display:flex;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .mq-track{display:flex;flex-shrink:0;align-items:flex-end}
+  .mq-left .mq-track{animation:mqL 38s linear infinite}
+  .mq-right .mq-track{animation:mqR 110s linear infinite}
+  .marquee:hover .mq-track{animation-play-state:paused}
+  @keyframes mqL{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  @keyframes mqR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+  @media (prefers-reduced-motion:reduce){.mq-track{animation:none!important}}
+  .hero-band.marquee{transform:none;padding:0 0 8px;opacity:1;-webkit-mask-image:none;mask-image:none}
+  .hero-band .w{padding-right:.45em;white-space:nowrap;color:var(--orange)}
+  .hero-band i{font-style:normal;color:var(--navy)}
+  .hero-books .marquee{padding:6px 0 14px}
+  .hero-books .mq-track img{height:210px;width:auto;margin-right:16px;border-radius:2px;box-shadow:0 8px 16px rgba(13,42,69,.22)}
+  .hero-books .ttl b{color:var(--orange);font-size:16px}
+
+  /* 著書 */
+  .books-band{background:linear-gradient(180deg,#0a2238,#0d2a45);padding:34px 0 40px;border-top:1px solid rgba(233,196,106,.25)}
+  .books-band .ttl{text-align:center;color:#e9c46a;font-family:'Noto Serif JP',serif;font-weight:700;font-size:18px;letter-spacing:.12em;margin-bottom:22px}
+  .books-band .ttl small{display:block;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.06em;font-weight:400;margin-top:4px}
+  .books{display:flex;justify-content:center;align-items:flex-end;gap:18px;max-width:980px;margin:0 auto;padding:0 18px}
+  .books figure{flex:0 1 150px;text-align:center}
+  .books img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+  .books figcaption{font-size:11px;color:rgba(255,255,255,.65);margin-top:8px;line-height:1.5}
+  .books-more{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin-top:18px}
+
+  /* 漫画の差し込み枠 */
+  .manga{max-width:560px;margin:44px auto 0;border:none;background:none;padding:0;text-align:center;color:#2a5b86;font-size:14px;line-height:1.8}
+  .manga b{display:block;font-size:16px;margin-bottom:6px;color:var(--navy)}
+  .manga img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 30px rgba(13,42,69,.15)}
+
+  /* 確認用メモ（先方に渡す前に消す） */
+  .todo{display:block;margin-top:8px;font-size:12px;color:#b3261e;background:#fdecea;border-radius:6px;padding:4px 10px;font-weight:700;line-height:1.6}
+  .dark .todo{background:rgba(253,236,234,.92)}
+
+  .ib{display:inline-block}
+  @media (max-width:560px){
+    .pc{display:none}
+    section{padding:56px 0}
+    .two-side,.compare{grid-template-columns:1fr}
+    .bn{grid-template-columns:44px 1fr;padding:20px 18px}
+    .bn .no{width:44px;height:44px;font-size:19px}
+    .cta{padding:17px 30px}
+    .sp-photo{width:110px;height:110px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:radial-gradient(circle,#f5edd8,#e9d9b0);float:right;margin:0 0 10px 16px}
+  .photo-slot{width:76px;height:76px}
+    .hero-grid{grid-template-columns:1fr;gap:28px;padding:36px 22px 24px}
+    .hero-copy h1{font-size:clamp(30px,9.4vw,40px)}
+    .photo-card{max-width:340px;margin:0 auto}
+    .photo-card .pc-name{font-size:21px}
+    .hero-band{font-size:15vw}
+    .hero-books .mq-track img{height:150px;margin-right:12px}
+    .photo-card .pc-name small{font-size:10px}
+    .hero-books .row{flex-wrap:wrap;gap:12px}
+    .hero-books figure{flex:0 1 28%}
+    .books{flex-wrap:wrap;gap:14px 12px}
+    .books figure{flex:0 1 28%}
+    .sp-photo{width:84px;height:84px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 限定バナー -->
+<div class="campaign">期間限定｜最初の3ヶ月は無料<span class="pc">でご参加いただけます</span></div>
+
+<!-- ===== 0. ファーストビュー ===== -->
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">ひとりで商売をしているあなたへ</p>
+      <h1>その不安、<br><span class="nw"><span class="gold">3年先の</span></span><br><span class="nw"><span class="gold">チャンス</span>です。</span></h1>
+      <div class="hero-badges"><span>行政書士</span><span>法規制マーケティング提唱者</span><span>1,000超の事業者を支援</span><span>著書多数</span></div>
+      <p class="hero-sub">「これ、許可がいるのかな」と手が止まったこと、ありませんか。<br>Uラボは、行政書士・服部真和に直接聞ける学び場。<br>その不安を、ビジネスチャンスに変える場所です。</p>
+      <a class="cta" href="#form-section">3ヶ月無料で参加する</a>
+      <p class="cta-note">月額3,300円（税込）／無料期間中の解約なら0円</p>
+    </div>
+    <figure class="photo-card">
+      <img src="img/hattori_mono.webp" alt="服部真和" width="880" height="1100">
+      <figcaption><span class="pc-name"><small>行政書士・法規制マーケティングコンサルタント</small>服部 真和</span><span class="pc-en">MASAKAZU HATTORI</span></figcaption>
+    </figure>
+  </div>
+  <div class="hero-band marquee mq-left" aria-hidden="true"><div class="mq-track"><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span></div><div class="mq-track"><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span><span class="w">LAW <i>×</i> CHANCE.</span></div></div>
+</header>
+
+<!-- 著書（右へ流れる） -->
+<div class="hero-books">
+  <p class="ttl">服部真和の著書・監修書　<b>30冊以上</b></p>
+  <div class="marquee mq-right">
+    <div class="mq-track">
+      <img src="img/books/9784413234337.webp" alt="京都人が教えるずるいけどうまい合意の技術" width="204" height="300">
+      <img src="img/books/9784837989592.webp" alt="1分で見抜く6タイプ相性診断" width="210" height="300">
+      <img src="img/books/9784534060600.webp" alt="教養としての「行政法」入門" width="207" height="300">
+      <img src="img/books/9784798072098.webp" alt="できる社長のお金の守り方" width="204" height="300">
+      <img src="img/books/9784798069807.webp" alt="できる社長の対人関係" width="204" height="300">
+      <img src="img/books/9784384049886.webp" alt="ネットビジネスの法律とトラブル解決法がわかる事典" width="211" height="300">
+      <img src="img/books/9784384049725.webp" alt="事業者必携知っておきたい!IT企業・エンジニアのための法律問題と対策" width="211" height="300">
+      <img src="img/books/9784384049688.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる民泊〈住宅宿泊事業法・旅館業法〉の法律問題" width="211" height="300">
+      <img src="img/books/9784384049657.webp" alt="すぐに役立つ空き家を上手に活用するための法律と税金入門" width="211" height="300">
+      <img src="img/books/9784384049633.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる入管法と外国人雇用の法律と手続き" width="211" height="300">
+      <img src="img/books/9784384049787.webp" alt="事業者必携風俗営業法と飲食業許可申請・届出のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384049350.webp" alt="事業者必携記載例つき民泊ビジネス運営のための住宅宿泊事業法と旅館業法のしくみと手続き" width="210" height="300">
+      <img src="img/books/9784384049534.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384049305.webp" alt="事業者必携最新入管法・出入国管理申請と外国人雇用の法律知識" width="211" height="300">
+      <img src="img/books/9784384048940.webp" alt="最新建設業法と建設業許可申請のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384048339.webp" alt="民泊ビジネスのための手続〈届出・登録・許可申請〉と書式実践マニュアル" width="211" height="300">
+      <img src="img/books/9784384048254.webp" alt="最新入管法・外国人雇用の法律しくみと手続き" width="212" height="300">
+      <img src="img/books/9784384048322.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる最新入管法と外国人雇用の法律問題解決マニュアル" width="211" height="300">
+      <img src="img/books/9784384047899.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる住宅宿泊事業法のしくみと民泊の法律問題解決マニュアル" width="215" height="300">
+      <img src="img/books/9784384047868.webp" alt="民泊ビジネス運営のための住宅宿泊事業法と旅館業法のしくみと手続き" width="210" height="300">
+      <img src="img/books/9784384048018.webp" alt="すぐに役立つこれだけは知っておきたい空き家対策の法律・税金と活用法" width="211" height="300">
+      <img src="img/books/9784384047622.webp" alt="すぐに役立つ入門図解最新アパート・マンション・民泊経営をめぐる法律と税務" width="215" height="300">
+      <img src="img/books/9784384047523.webp" alt="図解最新ネットビジネスの法律とトラブル解決法がわかる事典" width="217" height="300">
+      <img src="img/books/9784384047493.webp" alt="すぐに役立つ売却、賃貸、民泊、税金対策まで入門図解実家の空き家をめぐる法律問題と対策実践マニュアル" width="211" height="300">
+      <img src="img/books/9784384047486.webp" alt="中小事業者のための建設業許可申請と経営事項審査手続きマニュアル" width="210" height="300">
+      <img src="img/books/9784384047752.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384047646.webp" alt="不動産ビジネスのための許認可のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384046885.webp" alt="フードビジネスのための最新飲食業の法律問題と実務マニュアル" width="210" height="300">
+      <img src="img/books/9784384046830.webp" alt="飲食業開業・許認可申請手続きマニュアル" width="214" height="300">
+      <img src="img/books/9784384046731.webp" alt="最新ネットビジネス・通販サイト運営のための法律知識" width="214" height="300">
+      <img src="img/books/9784384046410.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる最新ネットトラブルの法律知識とプロバイダへの削除依頼・開示請求の仕方" width="211" height="300">
+      <img src="img/books/9784384046298.webp" alt="契約のしくみと契約書作成の基本" width="211" height="300">
+      <img src="img/books/9784384046090.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384046014.webp" alt="ネットビジネス・通販サイト運営のための法律と書式サンプル集" width="214" height="300">
+      <img src="img/books/9784384045864.webp" alt="契約書・印紙税・消費税の知識" width="211" height="300">
+      <img src="img/books/9784384045680.webp" alt="最新建設業許可申請手続きマニュアル" width="212" height="300">
+    </div>
+    <div class="mq-track" aria-hidden="true">
+      <img src="img/books/9784413234337.webp" alt="京都人が教えるずるいけどうまい合意の技術" width="204" height="300">
+      <img src="img/books/9784837989592.webp" alt="1分で見抜く6タイプ相性診断" width="210" height="300">
+      <img src="img/books/9784534060600.webp" alt="教養としての「行政法」入門" width="207" height="300">
+      <img src="img/books/9784798072098.webp" alt="できる社長のお金の守り方" width="204" height="300">
+      <img src="img/books/9784798069807.webp" alt="できる社長の対人関係" width="204" height="300">
+      <img src="img/books/9784384049886.webp" alt="ネットビジネスの法律とトラブル解決法がわかる事典" width="211" height="300">
+      <img src="img/books/9784384049725.webp" alt="事業者必携知っておきたい!IT企業・エンジニアのための法律問題と対策" width="211" height="300">
+      <img src="img/books/9784384049688.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる民泊〈住宅宿泊事業法・旅館業法〉の法律問題" width="211" height="300">
+      <img src="img/books/9784384049657.webp" alt="すぐに役立つ空き家を上手に活用するための法律と税金入門" width="211" height="300">
+      <img src="img/books/9784384049633.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる入管法と外国人雇用の法律と手続き" width="211" height="300">
+      <img src="img/books/9784384049787.webp" alt="事業者必携風俗営業法と飲食業許可申請・届出のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384049350.webp" alt="事業者必携記載例つき民泊ビジネス運営のための住宅宿泊事業法と旅館業法のしくみと手続き" width="210" height="300">
+      <img src="img/books/9784384049534.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384049305.webp" alt="事業者必携最新入管法・出入国管理申請と外国人雇用の法律知識" width="211" height="300">
+      <img src="img/books/9784384048940.webp" alt="最新建設業法と建設業許可申請のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384048339.webp" alt="民泊ビジネスのための手続〈届出・登録・許可申請〉と書式実践マニュアル" width="211" height="300">
+      <img src="img/books/9784384048254.webp" alt="最新入管法・外国人雇用の法律しくみと手続き" width="212" height="300">
+      <img src="img/books/9784384048322.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる最新入管法と外国人雇用の法律問題解決マニュアル" width="211" height="300">
+      <img src="img/books/9784384047899.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる住宅宿泊事業法のしくみと民泊の法律問題解決マニュアル" width="215" height="300">
+      <img src="img/books/9784384047868.webp" alt="民泊ビジネス運営のための住宅宿泊事業法と旅館業法のしくみと手続き" width="210" height="300">
+      <img src="img/books/9784384048018.webp" alt="すぐに役立つこれだけは知っておきたい空き家対策の法律・税金と活用法" width="211" height="300">
+      <img src="img/books/9784384047622.webp" alt="すぐに役立つ入門図解最新アパート・マンション・民泊経営をめぐる法律と税務" width="215" height="300">
+      <img src="img/books/9784384047523.webp" alt="図解最新ネットビジネスの法律とトラブル解決法がわかる事典" width="217" height="300">
+      <img src="img/books/9784384047493.webp" alt="すぐに役立つ売却、賃貸、民泊、税金対策まで入門図解実家の空き家をめぐる法律問題と対策実践マニュアル" width="211" height="300">
+      <img src="img/books/9784384047486.webp" alt="中小事業者のための建設業許可申請と経営事項審査手続きマニュアル" width="210" height="300">
+      <img src="img/books/9784384047752.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384047646.webp" alt="不動産ビジネスのための許認可のしくみと手続き" width="211" height="300">
+      <img src="img/books/9784384046885.webp" alt="フードビジネスのための最新飲食業の法律問題と実務マニュアル" width="210" height="300">
+      <img src="img/books/9784384046830.webp" alt="飲食業開業・許認可申請手続きマニュアル" width="214" height="300">
+      <img src="img/books/9784384046731.webp" alt="最新ネットビジネス・通販サイト運営のための法律知識" width="214" height="300">
+      <img src="img/books/9784384046410.webp" alt="すぐに役立つ図解とQ&amp;Aでわかる最新ネットトラブルの法律知識とプロバイダへの削除依頼・開示請求の仕方" width="211" height="300">
+      <img src="img/books/9784384046298.webp" alt="契約のしくみと契約書作成の基本" width="211" height="300">
+      <img src="img/books/9784384046090.webp" alt="許認可手続きと申請書類の書き方" width="211" height="300">
+      <img src="img/books/9784384046014.webp" alt="ネットビジネス・通販サイト運営のための法律と書式サンプル集" width="214" height="300">
+      <img src="img/books/9784384045864.webp" alt="契約書・印紙税・消費税の知識" width="211" height="300">
+      <img src="img/books/9784384045680.webp" alt="最新建設業許可申請手続きマニュアル" width="212" height="300">
+    </div>
+  </div>
+  <p class="more">法律から人づきあいまで。許認可・民泊・入管・ネットビジネス・契約の実務書を数多く手がける</p>
+</div>
+
+
+<!-- ===== 1. 共感 ===== -->
+<section class="bg-soft">
+  <div class="wrap">
+    <span class="eyebrow">Worry</span>
+    <h2>こんなふうに、<br><span class="ib">手が止まったことは</span><span class="ib">ありませんか？</span></h2>
+    <ul class="checks">
+      <li>新しいサービスを始めたいけれど、許可や届出がいるのか分からない</li>
+      <li>「たぶん大丈夫」で始めてしまって、実はずっと気になっている</li>
+      <li>役所に聞いたら、かえって目をつけられそうで怖い</li>
+      <li>専門家に相談するほどの話でもないし、費用も気になる</li>
+      <li>SNSやAIで作った画像を使っていいのか、いつも迷う</li>
+      <li>法改正のニュースを見るたびに「自分に関係あるのかな」とモヤモヤする</li>
+    </ul>
+    <p class="after-check">ひとつでも当てはまったら、<br>このページはあなたのためのものです。</p>
+    <div class="manga"><img src="img/manga1.webp" alt="漫画「これ、やっていいの？」" width="1024" height="1536" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ===== 2. 本音 ===== -->
+<section>
+  <div class="wrap prose">
+    <span class="eyebrow">Real</span>
+    <h2>調べても、<br>結局よく分からない。</h2>
+    <p>ネットで調べると、出てくるのは条文か、誰かの体験談。自分の商売にそのまま当てはまる答えは、なかなか見つかりません。</p>
+    <p>かといって、役所に電話するのは勇気がいる。専門家に頼むと、聞きたいことはひとつなのに費用が心配になる。</p>
+    <p>だから多くの人が、<span class="mark">「気にしないで進める」か「やめておく」か</span>のどちらかを選びます。</p>
+    <p class="big-line">でも、どちらを選んでも、<br>あとで困るのは自分なんですよね。</p>
+  </div>
+</section>
+
+<!-- ===== 3. 解決の入口 ===== -->
+<section class="bg-soft">
+  <div class="wrap prose">
+    <span class="eyebrow">Solution</span>
+    <h2>Uラボなら、<br>法律のプロに直接聞けます。</h2>
+    <p>Uラボには、行政書士の服部真和さんがいます。IT企業やベンチャー企業を中心に、<strong>1,000を超える事業者を支えてきた</strong>、許可・届出と法規制のプロです。</p>
+    <div class="quote-list">
+      「これ、やっていいの？」<br>
+      「届出はいる？いらない？」<br>
+      「始める前に、何を確かめておけばいい？」
+    </div>
+    <p>そんな小さな疑問を、グループ顧問で服部さんに直接聞けます。役所に聞く前に。始めてしまう前に。</p>
+    <p>相談できる場所があるだけで、手が止まる時間はぐっと短くなります。</p>
+    <div class="manga"><img src="img/manga2.webp" alt="漫画「始める前に、聞けばいい」" width="1024" height="1536" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ===== 4. 法規制マーケティング ===== -->
+<section class="dark">
+  <div class="wrap prose">
+    <span class="eyebrow">Concept</span>
+    <h2>法律は、<br>「守り」だけじゃない。</h2>
+    <p>法律というと、「やってはいけないこと」の一覧に見えるかもしれません。でも服部さんは、まったく逆の見方をしています。</p>
+    <p>それが、服部さんが提唱する<strong>「法規制マーケティング」</strong>です。</p>
+    <div class="two-side">
+      <div class="side def"><span class="lbl">知っていると</span><span class="val">リスクを<br>避けられる</span></div>
+      <div class="side off"><span class="lbl">さらに</span><span class="val">新しい商売に<br>先に気づける</span></div>
+    </div>
+    <p>ルールが変わるところには、必ず新しい商売が生まれます。規制はブレーキであると同時に、スタートの合図でもあるんです。</p>
+    <div class="example">
+      <b>たとえば</b><br>
+      ・民泊のルールができたとき、先に準備していた人が市場を取った<br>
+      ・暗号資産のルールが変わり、扱える人と扱えない人がはっきり分かれた
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. 3年先 ===== -->
+<section>
+  <div class="wrap prose">
+    <span class="eyebrow">Future</span>
+    <h2>3年先に何が起きるかは、<br>もう決まっている。</h2>
+    <p>新しい法律は、ある日いきなり始まるわけではありません。国会で決まってから、実際に始まるまでには準備の期間があります。</p>
+    <div class="timeline">
+      <div class="tl"><div class="when">いま</div><div class="what">法律が決まる・中身が公開される</div></div>
+      <div class="tl"><div class="when">1〜2年</div><div class="what">細かいルールが決まり、準備期間に入る</div></div>
+      <div class="tl"><div class="when">3年先</div><div class="what">ルールが始まる＝新しい市場が動き出す</div></div>
+    </div>
+    <p>つまり、これから3年くらいのあいだに世の中のルールがどう変わるかは、すでに決まっているんです。</p>
+    <div class="compare">
+      <div class="yes"><b>知っている人</b>その日に向けて<br>準備ができる</div>
+      <div><b>知らない人</b>始まってから<br>慌てることになる</div>
+    </div>
+    <div class="manga"><img src="img/manga3.webp" alt="漫画「3年先を知っている人」" width="1024" height="1536" loading="lazy"></div>
+    <p style="margin-top:26px">Uラボでは、服部さんがその「これから」を読み解きます。ニュースの見出しではなく、法律の中身から。だから、次に来るビジネスチャンスを先回りでつかめます。</p>
+    <p class="big-line">Uラボに入ることは、<br>3年先のチャンスを先に手に入れることです。</p>
+    <div class="cta-block">
+      <a class="cta" href="#form-section">3ヶ月無料で参加する</a>
+      <p class="cta-note">無料期間中の解約なら0円</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. 特典 ===== -->
+<section class="bg-soft">
+  <div class="wrap">
+    <span class="eyebrow">Service</span>
+    <h2>Uラボで受け取れること</h2>
+    <div class="benefits">
+      <div class="bn new"><div class="no">1</div><div>
+        <h3>毎月の特別ゲスト講演会・勉強会<span class="tag">NEW</span></h3>
+        <p>服部さんだからこそ呼べる、特別なゲストをお招きします（月1〜2回）。</p>
+      </div></div>
+      <div class="bn new"><div class="no">2</div><div>
+        <h3>服部真和のグループ顧問<span class="tag">NEW</span></h3>
+        <p>法律のプロに、直接相談できます。「これ、やっていいの？」を、始める前に確かめられます。</p>
+      </div></div>
+      <div class="bn"><div class="no">3</div><div>
+        <h3>月1回のライブ勉強会</h3>
+        <p>服部さんが、法律・政治・時事を「裏側」から読み解きます。勉強会のあとは、直接質問できます。アーカイブでも見られます。</p>
+      </div></div>
+      <div class="bn"><div class="no">4</div><div>
+        <h3>メールマガジン「Uラボ公論」</h3>
+        <p>服部さんが月3回、毎回約1万字。ニュースでは分からない、ルールの中身と背景が届きます。バックナンバーもすべて読めます。</p>
+      </div></div>
+      <div class="bn"><div class="no">5</div><div>
+        <h3>アーカイブ見放題</h3>
+        <p>これまでのグループ顧問や講演会を、いつでも見返せます。</p>
+      </div></div>
+      <div class="bn"><div class="no">6</div><div>
+        <h3>メンバー専用オープンチャット</h3>
+        <p>ふだんの疑問はオープンチャットへ。出た質問には、メンバー専用Zoomでお答えします。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. 相談できること ===== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Case</span>
+    <h2>たとえば、<br>こんなことを相談できます</h2>
+    <div class="qa-cards">
+      <div class="qc"><div class="q"><span>1</span>「これって、許可や届出がいるの？」</div><div class="a">新しいサービスを始める前に、必要な手続きを確かめられます。</div></div>
+      <div class="qc"><div class="q"><span>2</span>「この発信、誰かの権利を侵していない？」</div><div class="a">著作権・肖像権・商標、AIで作った画像の扱いまで。安心して発信できるようになります。</div></div>
+      <div class="qc"><div class="q"><span>3</span>「お客さんとの約束、ひな形のままで大丈夫？」</div><div class="a">申込規約やキャンセル、返金のルールを、もめる前に整えられます。</div></div>
+      <div class="qc"><div class="q"><span>4</span>「ルールが変わるらしい。自分に関係ある？」</div><div class="a">法改正のニュースが、自分の商売にどう関わるのかが分かります。</div></div>
+      <div class="qc"><div class="q"><span>5</span>「取引先やお客さんと、もめずに話をまとめたい」</div><div class="a">住民・事業者・役所の意見をまとめてきた、服部さんの合意づくりの技術が学べます。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. 講師 ===== -->
+<section class="bg-soft">
+  <div class="wrap">
+    <span class="eyebrow">Speakers</span>
+    <h2>講師紹介</h2>
+    <div class="speaker">
+      <img class="sp-photo" src="img/hattori_cut.webp" alt="服部真和" loading="lazy">
+      <div class="role">行政書士・法規制マーケティングコンサルタント</div>
+      <div class="name">服部 真和<small>はっとり まさかず</small></div>
+      <p>京都で行政書士事務所とコンサルティング会社を経営。法規制が成立する前から政策や制度の動きを分析し、その内容を予測。法規制を味方につけてビジネスを加速させる「法規制マーケティング」を提唱している。</p>
+      <p>これまでIT企業、ベンチャー企業、プラットフォーマーを中心に、1,000を超える事業者を支援。京都市の民泊地域支援アドバイザーとして、住民・事業者・行政の意見をまとめてきた。</p>
+      <p>著書に『教養としての「行政法」入門』『1分で見抜く 6タイプ相性診断』『京都人が教える ずるいけどうまい合意の技術』など多数。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. 料金＋申込 ===== -->
+<section id="price">
+  <div class="wrap">
+    <span class="eyebrow">Price</span>
+    <h2>参加費</h2>
+    <div class="price-card">
+      <p class="regular">Uラボメンバー会費（月額）　<s>5,500円</s></p>
+      <p class="now">3,300円<small>（税込）</small></p>
+      <span class="free-badge">さらに、最初の3ヶ月は無料</span>
+      <p class="note">解約は決済サイトからいつでもご自身で行えます。<br>無料期間中に解約すれば、費用は0円です。</p>
+    </div>
+
+    <!-- ▼▼ ここに「Uラボメンバー申込み」フォームを入れてください（この div ごと差し替え。id="form-section" は残す＝ページ内の申込ボタンがすべてここに飛びます） ▼▼ -->
+    <div class="form-slot" id="form-section">
+      <b>ここに申込フォームが入ります</b>
+      いまの「Uラボメンバー申込み」フォーム（お名前・メール・紹介者→決済情報の登録へ）を、ここに入れてください。
+    </div>
+    <!-- ▲▲ ここまで ▲▲ -->
+  </div>
+</section>
+
+<!-- ===== 11. FAQ ===== -->
+<section class="bg-soft">
+  <div class="wrap faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <details><summary>法律の知識がまったくなくても大丈夫ですか？</summary><div class="ans">大丈夫です。知識がないからこそ、困る前に聞ける場所として使ってください。</div></details>
+    <details><summary>すでにトラブルになっている件も相談できますか？</summary><div class="ans">Uラボでの相談は、「始める前に確かめる」「もめないように整える」ためのものです。すでに相手ともめている件の交渉や裁判は弁護士の仕事になるため、お受けできません。必要な場合は、相談先の考え方をお伝えします。</div></details>
+    <details><summary>ライブやゲスト回に参加できない日はどうなりますか？</summary><div class="ans">アーカイブでいつでも見られます。</div></details>
+    <details><summary>途中でやめられますか？</summary><div class="ans">いつでも解約できます。解約は決済サイトからご自身で行えます。無料期間中の解約なら費用はかかりません。</div></details>
+    <details><summary>副業でも参加していいですか？</summary><div class="ans">はい。小さく始める段階こそ、ルールを知っておくと安心です。</div></details>
+  </div>
+</section>
+
+<!-- ===== 12. クロージング ===== -->
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow">Last</span>
+    <h2>「やっていいの？」で止まる時間を、<br>終わりにしよう。</h2>
+    <div class="prose">
+      <p>ルールを知らないまま進むのも、怖くてやめておくのも、もったいない。法律を知ると、守りが固くなる。そして、次のチャンスが見えてくる。</p>
+      <p>Uラボで、3年先の準備を始めませんか。まずは3ヶ月、無料でのぞいてみてください。</p>
+    </div>
+    <div class="cta-block">
+      <a class="cta" href="#form-section">3ヶ月無料で参加する</a>
+      <p class="cta-note">月額3,300円（税込）／無料期間中の解約なら0円</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="https://shido-consul.co.jp/ulabo/user_agreement.html" target="_blank" rel="noopener">会員規約</a>／
+  <a href="https://shido-consul.co.jp/ulabo/privacy_policy.html" target="_blank" rel="noopener">プライバシーポリシー</a>／
+  <a href="https://shido-consul.co.jp/ulabo/legal_notice.html" target="_blank" rel="noopener">特定商取引法に基づく表示</a>
+</footer>
+
+
+</body>
+</html>
