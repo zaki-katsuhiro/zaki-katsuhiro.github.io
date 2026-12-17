@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゼロから始める バズるショート動画の作り方（12/17 加藤里美さん）</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f2933;
+    --sub: #4b5563;
+    --accent: #1f6feb;
+    --accent-deep: #1550b8;
+    --accent-soft: #e8f0fe;
+    --line: #d6e2f5;
+    --orange: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #2b2f36; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  /* 1600×900 の画面を、ウィンドウの大きさに合わせて拡大縮小する */
+  .stage {
+    position: absolute; top: 50%; left: 50%;
+    width: 1600px; height: 900px;
+    transform-origin: center center;
+  }
+  .slide {
+    display: none;
+    width: 1600px; height: 900px;
+    background: var(--bg);
+    padding: 84px 130px 70px;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  .slide::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+    background: var(--accent);
+  }
+  .slide::after {
+    content: attr(data-no);
+    position: absolute; right: 48px; bottom: 30px;
+    font-size: 22px; color: var(--sub);
+  }
+
+  .kicker {
+    font-size: 28px; font-weight: 700; color: var(--accent);
+    letter-spacing: .08em; margin-bottom: 10px; white-space: nowrap;
+  }
+  h2 {
+    font-size: 58px; line-height: 1.35; font-weight: 800;
+    margin-bottom: 44px; white-space: nowrap;
+  }
+  .accent { color: var(--accent); }
+
+  /* 箇条書き */
+  ul.pts { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+  ul.pts li {
+    font-size: 42px; line-height: 1.45; font-weight: 700;
+    padding: 20px 34px 20px 40px;
+    background: var(--accent-soft); border-radius: 16px;
+    border-left: 10px solid var(--accent);
+    white-space: nowrap;
+  }
+  ul.pts.tight { gap: 16px; }
+  ul.pts.tight li { padding-top: 12px; padding-bottom: 12px; }
+  ul.pts li small { display: block; font-size: 28px; font-weight: 500; color: var(--sub); margin-top: 4px; }
+
+  /* 矢印でつなぐ流れ（縦） */
+  .vflow { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .vflow .st {
+    font-size: 40px; font-weight: 700; line-height: 1.4;
+    padding: 18px 36px; border: 3px solid var(--line); border-radius: 16px; background: #fff;
+    white-space: nowrap;
+  }
+  .vflow .st.goal { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .vflow .arw { font-size: 40px; color: var(--accent); padding-left: 40px; line-height: 1; }
+
+  /* 横の流れ */
+  .hflow { display: flex; align-items: stretch; gap: 0; margin-top: 30px; }
+  .hflow .st {
+    flex: 1; text-align: center; font-size: 34px; font-weight: 800; line-height: 1.4;
+    padding: 36px 14px; border-radius: 16px; background: var(--accent-soft);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hflow .st small { font-size: 24px; font-weight: 600; color: var(--sub); margin-top: 8px; }
+  .hflow .st.goal { background: var(--accent); color: #fff; }
+  .hflow .st.goal small { color: #e8f0fe; }
+  .hflow .arw { flex: none; width: 54px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--accent); }
+
+  /* BEFORE → AFTER */
+  .ba { display: flex; align-items: center; gap: 36px; margin-top: 40px; }
+  .ba .card {
+    flex: 1; border-radius: 20px; padding: 46px 40px; text-align: center;
+    font-size: 48px; font-weight: 800; line-height: 1.4;
+  }
+  .ba .card small { display: block; font-size: 28px; font-weight: 600; margin-top: 12px; }
+  .ba .before { background: #f3f4f6; color: #374151; }
+  .ba .after  { background: var(--accent); color: #fff; }
+  .ba .arrow { font-size: 64px; color: var(--accent); flex: none; }
+
+  /* 3つの箱 */
+  .three { display: flex; gap: 34px; margin-top: 30px; }
+  .three .item {
+    flex: 1; background: var(--accent-soft); border-radius: 20px;
+    padding: 50px 24px; text-align: center;
+  }
+  .three .num { font-size: 34px; font-weight: 800; color: var(--accent); }
+  .three .t { font-size: 46px; font-weight: 800; margin-top: 12px; white-space: nowrap; }
+
+  /* ジャンルのチップ */
+  .chips { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
+  .chips span {
+    font-size: 44px; font-weight: 800; padding: 22px 44px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-deep); white-space: nowrap;
+  }
+  .chips span.etc { background: none; color: var(--sub); padding-left: 10px; }
+
+  /* 表（概要） */
+  .table { display: flex; flex-direction: column; gap: 18px; }
+  .table .row { display: flex; align-items: stretch; border-radius: 14px; overflow: hidden; }
+  .table .k {
+    flex: none; width: 300px; background: var(--accent); color: #fff;
+    font-size: 34px; font-weight: 800; padding: 22px 30px; white-space: nowrap;
+    display: flex; align-items: center;
+  }
+  .table .v {
+    flex: 1; background: var(--accent-soft); font-size: 36px; font-weight: 700;
+    padding: 22px 34px; line-height: 1.4; display: flex; align-items: center; white-space: nowrap;
+  }
+
+  /* 事例（書影＋流れ） */
+  .case { display: flex; gap: 70px; align-items: flex-start; }
+  .case img { width: 330px; flex: none; box-shadow: 8px 12px 30px rgba(0,0,0,.22); border: 1px solid #e5e7eb; }
+  .case .vflow .st { font-size: 36px; }
+
+  /* 書影2冊 */
+  .books { display: flex; gap: 60px; }
+  .books .bk { flex: 1; display: flex; gap: 30px; align-items: flex-start; }
+  .books img { width: 210px; flex: none; box-shadow: 6px 10px 24px rgba(0,0,0,.22); border: 1px solid #e5e7eb; }
+  .books .nm { font-size: 38px; font-weight: 800; white-space: nowrap; }
+  .books .rl { font-size: 26px; color: var(--sub); font-weight: 600; margin-top: 4px; white-space: nowrap; }
+  .books .rs {
+    display: inline-block; margin-top: 18px; font-size: 30px; font-weight: 800;
+    background: var(--accent); color: #fff; padding: 8px 20px; border-radius: 10px; white-space: nowrap;
+  }
+  .books .tt { font-size: 26px; font-weight: 700; margin-top: 16px; line-height: 1.5; }
+  .note-line {
+    margin-top: 40px; font-size: 36px; font-weight: 800; color: var(--accent-deep);
+    border-top: 3px solid var(--line); padding-top: 24px; white-space: nowrap;
+  }
+
+
+  /* 書影グリッド */
+  .covers { display: grid; gap: 22px 20px; justify-content: center; }
+  .covers.ok { grid-template-columns: repeat(7, 170px); }
+  .covers.en { grid-template-columns: repeat(8, 150px); gap: 16px 18px; }
+  .covers figure { text-align: center; }
+  .covers img { width: 100%; aspect-ratio: 0.69; object-fit: cover; display: block;
+    box-shadow: 4px 6px 14px rgba(0,0,0,.2); border: 1px solid #e5e7eb; }
+  .covers figcaption { font-size: 19px; font-weight: 700; margin-top: 8px; white-space: nowrap; color: var(--sub); }
+
+  /* 全面スライド（中央寄せ） */
+  .center { justify-content: center; align-items: center; text-align: center; padding: 70px 120px; }
+  .cover { background: linear-gradient(135deg, #f5f9ff 0%, #ffffff 55%, #e8f0fe 100%); }
+  .cover .kicker { font-size: 34px; letter-spacing: .2em; }
+  .cover h1 { font-size: 112px; line-height: 1.3; font-weight: 900; margin: 16px 0 28px; }
+  .cover .lead { font-size: 36px; color: var(--sub); font-weight: 700; }
+  .badge {
+    display: inline-block; margin-top: 44px; background: var(--accent); color: #fff;
+    font-size: 40px; font-weight: 800; padding: 18px 46px; border-radius: 999px; white-space: nowrap;
+  }
+  .cover .name { margin-top: 40px; font-size: 34px; font-weight: 800; letter-spacing: .1em; }
+
+  .divider { background: linear-gradient(110deg, var(--accent-deep) 0%, var(--accent) 60%, #5b9bff 100%); color: #fff; }
+  .divider::before { display: none; }
+  .divider::after { color: #dbe8ff; }
+  .divider .no { font-size: 120px; font-weight: 900; line-height: 1; opacity: .9; }
+  .divider h2 { color: #fff; font-size: 74px; margin: 28px 0 0; }
+
+  .impact h2 { font-size: 76px; line-height: 1.5; margin: 0; }
+  .impact .lead { font-size: 38px; color: var(--sub); font-weight: 700; margin-top: 36px; white-space: nowrap; }
+
+  /* 自己紹介 */
+  .intro { flex-direction: row; align-items: center; gap: 90px; padding-left: 170px; }
+  .intro img { width: 480px; height: 600px; object-fit: cover; border-radius: 20px; flex: none; }
+  .intro .who { font-size: 32px; font-weight: 700; color: var(--accent); }
+  .intro .nm { font-size: 92px; font-weight: 900; margin: 10px 0 30px; white-space: nowrap; }
+  .intro .role { font-size: 40px; font-weight: 700; line-height: 1.7; }
+
+  /* 順次表示 */
+  /* アニメーションなし（岡崎氏 2026-11-09）：項目は最初から全部表示 */
+
+  .hint { position: fixed; left: 12px; bottom: 8px; color: #9ca3af; font-size: 12px; font-family: sans-serif; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    .stage { position: static; transform: none !important; width: 1600px; height: auto; }
+    .slide { display: flex !important; page-break-after: always; break-after: page; }
+    .f { opacity: 1 !important; transform: none !important; }
+    .hint { display: none; }
+    .cover h1 { white-space: nowrap; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* 計算の例 */
+  .calc { display: grid; grid-template-columns: 240px 260px 80px 260px 80px 200px; align-items: center; gap: 18px 0; margin-top: 10px; }
+  .calc div { font-size: 38px; font-weight: 800; text-align: center; white-space: nowrap; }
+  .calc .h { font-size: 26px; color: var(--sub); font-weight: 700; }
+  .calc .nm { text-align: left; }
+  .calc .op { color: var(--accent); }
+  .calc .box { background: var(--accent-soft); border-radius: 14px; padding: 14px 0; }
+  .calc .sum { background: #f3f4f6; border-radius: 14px; padding: 14px 0; }
+  .calc .win { background: var(--accent); color: #fff; }
+  /* チケット */
+  .tickets { display: flex; gap: 40px; margin-top: 10px; }
+  .tickets .tk { flex: 1; border: 4px solid var(--accent); border-radius: 22px; padding: 40px 40px; }
+  .tickets .tn { font-size: 44px; font-weight: 900; white-space: nowrap; }
+  .tickets .pr { font-size: 30px; font-weight: 700; color: var(--sub); margin-top: 6px; }
+  .tickets .vt { font-size: 40px; font-weight: 800; color: var(--accent-deep); margin-top: 28px; line-height: 1.5; white-space: nowrap; }
+  .warn { color: #c2410c; }
+  ul.pts li.warn-li { background: #fff4e5; border-left-color: var(--orange); }
+  .warn-li { border-left-color: var(--orange) !important; background: #fff7e6 !important; }
+  .sched .k { width: 420px; }
+  .sched { gap: 10px; }
+  .sched .k, .sched .v { padding-top: 10px; padding-bottom: 10px; font-size: 32px; }
+  .bgm{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:40px;padding:12px 26px;box-shadow:0 6px 20px rgba(31,111,235,.10);}
+  .bgm button{font:inherit;font-size:22px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:6px 18px;}
+  .bgm .bgm-label{font-size:22px;font-weight:800;color:var(--accent);}
+  .bgm .trk.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .bgm .fade{border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .bgm .play{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;min-width:130px;}
+  .bgm input[type=range]{width:200px;accent-color:var(--accent);}
+  .bgm #volNum{font-size:22px;width:60px;text-align:right;}
+  .bgm .bhint{flex-basis:100%;text-align:center;font-size:19px;color:var(--sub);}
+  .credit{position:absolute;left:44px;bottom:28px;font-size:18px;color:var(--sub);}
+
+  /* 待機スライド */
+  .waiting { padding-top: 50px; padding-bottom: 50px; }
+  .waiting .kicker { font-size: 28px; }
+  .waiting h1.wt { font-size: 64px; margin: 6px 0 22px; }
+  .please { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 1240px; text-align: left; }
+  .please .p { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 22px;
+    font-size: 28px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+  .please .p b { color: var(--accent); margin-right: 10px; }
+  .please .p span { display: block; font-size: 21px; font-weight: 600; color: var(--sub); margin-top: 4px; }
+  .please .pnote { grid-column: 1 / -1; text-align: center; font-size: 28px; font-weight: 800; color: var(--accent-deep); }
+  .waiting .bgm { margin-top: 20px; }
+
+  .orange { color: #d97706; }
+  .cover .badge { margin-top: 36px; }
+
+  /* ゲスト紹介（ロゴ） */
+  .guest .logo { width: 760px; margin: 30px 0 40px; }
+  .guest .gr { font-size: 44px; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .guest .gn { font-size: 96px; font-weight: 900; margin-top: 10px; white-space: nowrap; }
+  .guest .gn span { font-size: 56px; }
+
+  .intro .sub2 { margin-top: 40px; font-size: 34px; color: var(--accent-deep); }
+
+  /* 4つの箱 */
+  .four { display: flex; gap: 30px; margin-top: 30px; }
+  .four .item { flex: 1; background: var(--accent-soft); border-radius: 20px; padding: 56px 16px; text-align: center; }
+  .four .item.main { background: var(--accent); color: #fff; }
+  .four .item.main .num { color: #dbe8ff; }
+  .four .num { font-size: 40px; font-weight: 900; color: var(--accent); }
+  .four .t { font-size: 44px; font-weight: 800; margin-top: 14px; line-height: 1.35; white-space: nowrap; }
+
+  /* QRつき */
+  .withqr { display: flex; gap: 60px; align-items: flex-start; }
+  .withqr ul.pts { flex: 1; }
+  .withqr ul.pts li { font-size: 38px; }
+  .withqr figure { flex: none; text-align: center; }
+  .withqr figure img { width: 260px; height: 260px; display: block; border: 2px solid var(--line); border-radius: 12px; }
+  .withqr figcaption { font-size: 24px; font-weight: 800; color: var(--sub); margin-top: 10px; white-space: nowrap; }
+
+  .table.sched .k { width: 470px; }
+  .table.sched .row.big .k, .table.sched .row.big .v { font-size: 38px; padding-top: 18px; padding-bottom: 18px; }
+  .table.sched .row.big .v { color: #b45309; background: #fff7e6; }
+  .foot-note { margin-top: 18px; font-size: 28px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+
+  .impact .kicker { margin-bottom: 26px; }
+
+  /* 4つの力 */
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid4 .c { background: var(--accent-soft); border-left: 10px solid var(--accent); border-radius: 16px; padding: 24px 34px; }
+  .grid4 .c b { display: block; font-size: 46px; font-weight: 900; white-space: nowrap; }
+  .grid4 .c span { display: block; font-size: 28px; font-weight: 700; color: var(--sub); margin-top: 6px; white-space: nowrap; }
+
+  .lead2 { font-size: 40px; font-weight: 700; margin: -20px 0 34px; white-space: nowrap; }
+
+  .endqr { display: flex; align-items: center; gap: 34px; margin-top: 40px; background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 20px 40px; }
+  .endqr img { width: 170px; height: 170px; }
+  .endqr .eq1 { font-size: 40px; font-weight: 900; text-align: left; white-space: nowrap; }
+  .endqr .eq2 { font-size: 26px; font-weight: 700; color: var(--sub); text-align: left; margin-top: 6px; white-space: nowrap; }
+
+  .table.sched.s10 { gap: 6px; }
+  .slide.s10wrap { padding-top: 46px; }
+  .table.sched.s10 .k, .table.sched.s10 .v { font-size: 26px; padding-top: 5px; padding-bottom: 5px; }
+  .table.sched.s10 .row.bk .k { background: #6b9cf0; }
+  .table.sched.s10 .row.bk .v { background: #f4f7fc; font-weight: 600; }
+  .table.sched.s10 .row.big .k, .table.sched.s10 .row.big .v { font-size: 32px; padding-top: 9px; padding-bottom: 9px; }
+  /* 6つの箱（会員になると） */
+  .grid6 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .grid6 .c { background: var(--accent-soft); border-left: 10px solid var(--accent); border-radius: 16px; padding: 18px 30px; }
+  .grid6 .c b { display: block; font-size: 40px; font-weight: 900; white-space: nowrap; }
+  .grid6 .c span { display: block; font-size: 27px; font-weight: 700; color: var(--sub); margin-top: 4px; white-space: nowrap; }
+  .table.flow .k { width: 110px; justify-content: center; font-size: 40px; }
+  .table.flow .v { font-size: 40px; }
+  .three .num { white-space: nowrap; }
+  .three .t { font-size: 72px; }
+  .recs { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .recs div { font-size: 30px; font-weight: 700; background: var(--accent-soft); border-radius: 14px; padding: 14px 30px; white-space: nowrap; }
+  .recs b { color: var(--accent-deep); margin-right: 24px; }
+  .shelf { display: grid; grid-template-columns: repeat(7, 92px); gap: 14px 12px; margin-top: 30px; }
+  .shelf img { width: 92px; height: 135px; object-fit: cover; display: block; box-shadow: 3px 5px 12px rgba(0,0,0,.22); border: 1px solid #e5e7eb; }
+  .tossy { display: flex; gap: 40px; align-items: center; }
+  .tossy .table { flex: 1; }
+  .tossy .table .k { width: 190px; }
+  .tossy img { width: 330px; flex: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<section class="slide center cover">
+  <div class="kicker">出版企画書勉強会 特別セミナー</div>
+  <h1>ゼロから始める<br><span class="accent">バズるショート動画</span>の作り方</h1>
+  <div class="lead">準備・撮影・編集の基本と「撮影の鉄則7か条」</div>
+  <div class="badge">2026年12月17日（木）13:00〜15:00</div>
+  <div class="name">講師　加藤里美さん　／　進行　岡崎かつひろ</div>
+</section>
+
+<section class="slide intro">
+  <img src="img/okazaki.jpg" alt="岡崎かつひろ" style="object-position:center 22%">
+  <div>
+    <div class="who">今日の進行</div>
+    <div class="nm">岡崎かつひろ</div>
+    <div class="role">ビジネス書作家<br>出版企画書勉強会 主宰</div>
+    <div class="shelf"><img src="img/books/book01.jpg" alt=""><img src="img/books/book02.jpg" alt=""><img src="img/books/book03.jpg" alt=""><img src="img/books/book04.jpg" alt=""><img src="img/books/book05.jpg" alt=""><img src="img/books/book06.jpg" alt=""><img src="img/books/book07.jpg" alt=""><img src="img/books/book08.jpg" alt=""><img src="img/books/book09.jpg" alt=""><img src="img/books/book10.jpg" alt=""><img src="img/books/book11.jpg" alt=""><img src="img/books/book12.jpg" alt=""><img src="img/books/book13.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">はじめに、チャットの練習をしましょう</div>
+  <h2>今日は、<span class="accent">チャット</span>で一緒に盛り上げてください</h2>
+  <ul class="pts">
+    <li>まずは、あいさつを<small>「こんにちは」「〇〇から参加しています」</small></li>
+    <li>感想も、質問も、思いついたらすぐに<small>話の途中でも大丈夫です</small></li>
+    <li>いいなと思ったら、拍手や 👍 も</li>
+  </ul>
+</section>
+
+<section class="slide center impact">
+  <div class="kicker">チャットに書いてください</div>
+  <h2>あなたが<br><span class="accent">SNSを伸ばしたい理由</span>は？</h2>
+  <div class="lead">ひと言で大丈夫です</div>
+</section>
+
+<section class="slide center impact">
+  <h2>何をするにも<br><span class="accent">SNSは大事</span>ですよね</h2>
+  <div class="lead">本を出すにも、お店や仕事を知ってもらうにも</div>
+</section>
+
+<section class="slide center impact">
+  <div class="kicker">今日の主催は「出版企画書勉強会」</div>
+  <h2>出版したい人<span class="accent">だけ</span>の<br>場所ではありません</h2>
+</section>
+
+<section class="slide center impact">
+  <h2>ビジネスをがんばる人に<br>必要なことを、<span class="accent">ぜんぶ詰め込みました</span></h2>
+  <div class="lead">今日のショート動画の会も、そのひとつです</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">今日の流れ</div>
+  <h2>13:00〜15:00 の<span class="accent">2時間</span></h2>
+  <div class="table flow">
+    <div class="row"><div class="k">1</div><div class="v">講師のご紹介</div></div>
+    <div class="row"><div class="k">2</div><div class="v">本編　準備・撮影・編集（加藤里美さん）</div></div>
+    <div class="row"><div class="k">3</div><div class="v">加藤さんからのお知らせ</div></div>
+    <div class="row"><div class="k">4</div><div class="v">出版企画書勉強会のご案内（岡崎）</div></div>
+  </div>
+</section>
+
+<section class="slide intro">
+  <img src="img/kato.jpg" alt="加藤里美さん">
+  <div>
+    <div class="who">今日の講師</div>
+    <div class="nm">加藤 里美<span style="font-size:56px">さん</span></div>
+    <div class="role">垢抜けリール講師<br>ショート動画プロデューサー</div>
+    <div class="role sub2">自己肯定感アカデミー 本部講師（3年半）</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">加藤さんのリール</div>
+  <h2>新しいアカウントで、<span class="accent">半年ほど</span>のうちに</h2>
+  <div class="three">
+    <div class="item"><div class="num">1万回超え</div><div class="t">10本以上</div></div>
+    <div class="item"><div class="num">いちばん伸びた動画</div><div class="t">11.8万回</div></div>
+    <div class="item"><div class="num">教えた受講生も</div><div class="t">16万回</div></div>
+  </div>
+  <div class="note-line">それまでの自己流のころは、再生3桁〜2,000回ほどでした</div>
+</section>
+
+<section class="slide center divider">
+  <div class="no">本編</div>
+  <h2>加藤里美さん</h2>
+</section>
+
+<section class="slide center impact">
+  <h2 style="font-size:84px">加藤さん<br><span class="accent">ありがとうございました</span></h2>
+  <div class="lead">今日の感想を、チャットにひと言どうぞ</div>
+</section>
+
+<section class="slide intro">
+  <img src="img/kato.jpg" alt="加藤里美さん">
+  <div>
+    <div class="who">お知らせ</div>
+    <div class="nm" style="font-size:80px">加藤さんから<br>ご案内があります</div>
+    <div class="role sub2">加藤里美さん（垢抜けリール講師）</div>
+  </div>
+</section>
+
+<section class="slide center impact">
+  <div class="kicker">最初にお聞きしました</div>
+  <h2>あなたが<span class="accent">SNSを伸ばしたい理由</span><br>その先まで、一緒に</h2>
+</section>
+
+<section class="slide">
+  <div class="kicker">会員になると</div>
+  <h2>出版しない人にも、<span class="accent">使えること</span></h2>
+  <div class="grid6">
+    <div class="c"><b>SNS部</b><span>今日のような、SNS・動画の回</span></div>
+    <div class="c"><b>岡崎のグループコンサル</b><span>月1回・発信や売り方を直接相談</span></div>
+    <div class="c"><b>マーケティング部</b><span>お客さんが集まる流れを学ぶ</span></div>
+    <div class="c"><b>セールス勉強会</b><span>月2回・「伝え方」を練習する</span></div>
+    <div class="c"><b>一般向けセミナーも0円</b><span>編集者を招く回なども、申込なしで</span></div>
+    <div class="c"><b>アーカイブ見放題</b><span>入会したその日から、過去の回も</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">そして、本を出したくなったら</div>
+  <h2>出版の準備も、<span class="accent">そのまま</span>始められます</h2>
+  <ul class="pts tight">
+    <li>毎月、現役の編集者を招く勉強会<small>1月からは「編集者のホンネ」として開催します</small></li>
+    <li>企画書へのフィードバック</li>
+    <li>入会特典の動画3本と、企画書のフォーマット</li>
+    <li>ゲストの編集者に、企画書を出せる</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">SNS部の次の回</div>
+  <h2>入っておくと、<span class="accent">次の回もお得</span>です！</h2>
+  <div class="tossy">
+  <div class="table">
+    <div class="row"><div class="k">日時</div><div class="v">2027年1月16日（土）20:00〜22:00</div></div>
+    <div class="row"><div class="k">ゲスト</div><div class="v">とっしーさん（SNS総フォロワー68万人）</div></div>
+    <div class="row"><div class="k">会員は</div><div class="v"><span class="accent">0円</span>・申込なしで参加できます</div></div>
+  </div>
+  <img src="img/tossy.png" alt="とっしーさん">
+  </div>
+  <div class="note-line">オンラインサロン「発信力の学校」を主宰する、とっしーさんの講義です</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">今日、参加してくださった方へ</div>
+  <h2>まずは<span class="accent">3か月、無料</span>で</h2>
+  <div class="withqr">
+    <ul class="pts">
+      <li>最初の3か月は、<span class="accent">0円</span></li>
+      <li>そのあとも、月3,850円（税込）</li>
+      <li>入会すると、<span class="accent">今日の録画</span>も見られます</li>
+      <li>会員サイトから、いつでもご自身で解約できます</li>
+    </ul>
+    <figure><img src="qr/benkyokai.png" alt="出版企画書勉強会のQRコード"><figcaption>出版企画書勉強会</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide center cover">
+  <h1 style="font-size:92px">無料の<span class="accent">3か月</span>だけでも<br>入ってみてください</h1>
+  <div class="endqr">
+    <img src="qr/benkyokai.png" alt="出版企画書勉強会のQRコード">
+    <div><div class="eq1">出版企画書勉強会</div><div class="eq2">okazaki-media.com/lp/fXn9l6rR</div></div>
+  </div>
+  <div class="name">URLは、このあとチャットにも貼ります</div>
+</section>
+
+<section class="slide center impact">
+  <h2 style="font-size:84px">本日は<br><span class="accent">ありがとうございました</span></h2>
+  <div class="recs">
+    <div><b>録画つき（9,900円）の方</b>あす12月18日中に、メールでお届けします</div>
+    <div><b>勉強会の会員の方</b>会員サイトのアーカイブでご覧いただけます</div>
+  </div>
+  <div class="name">講師　加藤里美さん　／　進行　岡崎かつひろ</div>
+</section>
+
+</div>
+<div class="hint">→ / スペース / クリック：次へ　← ：戻る　F：全画面　P：PDF</div>
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  slides.forEach((s, i) => s.dataset.no = (i + 1) + ' / ' + slides.length);
+  let cur = 0, step = 0;
+  const frags = s => [];  // 順に出す動きはなし
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    frags(slides[cur]).forEach((f, i) => f.classList.toggle('on', i < step));
+    history.replaceState(null, '', '#' + (cur + 1) + '.' + step);
+  }
+  function next() {
+    const n = frags(slides[cur]).length;
+    if (step < n) step++;
+    else if (cur < slides.length - 1) { cur++; step = 0; }
+    render();
+  }
+  function prev() {
+    if (step > 0) step--;
+    else if (cur > 0) { cur--; step = frags(slides[cur]).length; }
+    render();
+  }
+  function fit() {
+    const st = document.getElementById('stage');
+    const k = Math.min(innerWidth / 1600, innerHeight / 900);
+    st.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  }
+  const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+  if (m) { cur = Math.min(slides.length - 1, Math.max(0, +m[1] - 1)); step = +(m[2] || 0); }
+  addEventListener('resize', fit); fit(); render();
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'p' || e.key === 'P') { print(); }
+  });
+  addEventListener('click', next);
+
+  // 開いたままのタブを自動で最新にする（ファイルが書き換わったら、今のページのまま読み直す）
+  if (location.protocol.startsWith('http')) {
+    let last = null;
+    setInterval(() => {
+      fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => {
+        if (last !== null && t !== last) location.reload();
+        last = t;
+      }).catch(() => {});
+    }, 1200);
+  }
+})();
+</script>
+</body>
+</html>
