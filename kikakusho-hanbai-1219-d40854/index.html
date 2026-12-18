@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>販売戦略会議 第3回 ｜ 2026.12.19</title>
+<style>
+  :root{
+    --bg:#FBF6EE; --ink:#2B2420; --sub:#6B5E54;
+    --orange:#F26419; --gold:#E5A100; --green:#2A9D8F;
+    --line:#E6DCCB; --dark:#241C17; --cream:#FBF6EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{background:#0e0b09;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif;
+    color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased;}
+
+  #stage{position:absolute; top:50%; left:50%; width:1280px; height:720px;
+    transform:translate(-50%,-50%) scale(var(--scale,1)); transform-origin:center center;}
+
+  /* 本文スライドは上揃え固定。中央寄せは全面スライドだけ */
+  .slide{position:absolute; inset:0; display:none; flex-direction:column;
+    justify-content:flex-start; padding:72px 84px 84px;
+    background:var(--bg); color:var(--ink); font-size:30px;}
+  .slide.active{display:flex;}
+  .slide.dark{background:var(--dark);color:var(--cream);}
+  .slide.dark .sub{color:#C9BBAD;}
+  .slide.dark .kicker{color:var(--gold);}
+  .slide.center{align-items:center;text-align:center;justify-content:center;padding-top:72px;}
+
+  .kicker{font-size:1.0em; letter-spacing:.18em; font-weight:700; color:var(--orange);
+    margin-bottom:14px; white-space:nowrap;}
+  h1{font-size:2.05em; line-height:1.34;}
+  h2{font-size:1.5em; line-height:1.4; margin:0 0 18px; letter-spacing:.01em;}
+  h2 .hl{color:var(--orange);}
+  .slide.dark h2 .hl{color:var(--gold);}
+  p{font-size:1.24em; line-height:1.66;}
+  .slide.dark p{color:#EAE0D2;}
+  .sub{font-size:1.0em; color:var(--sub); line-height:1.6;}
+  .nowrap{white-space:nowrap;}
+  .big{font-size:1.7em; font-weight:800; line-height:1.44;}
+  .huge{font-size:2.3em; font-weight:900; line-height:1.3;}
+  .orange{color:var(--orange);} .gold{color:var(--gold);}
+  .slide.dark p.gold{color:var(--gold);} .slide p.orange{color:var(--orange);}
+  strong{color:var(--orange);} .slide.dark strong{color:var(--gold);}
+  .bar{width:68px;height:8px;border-radius:4px;background:var(--orange);margin:0 0 22px;}
+  .slide.dark .bar{background:var(--gold);}
+
+  ul.clean{list-style:none;margin-top:4px;}
+  ul.clean li{font-size:1.2em; line-height:1.5; margin:11px 0; padding-left:38px; position:relative;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;
+    border-radius:50%;background:var(--orange);}
+  .slide.dark ul.clean li::before{background:var(--gold);}
+  ul.clean li .s{display:block;font-size:.72em;color:var(--sub);margin-top:4px;line-height:1.55;}
+  .slide.dark ul.clean li .s{color:#B7A992;}
+
+  .quote{border-left:9px solid var(--gold); padding:6px 0 6px 28px; margin:8px 0;
+    font-size:1.45em; line-height:1.55; font-weight:700;}
+
+  .three{display:flex;gap:24px;margin-top:14px;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .three .item{flex:1;background:#FFF3E2;border:2px solid var(--orange);border-radius:18px;
+    padding:18px 16px;text-align:center;}
+  .slide.dark .three .item{background:rgba(255,255,255,.06);border-color:rgba(229,161,0,.5);}
+  .three .n{font-size:1.9em;font-weight:900;color:var(--orange);line-height:1;}
+  .slide.dark .three .n{color:var(--gold);}
+  .three .lab{margin-top:12px;font-size:1.05em;font-weight:800;line-height:1.45;}
+  .three .s{margin-top:10px;font-size:.8em;color:var(--sub);line-height:1.55;}
+  .slide.dark .three .s{color:#B7A992;}
+
+  .five{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;width:100%;max-width:1080px;
+    margin-left:auto;margin-right:auto;}
+  .five .item{flex:0 0 calc(33.333% - 11px);background:#FFF3E2;border:2px solid var(--orange);
+    border-radius:16px;padding:15px 14px;text-align:center;}
+  .five .lab{font-size:1.0em;font-weight:800;line-height:1.4;}
+  .five .s{margin-top:7px;font-size:.76em;color:var(--sub);line-height:1.5;}
+
+  .four{display:flex;gap:14px;margin-top:14px;width:100%;max-width:1080px;
+    margin-left:auto;margin-right:auto;}
+  .four .item{flex:1;background:#FFF3E2;border:2px solid var(--orange);
+    border-radius:16px;padding:16px 12px;text-align:center;}
+  .slide.dark .four .item{background:rgba(255,255,255,.06);border-color:rgba(229,161,0,.5);}
+  .four .lab{font-size:.98em;font-weight:800;line-height:1.4;}
+  .four .s{margin-top:8px;font-size:.74em;color:var(--sub);line-height:1.5;}
+  .slide.dark .four .s{color:#B7A992;}
+
+  .ba{display:flex;gap:24px;margin-top:14px;align-items:stretch;width:100%;max-width:1060px;margin-left:auto;margin-right:auto;}
+  .pdflist{display:flex;flex-direction:column;gap:8px;margin-top:0;}
+  .pdflist a{display:flex;align-items:center;gap:20px;padding:8px 22px;border:2px solid var(--line);
+    border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:.9em;line-height:1.3;}
+  .pdflist a:hover{border-color:var(--orange);background:#FFF4EA;}
+  .pdflist .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;
+    font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .pdflist .nm{flex:0 0 210px;font-weight:800;white-space:nowrap;}
+  .pdflist .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pdflist .op{flex:0 0 auto;color:var(--orange);font-weight:800;white-space:nowrap;}
+  .card{flex:1;border-radius:16px;padding:22px 24px;line-height:1.5;}
+  .card .lab{font-size:.9em;font-weight:800;letter-spacing:.08em;margin-bottom:10px;white-space:nowrap;}
+  .card.before{background:#F0E7D8;border:2px solid var(--line);}
+  .card.before .lab{color:var(--sub);}
+  .card.after{background:#FFF3E2;border:3px solid var(--orange);}
+  .card.after .lab{color:var(--orange);}
+  .card p{font-size:1.02em;}
+  .slide.dark .card p{color:var(--ink);}
+  .slide.dark .card strong{color:#C4470E;}
+  .slide.dark .card p span{color:var(--sub);}
+  .arrow{align-self:center;font-size:2em;color:var(--orange);font-weight:900;}
+
+  .tag{align-self:flex-start;display:inline-block;background:var(--orange);color:#fff;font-size:.9em;font-weight:800;
+    padding:6px 18px;border-radius:22px;letter-spacing:.08em;margin-bottom:18px;white-space:nowrap;}
+  .slide.dark .tag{background:var(--gold);color:#241C17;}
+
+  .split{display:flex; gap:48px; align-items:center; margin-top:10px;}
+  .split .txt{flex:1; min-width:0;}
+  .split .media img{height:306px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);}
+
+  .box{margin-top:14px;background:#FFF3E2;border:3px solid var(--orange);border-radius:18px;
+    padding:18px 28px;max-width:1060px;}
+  .slide.dark .box{background:rgba(229,161,0,.14);border-color:var(--gold);}
+  .box .bt{font-size:1.2em;font-weight:900;color:var(--orange);margin-bottom:10px;}
+  .slide.dark .box .bt{color:var(--gold);}
+  .box p{font-size:1.05em;}
+
+  /* 表紙＋4つのお願い */
+  .slide.opening-slide{justify-content:center;}
+  .opening{display:flex;gap:52px;align-items:center;width:100%;}
+  .opening .ttl{flex:0 0 auto;}
+  .opening .ttl h1{font-size:1.9em;line-height:1.3;}
+  .opening .ttl .huge{font-size:1.9em;}
+  .opening .asks{flex:1;min-width:0;background:#FFF8EE;color:var(--ink);
+    border:3px solid var(--gold);border-radius:22px;padding:24px 30px;}
+  .opening .asks .at{font-size:1.02em;font-weight:900;color:#C4470E;margin-bottom:13px;}
+  .opening .asks ol{list-style:none;counter-reset:n;}
+  .opening .asks li{counter-increment:n;position:relative;padding-left:2.4em;margin-bottom:10px;
+    font-size:.93em;font-weight:700;line-height:1.5;color:var(--ink);}
+  .opening .asks li:last-child{margin-bottom:0;}
+  .opening .asks li::before{content:counter(n);position:absolute;left:0;top:.02em;
+    width:1.65em;height:1.65em;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:.78em;font-weight:900;}
+  .opening .asks li span{display:block;font-size:.76em;font-weight:500;color:var(--sub);margin-top:3px;line-height:1.5;}
+  .opening .asks .an{margin-top:14px;padding-top:12px;border-top:2px dashed #EBD8B4;
+    font-size:.84em;font-weight:700;color:#C4470E;}
+
+  .qrwrap{display:flex;gap:44px;align-items:center;margin-top:8px;}
+  .qrwrap .qr{width:270px;height:270px;border:8px solid #fff;border-radius:14px;
+    box-shadow:0 14px 32px rgba(0,0,0,.18);background:#fff;}
+  .qrwrap .qrtxt{flex:1;min-width:0;}
+  .qrwrap .url{font-size:1.02em;font-weight:800;color:#C4470E;word-break:break-all;
+    background:#FFF3E2;border:2px solid var(--orange);border-radius:12px;padding:12px 16px;}
+  .qrwrap ul.clean li{font-size:1.06em;margin:12px 0;}
+
+  .steps{display:flex;gap:18px;margin-top:22px;align-items:stretch;}
+  .steps .st{flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center;}
+  .steps .st .sn{display:inline-block;background:var(--orange);color:#fff;font-size:.8em;font-weight:900;
+    padding:4px 14px;border-radius:20px;margin-bottom:12px;white-space:nowrap;}
+  .steps .st .sd{font-size:.95em;font-weight:700;line-height:1.5;}
+  .steps .arw{align-self:center;font-size:1.6em;color:var(--orange);font-weight:900;}
+
+  .foot{position:absolute;bottom:24px;left:84px;right:84px;display:flex;justify-content:space-between;
+    align-items:center;font-size:.68em;color:var(--sub);letter-spacing:.05em;}
+  .slide.dark .foot{color:#9c8f7d;}
+  .progress{position:absolute;bottom:0;left:0;height:6px;background:var(--orange);transition:width .25s;}
+
+  .fragment{opacity:0;transition:opacity .35s ease, transform .35s ease;transform:translateY(8px);}
+  .fragment.show{opacity:1;transform:none;}
+
+  #hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#8a8175;font-size:12px;
+    background:rgba(0,0,0,.35);padding:6px 14px;border-radius:20px;z-index:50;transition:opacity .4s;}
+  #counter{position:fixed;top:14px;right:18px;color:#9a8f7e;font-size:13px;z-index:50;}
+
+  /* BGM操作バー：マウスを止めると消える。画面共有しても目立たない */
+  #bgmbar{position:fixed;left:18px;bottom:16px;z-index:60;display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,.95);border:2px solid #E6DCCB;border-radius:999px;padding:8px 16px;
+    box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .35s;}
+  body.showui #bgmbar{opacity:1;pointer-events:auto;}
+  #bgmbar > *{flex:none;}
+  #bgmbar button{font:inherit;font-family:inherit;font-size:14px;font-weight:800;border:0;border-radius:999px;
+    background:#F26419;color:#fff;padding:8px 18px;cursor:pointer;}
+  #bgmbar button.off{background:#C9B79E;}
+  #bgmbar label{font-size:12px;font-weight:700;color:#6B5E54;}
+  #bgmbar input[type=range]{width:130px;accent-color:#F26419;}
+  #bgmbar .vnum{font-size:12px;font-weight:800;color:#C4470E;width:3.2em;text-align:right;}
+  #bgmbar select{font:inherit;font-size:13px;font-weight:700;border:2px solid #E6DCCB;border-radius:8px;padding:3px 6px;}
+
+  @media print{
+    @page{size:1280px 720px;margin:0;}
+    body{background:#fff;overflow:visible;}
+    #stage{position:static;transform:none;width:1280px;height:auto;}
+    .slide{position:relative;display:flex !important;page-break-after:always;height:720px;}
+    .fragment{opacity:1 !important;transform:none !important;}
+    #hint,#counter,.progress{display:none;}
+  }
+
+  /* ===== 待機スライド（オンライン用・1枚目） ===== */
+  .wait{display:flex;gap:46px;align-items:center;width:100%;}
+  .wait .left{flex:0 0 452px;}
+  .wait .left .wt{font-size:1.9em;font-weight:900;line-height:1.3;}
+  .wait .left .wd{margin-top:18px;font-size:1.0em;font-weight:800;color:var(--gold);line-height:1.6;}
+  .wait .left .wn{margin-top:16px;font-size:.82em;color:#C9BBAD;line-height:1.65;}
+  .wait .right{flex:1;min-width:0;background:#FFF8EE;color:var(--ink);
+    border:3px solid var(--gold);border-radius:22px;padding:22px 28px;}
+  .wait .right .at{font-size:1.0em;font-weight:900;color:#C4470E;margin-bottom:12px;}
+  .wait .right ol{list-style:none;counter-reset:n;}
+  .wait .right li{counter-increment:n;position:relative;padding-left:2.4em;margin-bottom:9px;
+    font-size:.9em;font-weight:700;line-height:1.5;color:var(--ink);}
+  .wait .right li:last-child{margin-bottom:0;}
+  .wait .right li::before{content:counter(n);position:absolute;left:0;top:.02em;
+    width:1.65em;height:1.65em;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:.76em;font-weight:900;}
+  .wait .right li span{display:block;font-size:.76em;font-weight:500;color:var(--sub);margin-top:3px;line-height:1.5;}
+  .wait .right .an{margin-top:13px;padding-top:11px;border-top:2px dashed #EBD8B4;
+    font-size:.82em;font-weight:700;color:#C4470E;}
+
+  /* 待機スライドの中のBGMパネル */
+  .bgmpanel{margin-top:22px;background:rgba(255,255,255,.07);border:2px solid rgba(229,161,0,.55);
+    border-radius:16px;padding:14px 18px;}
+  .bgmpanel .bl{font-size:.8em;font-weight:900;color:var(--gold);letter-spacing:.08em;margin-bottom:10px;}
+  .bgmpanel .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .bgmpanel button{font:inherit;font-size:.72em;font-weight:800;border:0;border-radius:999px;
+    background:var(--orange);color:#fff;padding:7px 16px;cursor:pointer;white-space:nowrap;}
+  .bgmpanel button.pick{background:rgba(255,255,255,.14);color:#F4E7D4;border:2px solid rgba(229,161,0,.5);}
+  .bgmpanel button.pick.on{background:var(--gold);color:#241C17;border-color:var(--gold);}
+  .bgmpanel .row2{margin-top:11px;display:flex;align-items:center;gap:9px;}
+  .bgmpanel input[type=range]{width:150px;accent-color:var(--gold);}
+  .bgmpanel .vnum{font-size:.72em;font-weight:900;color:var(--gold);width:3.4em;text-align:right;}
+  .bgmpanel .vb{font:inherit;font-size:.72em;font-weight:900;border:2px solid rgba(229,161,0,.5);
+    border-radius:8px;background:rgba(255,255,255,.1);color:#F4E7D4;width:2em;cursor:pointer;}
+  .credit{position:absolute;bottom:14px;left:84px;right:84px;font-size:.56em;color:#8d8172;letter-spacing:.04em;line-height:1.5;}
+
+  /* 5つの気づき */
+  .pts{display:flex;flex-direction:column;gap:11px;margin-top:10px;width:100%;max-width:1070px;}
+  .pts .pt{display:flex;gap:16px;align-items:flex-start;background:#FFF3E2;
+    border:2px solid var(--orange);border-radius:14px;padding:13px 20px;}
+  .slide.dark .pts .pt{background:rgba(229,161,0,.12);border-color:rgba(229,161,0,.55);}
+  .pts .pn{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.0em;font-weight:900;margin-top:.1em;}
+  .slide.dark .pts .pn{background:var(--gold);color:#241C17;}
+  .pts .px{flex:1;min-width:0;font-size:1.02em;font-weight:800;line-height:1.45;}
+  .pts .px span{display:block;font-size:.78em;font-weight:500;color:var(--sub);margin-top:4px;line-height:1.55;}
+  .slide.dark .pts .px span{color:#B7A992;}
+
+
+  /* 第5回で足したもの */
+  .shot{border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);display:block;}
+  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px;width:100%;max-width:1100px;}
+  .grid6 .item{background:#FFF3E2;border:2px solid var(--orange);border-radius:16px;padding:12px 16px;}
+  .grid6 .n{display:inline-block;background:var(--orange);color:#fff;font-size:.66em;font-weight:900;border-radius:20px;padding:2px 12px;margin-bottom:6px;}
+  .grid6 .lab{white-space:nowrap;font-size:.92em;font-weight:800;line-height:1.4;}
+  .grid6 .s{margin-top:6px;font-size:.72em;color:var(--sub);line-height:1.5;}
+  .covers{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:14px;width:100%;}
+  .covers img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35);}
+  .covers img.pick{outline:5px solid var(--gold);outline-offset:2px;}
+  .tbl{border-collapse:collapse;margin-top:10px;width:100%;max-width:1000px;}
+  .tbl th,.tbl td{border-bottom:2px solid var(--line);padding:11px 10px;text-align:left;font-size:.92em;line-height:1.45;}
+  .tbl th{width:280px;color:var(--sub);font-weight:700;white-space:nowrap;}
+  .tbl td{font-weight:800;}
+  .qrph{width:270px;height:270px;border:4px dashed var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;
+    text-align:center;font-size:.8em;font-weight:800;color:var(--orange);background:#FFF3E2;line-height:1.5;}
+  .minibooks{display:flex;gap:12px;align-items:flex-end;margin-top:14px;}
+  .minibooks img{height:120px;width:auto;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.35);}
+
+  /* 第8回で足したもの */
+  .gsplit{display:flex;gap:46px;align-items:flex-start;margin-top:6px;}
+  .gsplit .gimg{flex:0 0 auto;}
+  .gsplit .gimg img{height:420px;width:auto;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:block;}
+  .gsplit .gtxt{flex:1;min-width:0;}
+  .shelf{display:flex;gap:34px;justify-content:center;align-items:flex-end;margin-top:20px;width:100%;}
+  .shelf .bk{flex:0 0 232px;text-align:center;}
+  .shelf .bk img{height:236px;width:auto;max-width:200px;border-radius:4px;box-shadow:0 10px 22px rgba(0,0,0,.3);display:block;margin:0 auto;}
+  .shelf .bt2{white-space:nowrap;margin-top:14px;font-size:.66em;font-weight:800;line-height:1.45;}
+  .shelf .bn{margin-top:6px;font-size:.9em;font-weight:900;color:var(--orange);white-space:nowrap;}
+  .shelf .bp{font-size:.56em;color:var(--sub);margin-top:2px;white-space:nowrap;}
+  .card .ttl2{font-size:1.18em;font-weight:900;line-height:1.5;}
+  .card .when{font-size:.74em;color:var(--sub);margin-top:10px;}
+  .qr2{display:flex;gap:40px;margin-top:10px;width:100%;max-width:1080px;margin-left:auto;margin-right:auto;}
+  .qr2 .q{flex:1;display:flex;gap:22px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;}
+  .qr2 .q img{width:200px;height:200px;flex:0 0 auto;}
+  .qr2 .q .sn{display:inline-block;background:var(--orange);color:#fff;font-size:.72em;font-weight:900;padding:4px 14px;border-radius:20px;margin-bottom:10px;white-space:nowrap;}
+  .qr2 .q .qt{font-size:1.02em;font-weight:900;line-height:1.45;}
+  .qr2 .q .qs{font-size:.68em;color:var(--sub);margin-top:8px;line-height:1.55;}
+  .pts.one .px span{display:inline;margin-left:.8em;margin-top:0;}
+  .pts.one .pt{align-items:center;padding:11px 20px;}
+  .pts.one .pn{margin-top:0;}
+  .eq{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:40px;width:100%;}
+  .eq .ebox{background:#FFF3E2;border:3px solid var(--orange);border-radius:18px;padding:26px 34px;font-size:1.5em;font-weight:900;white-space:nowrap;}
+  .eq .ebox.hl2{background:var(--orange);color:#fff;}
+  .eq .eop{font-size:1.8em;font-weight:900;color:var(--orange);}
+  .slide.dark h1 .hl{color:var(--gold);}
+  .notes{margin-top:18px;width:100%;max-width:1080px;margin-left:auto;margin-right:auto;font-size:.82em;line-height:1.6;}
+  .tbl.tight th,.tbl.tight td{padding-top:3px;padding-bottom:3px;}
+  .pdflist a{padding-top:6px;padding-bottom:6px;}
+
+  /* 販売戦略会議 第3回で足したもの */
+  .tl{position:relative;height:215px;margin:26px auto 6px;width:100%;max-width:1060px;}
+  .tl-line{position:absolute;left:4%;right:4%;top:28px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--line),var(--orange));}
+  .tl-pt{position:absolute;top:0;transform:translateX(-10%);text-align:left;}
+  .tl-pt .dot{width:64px;height:64px;border-radius:50%;background:#fff;border:6px solid var(--orange);}
+  .tl-pt .dot.hot{background:var(--orange);}
+  .tl-pt .d{margin-top:14px;font-size:1.25em;font-weight:900;color:var(--orange);white-space:nowrap;}
+  .tl-pt .w{margin-top:6px;font-size:.92em;font-weight:700;line-height:1.45;white-space:nowrap;}
+  .steps .st.hot{border:3px solid var(--orange);background:#FFF3E2;}
+  .ws{display:flex;flex-direction:column;gap:9px;margin-top:8px;width:100%;max-width:1080px;}
+  .ws .wi{display:flex;align-items:center;gap:18px;background:#fff;border:2px dashed var(--orange);border-radius:14px;
+    padding:9px 22px;font-size:.98em;font-weight:800;line-height:1.4;}
+  .ws .wn{flex:0 0 auto;width:1.8em;height:1.8em;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;}
+  .slide.dark .tag{background:var(--gold);color:#241C17;}
+  #bgmFade{background:rgba(255,255,255,.14)!important;color:#F4E7D4!important;border:2px solid rgba(229,161,0,.5)!important;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 待機スライド -->
+<section class="slide dark wait-slide" style="justify-content:center">
+  <div class="wait">
+    <div class="left">
+      <div class="wt">販売戦略会議</div>
+      <div class="wd">第3回<br><span class="nowrap">2026年12月19日（土）7:00〜8:00</span></div>
+      <div class="wn">出版企画書勉強会<br>そろそろ始まります。音と画面の確認をどうぞ。</div>
+    </div>
+    <div class="right">
+      <div class="at">はじめに、4つのお願い</div>
+      <ol>
+        <li>できれば、カメラをONに<span>顔が見えると、場があたたまります</span></li>
+        <li><span class="nowrap">表示名を、お名前に変えてください</span><span>参加者一覧 › ご自分の名前 › 詳細 › 名前の変更</span></li>
+        <li><span class="nowrap">顔出しが難しい方は、お名前の前に 👂 を</span><span>「聞いています」の合図です。聞き役での参加も大歓迎です</span></li>
+        <li>リアクションは大きめに<span>拍手も 👍 も、どんどんお願いします</span></li>
+      </ol>
+      <div class="an">ここは学ぶ場であり、つながる場でもあります。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 表紙 -->
+<section class="slide dark center">
+  <div class="kicker">出版企画書勉強会　販売戦略会議 第3回</div>
+  <h1>本は、<span class="hl">発売の前に</span><br>売れ方が決まる</h1>
+  <p class="sub" style="margin-top:24px;font-size:1.1em">2026年12月19日（土）7:00〜8:00</p>
+</section>
+
+<!-- 03 今朝の流れ -->
+<section class="slide">
+  <div class="kicker">今朝の流れ</div>
+  <h2>1時間で、3つやります</h2>
+  <ul class="clean">
+    <li>大事なことを、2つだけお話しします<span class="s">発売後の2か月／Amazon予約は2週間以上前</span></li>
+    <li>ワーク：発売前の出版記念講演会を組む<span class="s">Amazonランキングを取りにいく日を決める</span></li>
+    <li>ワーク：Amazonへ誘導するときの特典を考える<span class="s">「今、予約する理由」をつくる</span></li>
+  </ul>
+  <p class="sub" style="margin-top:18px">まだ本が決まっていない方も、「自分が出すとき」で考えてみてください。</p>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 04 問い -->
+<section class="slide dark center">
+  <div class="kicker">最初に</div>
+  <h1>本が売れるかどうか、<br><span class="hl">いつ決まる</span>と思いますか？</h1>
+</section>
+
+<!-- 05 大事なこと① -->
+<section class="slide">
+  <div class="tag">大事なこと ①</div>
+  <h2>勝負は、発売してからの<span class="hl">2か月間</span></h2>
+  <ul class="clean">
+    <li>書店では、<strong>2週間</strong>動かないと棚から外される<span class="s">早いと1週間。新刊のうちなら、書店は送料をかけずに返せるからです</span></li>
+    <li>でも、2週間だけがんばるのも見抜かれる<span class="s">「どうせ身内が買っただけ」と思われて、外されることがある</span></li>
+    <li>だから、<strong>2か月</strong>売れ続ける仕組みをつくる<span class="s">毎日何十冊はいらない。週に1〜2冊売れていれば「動いている本」になる</span></li>
+  </ul>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 06 2週間と2か月 -->
+<section class="slide">
+  <div class="kicker">発売してから</div>
+  <h2>2週間で<span class="hl">残るか</span>、2か月で<span class="hl">定着するか</span></h2>
+  <div class="tl">
+    <div class="tl-line"></div>
+    <div class="tl-pt" style="left:4%"><div class="dot"></div><div class="d">発売日</div><div class="w">書店へ誘導する</div></div>
+    <div class="tl-pt" style="left:36%"><div class="dot"></div><div class="d">2週間</div><div class="w">動かないと<br>撤去される</div></div>
+    <div class="tl-pt" style="left:76%"><div class="dot hot"></div><div class="d">2か月</div><div class="w">売れ続けると<br>長く置かれる</div></div>
+  </div>
+  <div class="box"><p>発売してからは、<strong>Amazonより書店</strong>。書店で見かけて買う人が増えるほど、知らない読者に広がります。</p></div>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 07 大事なこと② -->
+<section class="slide">
+  <div class="tag">大事なこと ②</div>
+  <h2>Amazon予約は、<span class="hl">発売予定日の2週間以上前</span>に</h2>
+  <ul class="clean">
+    <li>Amazonが仕入れる数を決めるのは、<strong>発売の2〜3週間前</strong><span class="s">その時点の予約が多いほど、たくさん仕入れてくれる</span></li>
+    <li>発売日に合わせてがんばると、在庫が足りない<span class="s">入荷が10〜30冊だと、すぐ「1か月待ち」に。せっかく来た人が買えない</span></li>
+    <li>Amazonの仕入れは、返品がほとんどない<span class="s">出版社にとっても、いちばんうれしい売れ方です</span></li>
+  </ul>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 08 人数 -->
+<section class="slide dark center">
+  <div class="kicker">ランキングが数えているのは</div>
+  <h1>冊数ではなく、<span class="hl">人数</span></h1>
+  <p class="sub" style="margin-top:24px;font-size:1.15em">1人が100冊買っても「1人」です。<br>1人の爆買いより、たくさんの人に1冊ずつ。</p>
+</section>
+
+<!-- 09 全体の流れ -->
+<section class="slide">
+  <div class="kicker">発売までの流れ</div>
+  <h2>動く時期は、<span class="hl">逆算</span>で決まる</h2>
+  <div class="steps">
+    <div class="st"><div class="sn">2か月前ごろ</div><div class="sd">Amazonに<br>登録される<br><span class="sub" style="font-size:.8em">書影が出てから<br>予約を集める</span></div></div>
+    <div class="arw">›</div>
+    <div class="st"><div class="sn">予約を集める</div><div class="sd">出版記念<br>講演会<br><span class="sub" style="font-size:.8em">ランキングを<br>取りにいく</span></div></div>
+    <div class="arw">›</div>
+    <div class="st hot"><div class="sn">2週間前</div><div class="sd">ここまでに<br>予約を積む<br><span class="sub" style="font-size:.8em">書店への予約も<br>ここが締め切り</span></div></div>
+    <div class="arw">›</div>
+    <div class="st"><div class="sn">発売後2か月</div><div class="sd">書店で<br>売れ続ける<br><span class="sub" style="font-size:.8em">週に1〜2冊を<br>切らさない</span></div></div>
+  </div>
+  <p class="sub" style="margin-top:20px">逆算するには、発売予定日がいつ決まるかが出発点です。</p>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 10 ワークへ -->
+<section class="slide dark center">
+  <div class="kicker">ここから、ワークです</div>
+  <h1>発売前の<span class="hl">出版記念講演会</span>で、<br>Amazonランキングを取る</h1>
+</section>
+
+<!-- 11 講演会の組み方 -->
+<section class="slide">
+  <div class="kicker">出版記念講演会</div>
+  <h2>講演会の日を、<span class="hl">予約開始の日</span>にする</h2>
+  <ul class="clean" style="margin-top:0">
+    <li>無料・オンラインで開く<span class="s">来てもらうハードルを、いちばん低くする</span></li>
+    <li>日にちは、Amazonに書影が出たあと、<strong>2週間前より前</strong><span class="s">予約を集めるのは、書影が出てから</span></li>
+    <li>その場で「今日から予約が始まりました」と伝える<span class="s">集まった人がその場で動くので、カテゴリー1位が取りやすくなる</span></li>
+    <li>ランキングは3日間キープするつもりで<span class="s">1位と、その24時間後。時刻入りの写真2枚が、広告で使える証明になる</span></li>
+  </ul>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 12 たとえば -->
+<section class="slide">
+  <div class="kicker">たとえば</div>
+  <h2>8月1日発売なら、<span class="hl">5月から</span>動き出す</h2>
+  <table class="tbl">
+    <tr><th>5月の頭〜中ごろ</th><td>出版記念講演会の募集を始める</td></tr>
+    <tr><th>6月</th><td>Amazonに登録され、書影が出る</td></tr>
+    <tr><th>6月10日〜15日ごろ</th><td>出版記念講演会＝その場で予約開始</td></tr>
+    <tr><th>7月中ごろまで</th><td>予約を積み上げる（7月18日ごろが締め切り）</td></tr>
+    <tr><th>8月1日</th><td>発売。ここからは書店へ</td></tr>
+  </table>
+  <p class="sub" style="margin-top:16px">Amazonに登録される時期は、出版社の編集者さんに早めに確認しておきます。</p>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 13 アーカイブは個別に -->
+<section class="slide">
+  <div class="kicker">講演会のあと</div>
+  <h2>アーカイブは、<span class="hl">1人ずつ</span>送る</h2>
+  <div class="ba">
+    <div class="card before" style="flex:0 0 330px"><div class="lab">やりがち</div><p>同じ文面を、<br>まとめて一斉に送る</p><p class="sub nowrap" style="margin-top:12px">「なんで自分に宣伝が？」<br>と思われてしまう</p></div>
+    <div class="arrow">›</div>
+    <div class="card after"><div class="lab">こうする</div><p class="nowrap">「先日、出版記念の講演会をしました。<br>よければ、動画をお送りしても<br>いいですか？」</p><p class="sub" style="margin-top:12px">1人ずつ、ひと言そえて。<br>気持ちのある人が動いてくれる</p></div>
+  </div>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 14 ワーク1 -->
+<section class="slide">
+  <div class="tag">ワーク ①　8分</div>
+  <h2>あなたの<span class="hl">出版記念講演会</span>を組んでみる<span class="sub" style="font-size:.55em;margin-left:16px">書けたところまでで大丈夫</span></h2>
+  <div class="ws">
+    <div class="wi"><span class="wn">1</span>発売予定日（決まっていなければ「仮に」で）</div>
+    <div class="wi"><span class="wn">2</span>講演会の日（書影が出たあと、2週間前より前）</div>
+    <div class="wi"><span class="wn">3</span>講演のテーマ（誰の、どんな悩みに答える？）</div>
+    <div class="wi"><span class="wn">4</span>声をかける人（何人に、どこで？）</div>
+    <div class="wi"><span class="wn">5</span>講演会のあと、アーカイブを送りたい人</div>
+  </div>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 15 特典へ -->
+<section class="slide dark center">
+  <div class="kicker">もう1つのワーク</div>
+  <h1>予約特典がないと、<br>人は<span class="hl">「発売日に買おう」</span>と思う</h1>
+  <p class="sub" style="margin-top:24px;font-size:1.15em">「今、予約する理由」をつくるのが特典です。<br>2週間前を過ぎてからの予約は、Amazonの仕入れ数に効きません。</p>
+</section>
+
+<!-- 16 特典の考え方 -->
+<section class="slide">
+  <div class="kicker">予約特典</div>
+  <h2 style="margin-bottom:6px"><span class="hl">すぐ渡せて、原価がかからない</span>もの</h2>
+  <div class="four">
+    <div class="item"><div class="lab">予約者限定の<br>セミナー</div><div class="s">いちばん楽で、<br>人も集めやすい</div></div>
+    <div class="item"><div class="lab">こぼれ話の<br>動画・音声</div><div class="s">本に入らなかった<br>話を届ける</div></div>
+    <div class="item"><div class="lab">テンプレート<br>・シート</div><div class="s">本の内容を<br>すぐ使える形に</div></div>
+    <div class="item"><div class="lab">未公開の<br>原稿</div><div class="s">削った章を<br>読んでもらう</div></div>
+  </div>
+  <ul class="clean" style="margin-top:12px">
+    <li>物はやめる<span class="s">発送の手間と原価がかかって、続かなくなる</span></li>
+    <li>受け取りは、注文番号や予約画面の写真をフォームで<span class="s">巻末QRの「購入者特典」にも使える＝次の本の読者リストになる</span></li>
+  </ul>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 17 ワーク2 -->
+<section class="slide">
+  <div class="tag">ワーク ②　8分</div>
+  <h2>あなたの本の<span class="hl">予約特典</span>を考える</h2>
+  <div class="ws">
+    <div class="wi"><span class="wn">1</span>特典の案を、3つ出す（量が先です）</div>
+    <div class="wi"><span class="wn">2</span>いちばん「今、予約したくなる」のはどれ？</div>
+    <div class="wi"><span class="wn">3</span>それは、すぐ渡せる？　原価はかからない？</div>
+    <div class="wi"><span class="wn">4</span>どうやって受け取ってもらう？</div>
+  </div>
+  <p class="sub" style="margin-top:10px">前回（第2回）の「プレゼントの作り方」も、そのまま使えます。</p>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 18 シェア -->
+<section class="slide dark center">
+  <div class="kicker">シェアの時間</div>
+  <h1>書いたものを、<br><span class="hl">チャットに</span>どうぞ</h1>
+  <p class="sub" style="margin-top:24px;font-size:1.15em">講演会の日、テーマ、特典の案。1行でも大丈夫です。<br>何人かに、くわしく伺います。</p>
+</section>
+
+<!-- 19 本が決まったら -->
+<section class="slide">
+  <div class="kicker">本が決まったら</div>
+  <h2>決まった時点で、<span class="hl">岡崎に一報</span>を</h2>
+  <ul class="clean">
+    <li>遅くとも、発売予定日の<strong>3か月前</strong>までに<span class="s">講演会の日、予約特典、書店まわりを、一緒に組みます</span></li>
+    <li>会員の方は、販売戦略を個別に伴走します<span class="s">会費の中でやっています</span></li>
+    <li>くわしくは、入会特典の「初出版・販促の虎の穴」へ<span class="s">今日の話は、第2章・第5章でも話しています</span></li>
+  </ul>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 20 このあとの日程 -->
+<section class="slide">
+  <div class="kicker">このあとの日程</div>
+  <h2>年明けも、<span class="hl">一緒に</span>やっていきましょう</h2>
+  <table class="tbl tight" style="max-width:1080px"><colgroup><col style="width:300px"><col></colgroup>
+    <tr><th>12月26日（土）7:00</th><td>セールス勉強会</td></tr>
+    <tr><th>1月6日（水）20:00</th><td>マーケティング部 第3回</td></tr>
+    <tr><th>1月9日（土）8:00</th><td>販売戦略会議 第4回</td></tr>
+    <tr><th>1月13日（水）13:00</th><td>編集者のホンネ vol.1（扶桑社 宮川さん × 下村さん）</td></tr>
+    <tr><th>1月16日（土）20:00</th><td>SNS部（とっしーさん）</td></tr>
+    <tr><th>1月28日（木）20:00</th><td>編集者のホンネ（すばる舎 小寺 裕樹さん）</td></tr>
+  </table>
+  <p class="sub" style="margin-top:12px">予定と録画は、参加者ラウンジにまとめています。</p>
+  <div class="foot"><span>販売戦略会議</span><span>2026.12.19</span></div>
+</section>
+
+<!-- 21 締め -->
+<section class="slide dark center">
+  <h1 class="huge gold">売れる本は、<br>発売前に<br>つくられる</h1>
+  <p class="sub" style="margin-top:30px;font-size:1.15em">一緒に、売れる著者になっていきましょう！</p>
+</section>
+
+<div class="progress" id="prog"></div>
+</div>
+
+<div id="counter"></div>
+<div id="hint">クリック / → で進む　F=全画面　P=印刷</div>
+
+<script>
+(function(){
+  function fadeOut(){}
+
+  // 表示方式＝1枚まるごと一括表示（勉強会の資料は順次表示しない）
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter=document.getElementById('counter');
+  var prog=document.getElementById('prog');
+  var hint=document.getElementById('hint');
+  var si=0;
+  function render(){
+    slides.forEach(function(s,i){s.classList.toggle('active', i===si);});
+    counter.textContent=(si+1)+' / '+slides.length;
+    prog.style.width=((si)/(slides.length-1)*100)+'%';
+    if(si>0) fadeOut();
+  }
+  function next(){if(si<slides.length-1){si++;render();}}
+  function prev(){if(si>0){si--;render();}}
+  function fit(){stage.style.setProperty('--scale', Math.min(window.innerWidth/1280, window.innerHeight/720));}
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){si=0;render();}
+    else if(e.key==='End'){si=slides.length-1;render();}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key==='p'||e.key==='P'){window.print();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.clientX < window.innerWidth*0.25) prev(); else next();});
+  setTimeout(function(){hint.style.opacity='0';},5000);
+  fit();render();
+})();
+</script>
+</body>
+</html>
