@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セールス勉強会 第8回｜岡崎かつひろ</title>
+<style>
+  :root{
+    --bg:#ffffff; --text:#1f2933; --sub:#6b7280;
+    --accent:#1f6feb; --soft:#e8f0fe; --line:#e5e7eb;
+    --warm:#f59e0b; --warmsoft:#fef3c7; --ng:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;background:#2b2f36;}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;}
+
+  #stage{position:absolute;top:50%;left:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center;}
+  .slide{display:none;position:absolute;inset:0;width:1600px;height:900px;background:var(--bg);
+         padding:84px 110px 76px;flex-direction:column;justify-content:flex-start;overflow:hidden;}
+  .slide.active{display:flex;}
+  .slide.center{align-items:center;justify-content:center;text-align:center;}
+  .slide::after{content:attr(data-no);position:absolute;right:44px;bottom:28px;font-size:20px;color:var(--sub);z-index:5;}
+
+  .kicker{font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:14px;white-space:nowrap;}
+  h1{font-size:76px;line-height:1.32;font-weight:800;letter-spacing:.01em;}
+  h2{font-size:50px;line-height:1.36;font-weight:800;margin-bottom:30px;letter-spacing:.01em;white-space:nowrap;}
+  p{font-size:34px;line-height:1.65;}
+  .lead{font-size:34px;color:#45505e;line-height:1.7;}
+  .sub{color:var(--sub);}
+  .ac{color:var(--accent);} .ng{color:var(--ng);}
+  .nw{white-space:nowrap;}
+  strong,b{color:var(--accent);font-weight:800;}
+  .tag{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.12em;background:var(--accent);color:#fff;padding:8px 26px;border-radius:999px;margin-bottom:24px;white-space:nowrap;}
+
+  ul.clean{list-style:none;width:100%;max-width:1300px;align-self:center;}
+  ul.clean li{font-size:34px;line-height:1.5;margin:18px 0;padding-left:46px;position:relative;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.5em;width:18px;height:18px;border-radius:50%;background:var(--accent);}
+  ul.clean li small{display:block;font-size:24px;color:var(--sub);line-height:1.5;margin-top:6px;}
+
+  .mtbl{width:100%;max-width:1360px;align-self:center;border-collapse:collapse;font-size:28px;}
+  .mtbl th,.mtbl td{border:2px solid var(--line);padding:14px 22px;text-align:left;vertical-align:middle;line-height:1.5;}
+  .mtbl thead th{background:var(--soft);color:var(--accent);font-weight:800;}
+  .mtbl th.rowh{background:#f8fafc;font-weight:800;white-space:nowrap;}
+  .mtbl tr.hot td,.mtbl tr.hot th{background:var(--soft);}
+
+  .point{margin-top:30px;width:100%;max-width:1300px;align-self:center;background:var(--soft);
+         border-left:12px solid var(--accent);border-radius:0 16px 16px 0;padding:22px 34px;
+         font-size:36px;font-weight:800;line-height:1.5;}
+  .warn{margin-top:26px;width:100%;max-width:1300px;align-self:center;background:var(--warmsoft);
+        border-left:12px solid var(--warm);border-radius:0 16px 16px 0;padding:20px 34px;}
+  .warn .wh{display:block;font-size:24px;font-weight:800;letter-spacing:.1em;color:#b45309;margin-bottom:6px;}
+  .warn .wb{font-size:30px;line-height:1.55;}
+  .warn .wb b{color:#b45309;}
+  .quote{margin-top:10px;width:100%;max-width:1300px;align-self:center;background:#f8fafc;border:3px solid var(--line);
+         border-radius:18px;padding:24px 38px;font-size:31px;line-height:1.65;}
+
+  .ba{display:flex;gap:30px;margin-top:8px;width:100%;max-width:1360px;align-self:center;}
+  .ba .bx{flex:1;border:3px solid var(--line);border-radius:18px;padding:22px 28px;background:#fff;}
+  .ba .bx .hd{font-size:30px;font-weight:800;margin-bottom:12px;white-space:nowrap;}
+  .ba .bx .bd{font-size:28px;line-height:1.6;color:#45505e;}
+  .ba .bx.ng{border-color:#fecaca;background:#fef2f2;} .ba .bx.ng .hd{color:var(--ng);}
+  .ba .bx.ok{border-color:#bfdbfe;background:#eff6ff;} .ba .bx.ok .hd{color:var(--accent);}
+
+  .three{display:flex;gap:26px;margin-top:8px;width:100%;max-width:1360px;align-self:center;}
+  .three .c{flex:1;border:3px solid var(--line);border-radius:18px;padding:22px 26px;background:#fff;}
+  .three .c .tt{font-size:30px;font-weight:800;color:var(--accent);margin-bottom:10px;white-space:nowrap;}
+  .three .c .dd{font-size:25px;line-height:1.55;color:#45505e;}
+  .three .c.hot{border-color:var(--accent);background:var(--soft);}
+
+  .qlist{width:100%;max-width:1340px;align-self:center;display:flex;flex-direction:column;gap:14px;}
+  .qlist .ql{display:flex;gap:22px;align-items:flex-start;border:3px solid var(--line);border-radius:16px;padding:16px 26px;background:#fff;}
+  .qlist .ql .n{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+                font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .qlist .ql .t{flex:1;font-size:30px;font-weight:700;line-height:1.5;}
+  .qlist .ql .t em{display:block;font-style:normal;font-size:24px;color:var(--sub);margin-top:5px;}
+
+  /* 地図（3段階） */
+  .map{display:flex;gap:26px;width:100%;max-width:1380px;align-self:center;margin-top:6px;}
+  .map .stg{flex:1;border:3px solid #bfdbfe;border-radius:18px;background:#fff;overflow:hidden;}
+  .map .stg .sh{background:var(--accent);color:#fff;font-size:32px;font-weight:800;padding:14px 22px;white-space:nowrap;}
+  .map .stg .sh span{font-size:22px;opacity:.9;margin-right:10px;}
+  .map .stg ul{list-style:none;padding:14px 22px 18px;}
+  .map .stg li{font-size:25px;line-height:1.45;padding:9px 0;border-bottom:2px dashed var(--line);}
+  .map .stg li:last-child{border-bottom:none;}
+  .map .stg li .no{color:var(--accent);font-weight:800;margin-right:6px;}
+  .map .stg li.star{font-weight:800;}
+
+  /* 章扉 */
+  .divider{background:linear-gradient(110deg,#1557c0 0%,#1f6feb 55%,#4f8ff0 100%);color:#fff;}
+  .divider .kicker{color:#fff;opacity:.95;}
+  .divider h1{color:#fff;}
+  .divider .lead{color:#fff;margin-top:24px;}
+  .divider::after{color:#e8f0fe;}
+
+  /* これまでの回 */
+  .series{width:100%;max-width:1300px;align-self:center;display:flex;flex-direction:column;gap:12px;}
+  .series .rw{display:flex;align-items:center;gap:24px;border:3px solid var(--line);border-radius:14px;padding:10px 24px;background:#fff;}
+  .series .rw .no{flex:none;width:190px;font-size:24px;font-weight:800;color:var(--sub);white-space:nowrap;}
+  .series .rw .th{flex:1;font-size:29px;font-weight:700;}
+  .series .rw .tg{flex:none;font-size:22px;color:var(--accent);font-weight:800;white-space:nowrap;}
+  .series .rw.now{border-color:var(--accent);background:var(--soft);}
+  .series .rw.now .no{color:var(--accent);}
+
+  /* 数字の対比 */
+  .nums{display:flex;gap:50px;align-items:center;justify-content:center;margin-top:20px;width:100%;}
+  .nums .nb{text-align:center;}
+  .nums .nb .v{font-size:96px;font-weight:800;line-height:1.05;white-space:nowrap;}
+  .nums .nb .k{font-size:26px;color:var(--sub);margin-top:12px;}
+  .nums .nb.a .v{color:var(--sub);} .nums .nb.b .v{color:var(--accent);}
+  .nums .arw{font-size:64px;color:var(--accent);}
+
+  /* 待機スライド */
+  .waiting{padding:56px 100px 44px;background:linear-gradient(160deg,#f5f9ff 0%,#ffffff 60%);}
+  .waiting .wl{font-size:26px;color:var(--accent);font-weight:800;letter-spacing:.1em;}
+  .waiting h2{font-size:52px;margin:6px 0 28px;}
+  .asks{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;width:100%;}
+  .ask{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 26px;height:150px;}
+  .ask .ico{flex:none;width:80px;height:80px;border-radius:50%;background:var(--soft);font-size:42px;display:flex;align-items:center;justify-content:center;}
+  .ask .t{font-size:30px;font-weight:800;line-height:1.35;}
+  .ask .d{font-size:21px;color:var(--sub);margin-top:6px;line-height:1.45;}
+  .asknote{grid-column:1/-1;text-align:center;font-size:26px;font-weight:800;color:var(--accent);margin-top:2px;}
+  .bgm{margin-top:22px;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);
+       border-radius:999px;padding:10px 22px;box-shadow:0 6px 20px rgba(31,111,235,.10);}
+  .bgm button{font:inherit;font-size:20px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:5px 16px;}
+  .bgm .bgm-label{font-size:20px;font-weight:800;color:var(--accent);margin-right:2px;}
+  .bgm .trk.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .bgm .play{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;min-width:118px;}
+  .bgm .vol{display:flex;align-items:center;gap:7px;margin-left:8px;}
+  .bgm .vol button{width:40px;padding:4px 0;}
+  .bgm input[type=range]{width:200px;accent-color:var(--accent);}
+  .bgm #volNum{font-size:20px;width:56px;text-align:right;}
+  .bgm .hint{flex-basis:100%;text-align:center;font-size:19px;color:var(--sub);margin-top:2px;}
+  .credit{position:absolute;left:44px;bottom:26px;font-size:18px;color:var(--sub);}
+
+  .foot{position:absolute;bottom:28px;left:110px;font-size:20px;color:var(--sub);letter-spacing:.03em;}
+  .progress{position:absolute;bottom:0;left:0;height:6px;background:var(--accent);transition:width .25s;z-index:60;}
+
+  #hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:20px;z-index:80;transition:opacity .5s;}
+  #counter{position:fixed;top:14px;right:18px;color:#94a3b8;font-size:13px;z-index:80;}
+
+  @media print{
+    @page{size:1600px 900px;margin:0;}
+    body{background:#fff;overflow:visible;}
+    #stage{position:static;transform:none;width:1600px;height:auto;}
+    .slide{display:flex!important;position:relative;page-break-after:always;height:900px;}
+    #hint,#counter,.progress,.bgm{display:none!important;}
+    .divider{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+  /* 5つの確信 */
+  .five{display:flex;gap:20px;width:100%;max-width:1380px;align-self:center;margin-top:10px;}
+  .five .fc{flex:1;border:3px solid #bfdbfe;border-radius:18px;background:#fff;padding:24px 14px;text-align:center;}
+  .five .fn{width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .five .ft{font-size:34px;font-weight:800;color:var(--accent);white-space:nowrap;}
+  .five .fd{font-size:24px;color:#45505e;line-height:1.5;margin-top:10px;}
+  .series.tight{gap:7px;margin-top:-16px;} .series.tight .rw{padding:6px 24px;}
+  .bgm .fade{border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .seat{display:flex;gap:40px;width:100%;max-width:1360px;align-self:center;}
+  .seat .st{flex:1;border:3px solid var(--line);border-radius:18px;padding:22px 26px;text-align:center;}
+  .seat .st.ng{border-color:#fecaca;background:#fef2f2;} .seat .st.ok{border-color:#bfdbfe;background:#eff6ff;}
+  .seat .hd{font-size:34px;font-weight:800;} .seat .ng .hd{color:var(--ng);} .seat .ok .hd{color:var(--accent);}
+  .seat svg{width:100%;height:320px;display:block;margin-top:8px;}
+  .seat .cp{font-size:29px;font-weight:700;margin-top:8px;}
+  .road{display:flex;align-items:center;gap:22px;width:100%;max-width:1360px;align-self:center;margin-top:10px;}
+  .road .rb{flex:1;border:3px solid var(--line);border-radius:18px;padding:34px 18px;text-align:center;font-size:36px;font-weight:800;white-space:nowrap;}
+  .road .rb small{display:block;font-size:25px;font-weight:400;color:#45505e;margin-top:10px;}
+  .road .rb.mid{border:4px dashed var(--warm);background:var(--warmsoft);}
+  .road .rb.goal{border-color:var(--accent);background:var(--soft);color:var(--accent);}
+  .road .ar{font-size:50px;color:var(--accent);font-weight:800;}
+</style>
+<style>#bgm,.bgm,.credit{display:none!important}</style>
+</head>
+<body>
+<div id="counter"></div>
+<div id="hint">← → / Space で進む ・ F で全画面 ・ P で印刷</div>
+
+<div id="stage">
+<div class="progress" id="prog"></div>
+
+
+<!-- 1 待機 -->
+<section class="slide waiting">
+  <div class="wl">まもなく始まります ・ セールス勉強会 第8回</div>
+  <h2>ようこそ。はじめに、<span class="ac">4つのお願い</span></h2>
+  <div class="asks">
+    <div class="ask"><div class="ico">📷</div><div><div class="t">できれば、カメラをONに</div><div class="d">顔が見えると、場があたたまります</div></div></div>
+    <div class="ask"><div class="ico">✏️</div><div><div class="t">表示名を、お名前に変えてください</div><div class="d">参加者一覧 › ご自分の名前 › 詳細 › 名前の変更</div></div></div>
+    <div class="ask"><div class="ico">👂</div><div><div class="t">顔出しが難しい方は、<br>お名前の前に「👂」を</div><div class="d">「聞いています」の合図。聞き役での参加も大歓迎です</div></div></div>
+    <div class="ask"><div class="ico">👏</div><div><div class="t">リアクションは大きめに</div><div class="d">拍手も 👍 も、どんどんお願いします</div></div></div>
+  </div>
+  <div class="bgm" id="bgm">
+    <span class="bgm-label">BGM</span>
+    <button class="trk on" data-src="bgm/acoustic35.mp3">明るい</button>
+    <button class="trk" data-src="bgm/acoustic32.mp3">さわやか</button>
+    <button class="trk" data-src="bgm/acoustic41.mp3">おしゃれ</button>
+    <button class="play" id="bgmPlay">▶ 再生</button>
+    <button class="fade" id="bgmFade">🔉 ゆっくり消す</button>
+    <span class="vol"><button id="volDown">−</button><input type="range" id="vol" min="0" max="100" value="30"><button id="volUp">＋</button><span id="volNum">30%</span></span>
+    <span class="hint">※ZoomでBGMを届けるには、画面共有時「コンピュータの音声を共有」にチェック</span>
+  </div>
+  <div class="credit">BGM：魔王魂</div>
+</section>
+
+<!-- 表紙 -->
+<section class="slide center">
+  <div class="kicker">セールス勉強会 第8回 ・ 2026.12.26</div>
+  <h1 style="font-size:70px;">説得しなくても<br><span class="ac">「欲しい」</span>と言われる<br>関係の作り方</h1>
+  <p class="sub" style="margin-top:40px;font-size:28px;">岡崎かつひろ</p>
+</section>
+
+<!-- つかみ -->
+<section class="slide center">
+  <div class="tag">はじめに</div>
+  <h1 style="font-size:60px;">「この人からは、買いたくないな」</h1>
+  <p class="lead" style="margin-top:34px;">そう感じたのは、どんなときでしたか？<br><span class="ac" style="font-weight:800;">チャットに書いてください</span></p>
+</section>
+
+<!-- 問い -->
+<section class="slide center">
+  <div class="tag">問い</div>
+  <h1 style="font-size:64px;">一生懸命に売るほど、<br><span class="ac">嫌がられる</span>のはなぜ？</h1>
+</section>
+
+<!-- 対立関係 -->
+<section class="slide">
+  <div class="kicker">嫌がられるセールス</div>
+  <h2>「買う・買わない」の<span class="ac">対立関係</span>になっている</h2>
+  <div class="quote" style="font-size:44px;font-weight:800;text-align:center;padding:44px 38px;">「なぜ、買ってくれないんですか？」</div>
+  <div class="point" style="margin-top:36px;">売る側は、買わせたい。お客様は、身を守りたい。<br>これでは、どんなに良い商品でも嫌がられる。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 共創 -->
+<section class="slide center">
+  <div class="tag">目指したい関係</div>
+  <h1 style="font-size:150px;letter-spacing:.08em;"><span class="ac">共創</span></h1>
+  <p class="lead" style="margin-top:24px;font-size:40px;">「競い争う」ではなく、<b>「共に創る」</b></p>
+  <p class="lead" style="margin-top:14px;">お客様と同じゴールに向かって、一緒に進む関係</p>
+</section>
+
+<!-- 2つの関係 -->
+<section class="slide">
+  <div class="kicker">2つの関係</div>
+  <h2>いま、お客様と<span class="ac">どんな関係</span>をつくろうとしているか</h2>
+  <div class="seat">
+    <div class="st ng"><div class="hd">対立関係</div><svg viewBox="0 0 600 320" role="img" aria-label="売る人とお客様が、買う・買わないで対立している図"><circle cx="120" cy="110" r="24" fill="#dc2626"/><path d="M82 186 Q82 142 120 142 Q158 142 158 186 Z" fill="#dc2626"/><text x="120" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2933">売る人</text><circle cx="480" cy="110" r="24" fill="#6b7280"/><path d="M442 186 Q442 142 480 142 Q518 142 518 186 Z" fill="#6b7280"/><text x="480" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2933">お客様</text><rect x="215" y="150" width="170" height="60" rx="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="300" y="189" text-anchor="middle" font-size="26" font-weight="800" fill="#dc2626">商品</text><text x="300" y="80" text-anchor="middle" font-size="26" font-weight="700" fill="#dc2626">買う？ 買わない？</text><path d="M180 115 H410 M190 105 L178 115 L190 125 M400 105 L412 115 L400 125" stroke="#dc2626" stroke-width="5" fill="none"/></svg><div class="cp">相手を動かそうとする</div></div>
+    <div class="st ok"><div class="hd">共創関係</div><svg viewBox="0 0 600 320" role="img" aria-label="売る人とお客様が、同じゴールに向かっている図"><circle cx="90" cy="110" r="24" fill="#1f6feb"/><path d="M52 186 Q52 142 90 142 Q128 142 128 186 Z" fill="#1f6feb"/><text x="90" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2933">売る人</text><circle cx="210" cy="110" r="24" fill="#6b7280"/><path d="M172 186 Q172 142 210 142 Q248 142 248 186 Z" fill="#6b7280"/><text x="210" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2933">お客様</text><path d="M270 135 H395 M380 121 L397 135 L380 149" stroke="#1f6feb" stroke-width="6" fill="none"/><rect x="415" y="85" width="165" height="100" rx="14" fill="#1f6feb"/><text x="497" y="145" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">同じゴール</text></svg><div class="cp">同じ方向を見て、一緒に考える</div></div>
+  </div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 違い -->
+<section class="slide">
+  <div class="kicker">2つの関係</div>
+  <h2>同じ場面でも、<span class="ac">やることが変わる</span></h2>
+  <table class="mtbl" style="font-size:31px;">
+    <thead><tr><th style="width:320px;">場面</th><th>対立関係</th><th>共創関係</th></tr></thead>
+    <tr><th class="rowh">「迷っています」<br>と言われたら</th><td>言い返す材料を探す</td><td class="ac"><b>何に迷っているのかを、<br>一緒に見る</b></td></tr>
+    <tr><th class="rowh">お客様の気持ち</th><td>売りつけられそうで、<br>身構える</td><td><b>自分のことを<br>考えてくれている</b></td></tr>
+  </table>
+  <div class="warn"><span class="wh">気をつけたいこと</span><div class="wb">悪気がなくても、<b>「売らなきゃ」</b>と思った瞬間に、対立関係が始まっている。</div></div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 地図 -->
+<section class="slide">
+  <div class="kicker">今日の地図</div>
+  <h2>共創関係を作る、<span class="ac">3つのこと</span></h2>
+  <div class="five">
+    <div class="fc" style="padding:44px 14px;"><div class="fn">1</div><div class="ft">共通のゴールを決める</div></div>
+    <div class="fc" style="padding:44px 14px;"><div class="fn">2</div><div class="ft">ゴールに向かって寄り添う</div></div>
+    <div class="fc" style="padding:44px 14px;"><div class="fn">3</div><div class="ft">お客様に決めてもらう</div></div>
+  </div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 問い ゴール -->
+<section class="slide center">
+  <div class="tag">問い</div>
+  <h1 style="font-size:64px;">お客様との<span class="ac">共通のゴール</span>は、<br>何でしょうか？</h1>
+</section>
+
+<!-- 理想の未来 -->
+<section class="slide">
+  <div class="kicker">1 ・ 共通のゴールを決める</div>
+  <h2>商品を買うことは、<span class="ac">ゴールではない</span></h2>
+  <div class="point" style="margin-top:40px;font-size:46px;padding:44px 40px;">共通のゴールは、お客様の<span class="ac">理想の未来</span>。</div>
+  <p class="lead" style="margin-top:36px;padding-left:46px;">買ってもらうことをゴールにしているのは、売る側だけ。<br>お客様が欲しいのは、買ったあとの毎日。</p>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 聞き方 -->
+<section class="slide">
+  <div class="kicker">1 ・ 共通のゴールを決める</div>
+  <h2>理想の未来は、<span class="ac">具体性と感情の両面</span>から聞く</h2>
+  <div class="ba">
+    <div class="bx ok"><div class="hd" style="font-size:38px;">具体性を聞く</div><div class="bd" style="font-size:31px;line-height:1.5;">
+      <p style="font-size:27px;margin-bottom:16px;">どうなっていたいのか</p>
+      「いつごろ、どうなっていたいですか？」<br><br>「そのとき、どんな1日を<br>　過ごしていますか？」</div></div>
+    <div class="bx ok"><div class="hd" style="font-size:38px;">感情を聞く</div><div class="bd" style="font-size:31px;line-height:1.5;">
+      <p style="font-size:27px;margin-bottom:16px;">そのとき、どんな気持ちになるのか</p>
+      「叶ったら、どんな気持ちですか？」<br><br>「いちばん喜んでくれるのは、<br>　誰ですか？」</div></div>
+  </div>
+  <div class="point">両方を聞くと、お客様の理想の未来がはっきり見えてくる。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 予告 -->
+<section class="slide center">
+  <div class="tag">今後のお楽しみ</div>
+  <h1 style="font-size:84px;"><span class="ac">垂直質問</span>と<span class="ac">水平質問</span></h1>
+  <p class="lead" style="margin-top:34px;">理想の未来を、もっと引き出す質問の仕方があります</p>
+  <p class="sub" style="margin-top:44px;font-size:40px;font-weight:800;letter-spacing:.06em;">To Be Continued…</p>
+</section>
+
+<!-- 寄り添う -->
+<section class="slide">
+  <div class="kicker">2 ・ ゴールに向かって寄り添う</div>
+  <h2>商品の説明より先に、<span class="ac">足りないもの</span>を一緒に見る</h2>
+  <div class="road">
+    <div class="rb">いま<small>お客様の現状</small></div><div class="ar">→</div>
+    <div class="rb mid">足りないもの<small>ここを一緒に見る</small></div><div class="ar">→</div>
+    <div class="rb goal">理想の未来<small>共通のゴール</small></div>
+  </div>
+  <div class="point" style="margin-top:40px;">商品は、足りないものを埋める<span class="ac">手段の1つ</span>として出す。</div>
+  <div class="quote" style="margin-top:26px;">「さっきの◯◯に近づくために、お手伝いできることがあります。<br>お話ししてもいいですか？」</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 合わない -->
+<section class="slide">
+  <div class="kicker">2 ・ ゴールに向かって寄り添う</div>
+  <h2>ゴールに合わない商品なら、<span class="ac">正直に言う</span></h2>
+  <div class="quote" style="font-size:38px;text-align:center;padding:40px 38px;">「いまの◯◯さんには、この商品は合わないと思います」</div>
+  <div class="point" style="margin-top:36px;">その1件は売れなくても、信頼は残る。<br>次に合うものを勧めたとき、聞いてもらえる。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 決めてもらう -->
+<section class="slide">
+  <div class="kicker">3 ・ お客様に決めてもらう</div>
+  <h2>必要だと分かると、<span class="ac">自分から欲しくなる</span></h2>
+  <div class="ba">
+    <div class="bx ng"><div class="hd">✕ 買うかどうかを迫る</div><div class="bd" style="font-size:32px;">「いかがですか？<br>　買いますか？」</div></div>
+    <div class="bx ok"><div class="hd">◯ 進み方を一緒に決める</div><div class="bd" style="font-size:32px;">「◯◯に向けて、どう進めるのが<br>　いちばんよさそうですか？」</div></div>
+  </div>
+  <div class="point">お客様が、自分のゴールのために、自分で決める。<br>だから、説得がいらない。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- ワーク 未来と感情 -->
+<section class="slide">
+  <div class="kicker">ワーク ・ 書き出す</div>
+  <h2>あなたの商品で叶う、<span class="ac">お客様の未来と感情</span>を整理する</h2>
+  <p class="lead" style="margin:-8px 0 24px;">あなたの商品を買うことで叶う、具体的で明確な明るい未来と、<br>そのときにお客様が感じるであろう感情を整理してみましょう。</p>
+  <div class="ba">
+    <div class="bx ok" style="height:370px;"><div class="hd" style="font-size:36px;">具体的で明確な、明るい未来</div><div class="bd">お客様は、どうなっている？</div></div>
+    <div class="bx ok" style="height:370px;"><div class="hd" style="font-size:36px;">そのときに感じる感情</div><div class="bd">お客様は、どんな気持ち？</div></div>
+  </div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- まとめ -->
+<section class="slide">
+  <div class="kicker">まとめ</div>
+  <h2>セールスは、対立ではなく<span class="ac">共創</span></h2>
+  <div class="qlist" style="gap:18px;">
+    <div class="ql"><div class="n">1</div><div class="t" style="font-size:34px;">お客様の理想の未来を、<b>共通のゴール</b>にする</div></div>
+    <div class="ql"><div class="n">2</div><div class="t" style="font-size:34px;">足りないものを、<b>一緒に見る</b></div></div>
+    <div class="ql"><div class="n">3</div><div class="t" style="font-size:34px;">最後は、<b>お客様に決めてもらう</b></div></div>
+  </div>
+  <div class="point" style="margin-top:36px;">この関係ができたとき、お客様のほうから「欲しい」と言ってくださる。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- お知らせ -->
+<section class="slide">
+  <div class="kicker">お知らせ</div>
+  <h2>1月の<span class="ac">セールス勉強会</span></h2>
+  <div class="series">
+    <div class="rw now"><div class="no" style="width:230px;font-size:28px;">1/10（日）</div><div class="th">朝7:00〜8:00</div><div class="tg">次回は日曜日です</div></div>
+    <div class="rw"><div class="no" style="width:230px;font-size:28px;">1/30（土）</div><div class="th">朝7:00〜8:00</div><div class="tg"></div></div>
+  </div>
+  <div class="point" style="margin-top:30px;">Zoomは、いつもと同じURLです。</div>
+  <div class="foot">セールス勉強会 第8回</div>
+</section>
+
+<!-- 終わり -->
+<section class="slide center">
+  <div class="kicker">セールス勉強会 第8回</div>
+  <h1>ありがとうございました</h1>
+  <p class="lead" style="margin-top:30px;">よいお年をお迎えください</p>
+  <p class="sub" style="margin-top:20px;font-size:28px;">岡崎かつひろ</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  slides.forEach(function(s,i){ s.dataset.no=(i+1)+' / '+slides.length; });
+  var counter=document.getElementById('counter');
+  var prog=document.getElementById('prog');
+  var hint=document.getElementById('hint');
+
+  /* BGM（待機スライドだけ） */
+  var audio=new Audio(document.querySelector('.trk.on').dataset.src);
+  audio.loop=true;
+  var vol=document.getElementById('vol'), volNum=document.getElementById('volNum'), playBtn=document.getElementById('bgmPlay');
+  var fadeTimer=null;
+  function setVol(v){ v=Math.min(100,Math.max(0,Math.round(v))); vol.value=v; volNum.textContent=v+'%'; audio.volume=v/100; }
+  function updateBtn(){ playBtn.textContent=audio.paused?'▶ 再生':'❚❚ 停止'; }
+  var fadeBtn=document.getElementById('bgmFade');
+  function play(){ clearInterval(fadeTimer); fadeBtn.textContent='🔉 ゆっくり消す'; setVol(vol.value); audio.play().catch(function(){}); updateBtn(); }
+  /* 音を消すときはすべてこの1つ：5秒かけて割合で下げる（−50dB）→止める→音量はつまみの値に戻す */
+  function fadeOut(){ if(audio.paused) return; clearInterval(fadeTimer); fadeBtn.textContent='🔉 消しています…';
+    var start=audio.volume, t0=Date.now(), dur=5000;
+    fadeTimer=setInterval(function(){
+      var k=Math.min(1,(Date.now()-t0)/dur);
+      audio.volume=Math.max(0,start*Math.pow(10,-50*k/20)*(1-Math.pow(k,8)));
+      if(k>=1){ clearInterval(fadeTimer); audio.pause(); audio.volume=vol.value/100; updateBtn(); fadeBtn.textContent='🔉 ゆっくり消す'; }
+    },20); }
+  fadeBtn.addEventListener('click',fadeOut);
+  vol.addEventListener('input',function(){ setVol(vol.value); });
+  document.getElementById('volDown').addEventListener('click',function(){ setVol(+vol.value-5); });
+  document.getElementById('volUp').addEventListener('click',function(){ setVol(+vol.value+5); });
+  playBtn.addEventListener('click',function(){ audio.paused?play():(audio.pause(),updateBtn()); });
+  Array.prototype.forEach.call(document.querySelectorAll('.trk'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.trk'),function(x){ x.classList.toggle('on',x===b); });
+      var playing=!audio.paused; audio.src=b.dataset.src; if(playing) play();
+    });
+  });
+  var panel=document.getElementById('bgm');
+  ['click','keydown'].forEach(function(ev){ panel.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+  panel.addEventListener('click',function(e){ if(e.target.tagName==='BUTTON') e.target.blur(); });
+  vol.addEventListener('change',function(){ vol.blur(); });
+  setVol(vol.value);
+
+  var si=0;
+  function render(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===si); });
+    counter.textContent=(si+1)+' / '+slides.length;
+    prog.style.width=((si)/(slides.length-1)*100)+'%';
+    if(si!==0) fadeOut();
+  }
+  function next(){ if(si<slides.length-1){ si++; render(); } }
+  function prev(){ if(si>0){ si--; render(); } }
+  function fit(){ stage.style.setProperty('--scale', Math.min(window.innerWidth/1600, window.innerHeight/900)); }
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ si=0; render(); }
+    else if(e.key==='End'){ si=slides.length-1; render(); }
+    else if(e.key==='f'||e.key==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+    else if(e.key==='p'||e.key==='P'){ window.print(); }
+  });
+  document.addEventListener('click',function(e){ if(e.clientX<window.innerWidth*0.25) prev(); else next(); });
+  setTimeout(function(){ hint.style.opacity='0'; },5000);
+  /* 確認用：#n で n枚目を開く */
+  var m=location.hash.match(/^#(\d+)$/); if(m){ si=Math.min(slides.length-1,Math.max(0,+m[1]-1)); }
+  fit(); render();
+})();
+</script>
+</body>
+</html>
